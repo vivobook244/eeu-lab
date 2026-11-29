@@ -11,11 +11,11 @@ EEU LAB uses Astro build-time content collections for authored learning material
 
 ## 2. Collections
 
-| Collection | Purpose | Current status |
-| --- | --- | --- |
-| `labs` | Laboratory metadata and domain grouping | Initial Mechanics Lab entries in Indonesian and English; draft |
-| `topics` | Physics topic/experiment explanations and learning objectives | Initial GLB topic entries in Indonesian and English; draft |
-| `articles` | Supporting explanatory articles | Initial motion-introduction entries in Indonesian and English; draft |
+| Collection | Purpose                                                       | Current status                                                       |
+| ---------- | ------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `labs`     | Laboratory metadata and domain grouping                       | Initial Mechanics Lab entries in Indonesian and English; draft       |
+| `topics`   | Physics topic/experiment explanations and learning objectives | Initial GLB topic entries in Indonesian and English; draft           |
+| `articles` | Supporting explanatory articles                               | Initial motion-introduction entries in Indonesian and English; draft |
 
 Each collection is registered with a schema and a local Markdown glob loader. The loader preserves locale subdirectories in entry IDs (for example, `id/mechanics` and `en/mechanics`) so collection references remain unambiguous. The initial entries are real draft content records, not published pages or route placeholders.
 
