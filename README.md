@@ -39,11 +39,19 @@ Start the development server:
 npm run dev
 ```
 
-Run static analysis:
+Run the complete pre-build quality gate (type diagnostics, lint, formatting, and unit tests):
+
+```bash
+npm run validate
+```
+
+Run individual checks when working on a specific layer:
 
 ```bash
 npm run check
 npm run lint
+npm run format:check
+npm run test:run
 ```
 
 Run unit tests once or in watch mode:
@@ -70,7 +78,7 @@ npm run format:check
 npm run format
 ```
 
-Build for production (includes type diagnostics, lint, formatting, and unit tests):
+Build for production (runs the complete validation gate before Astro static generation):
 
 ```bash
 npm run build
