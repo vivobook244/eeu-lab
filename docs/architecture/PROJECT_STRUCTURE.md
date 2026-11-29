@@ -85,7 +85,7 @@ docs/
   DECISIONS.md
 ```
 
-The tree is a target map, not a requirement to create every folder immediately. Remove or defer any subdirectory that has no concrete module yet. The canonical URL patterns, page types, and Astro static-route rules are defined in [ROUTES_AND_PAGES.md](./ROUTES_AND_PAGES.md).
+The tree is a target map, not a requirement to create every folder immediately. Remove or defer any subdirectory that has no concrete module yet. The canonical URL patterns, page types, and Astro static-route rules are defined in [ROUTES_AND_PAGES.md](./ROUTES_AND_PAGES.md). Component locations and dependency boundaries are defined in [COMPONENT_BOUNDARIES.md](./COMPONENT_BOUNDARIES.md).
 
 ## 3. Directory responsibilities
 
