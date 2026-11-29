@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (next)
-- Current subphase: 2.3 — Establish reusable component boundaries (next)
+- Current subphase: 2.3 — Establish reusable component boundaries (implementation in progress; validation pending)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
@@ -1465,3 +1465,50 @@ Validate the route specification and continue to Phase 2.3 — Establish reusabl
 **Next**
 
 Proceed to Phase 2.3 — Establish reusable component boundaries. Keep route files focused on page composition and do not move physics logic into UI components.
+
+### 2026-11-29 — Phase 2.3 component boundaries documented
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.3 — Establish reusable component boundaries  
+**Status:** IMPLEMENTED
+
+**Preflight inspection**
+
+- Confirmed repository `vivobook244/eeu-lab`, sole branch `main`, and pre-implementation commit `d422f3d794ba18e954be8f59476bd9b3c6d995b7`.
+- Inspected the current component tree: one shared Astro layout and one React integration demo exist; no reusable Astro content components or shared React UI primitives exist yet.
+- Confirmed the architecture and project structure already reserve separate locations for Astro components, React UI, and simulation UI.
+- No additional branch was created.
+
+**Implementation**
+
+- Added `docs/architecture/COMPONENT_BOUNDARIES.md` defining Astro layouts, static Astro components, interactive React components, simulation React UI, and shared React UI primitives.
+- Defined permitted dependency directions, typed props, explicit physical-unit naming, transient UI state versus authoritative runtime state, hydration rules, and reuse policy.
+- Explicitly identified `ReactIslandDemo.tsx` as a temporary Phase 1 integration smoke fixture, not the production simulation UI.
+- Linked the component boundary specification from the application architecture and project structure documents.
+- Expanded Phase 2.3 roadmap tasks and acceptance criteria.
+- Did not create empty directories or a premature generic component library.
+
+**Files created or updated**
+
+- `docs/architecture/COMPONENT_BOUNDARIES.md` (new)
+- `docs/architecture/APPLICATION_ARCHITECTURE.md`
+- `docs/architecture/PROJECT_STRUCTURE.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Implementation commits**
+
+- `6f11cafdac705698cf0a0e420abd2826857eb168` — `docs: define component boundaries`
+- `93519da71ed48d1f7e4d8c37b6a9e0c89db8156e` — `docs: link component boundaries from architecture`
+- `efefebdc26fc60fb6b52e044f7d2642664e58ff9` — `docs: link component boundaries from project structure`
+- `6b80f895f986a295d8648fb4c4ed29ddeeeec307` — `docs: define Phase 2.3 component acceptance criteria`
+
+**Validation**
+
+- GitHub read-back and link/path review: pending.
+- Documentation-only subphase; application behavior is unchanged. Repository CI still runs the standard quality gate and browser smoke tests.
+- Phase remains IMPLEMENTED until the latest Vercel and GitHub Actions checks pass.
+
+**Next**
+
+Validate the component-boundary specification and continue to Phase 2.4 — Establish content data model. Avoid implementing empty component directories before real content/components exist.
