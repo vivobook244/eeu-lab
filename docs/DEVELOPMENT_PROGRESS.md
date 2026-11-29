@@ -4,15 +4,15 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 ## Current snapshot
 
-- Last updated: 2026-11-27
+- Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 1 — Project Initialization
-- Current subphase: 1.5 — Configure ESLint and Prettier (implementation updated; awaiting Vercel validation)
+- Current subphase: 1.7 — Configure Playwright (implementation in progress; GitHub Actions validation pending)
 - Overall status: IN PROGRESS
 - Phase 1.1 status: IMPLEMENTED (Vercel dependency installation and production build PASS; committed lockfile pending; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `a696c09e9f9c1f94eba192bfe1e77d6862e5bf42`
-- Latest documentation commit before this progress update: `a696c09e9f9c1f94eba192bfe1e77d6862e5bf42`
-- Next planned work: Validate Phase 1.5 through Vercel; then configure Playwright in Phase 1.7. Phase 1.1 still requires a committed npm lockfile.
+- Latest phase artifact commit: `1bcd8322a3ddc793e40147172128ca9d9de59948`
+- Latest documentation commit before this progress update: `1bcd8322a3ddc793e40147172128ca9d9de59948`
+- Next planned work: Validate the Playwright GitHub Actions workflow and browser smoke tests. Phase 1.1 still requires a committed npm lockfile.
 
 ## Status definitions
 
@@ -37,9 +37,10 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 1.2 | Integrate React | VERIFIED | Official integration and hydrated React island deployed; user confirmed the interactive counter works in the Vercel deployment on 2026-11-26. |
 | 1.3 | Configure strict TypeScript | VERIFIED | Vercel build on 2026-11-27: `astro check` reported 0 errors, 0 warnings, 0 hints; Astro static production build and deployment completed successfully. |
 | 1.4 | Integrate Tailwind CSS | VERIFIED | Vercel production build passed; project owner confirmed the landing page renders normally on desktop and mobile, and the React counter interaction had previously been confirmed working. |
-| 1.5 | Configure ESLint and Prettier | IMPLEMENTED | Replaced deprecated `tseslint.config()` helper with native flat-config array and added `format:check` to the production build gate. Awaiting Vercel validation of clean diagnostics, lint, formatting, tests, and build. |
+| 1.5 | Configure ESLint and Prettier | VERIFIED | GitHub Vercel status for latest `main` commit `1bcd8322a3ddc793e40147172128ca9d9de59948` is `success`; production build gate includes diagnostics, ESLint, Prettier, Vitest, and Astro build. |
 | 1.6 | Configure Vitest | VERIFIED | Vercel build on 2026-11-27 installed dependencies, ran Vitest 5.1.2 successfully, and completed Astro production build/deployment. Runner reported no test files; temporary `passWithNoTests` allows this until Phase 4 adds real physics tests. |
-| 1.7–1.9 | Remaining Phase 1 setup | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
+| 1.7 | Configure Playwright | IN PROGRESS | Playwright 1.65.1, desktop/mobile Chromium smoke tests, and dedicated GitHub Actions workflow are being added; CI validation pending. |
+| 1.8–1.9 | Remaining Phase 1 setup | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -966,3 +967,44 @@ Complete Phase 1.5's Prettier check and remove the deprecated TypeScript ESLint 
 
 **Next**
 Deploy the latest `main` commit and inspect the Vercel build output. If formatting fails, correct the reported files before marking Phase 1.5 VERIFIED. Then proceed to Phase 1.7 — Playwright.
+
+### 2026-11-29 — Phase 1.5 verified and Phase 1.7 Playwright implementation started
+
+**Phase:** 1 — Project Initialization  
+**Subphases:** 1.5 — ESLint and Prettier; 1.7 — Playwright  
+**Phase 1.5 status:** VERIFIED  
+**Phase 1.7 status:** IN PROGRESS
+
+**Phase 1.5 verification evidence**
+
+- Inspected the latest `main` commit: `1bcd8322a3ddc793e40147172128ca9d9de59948`.
+- GitHub combined commit status reports Vercel: `success`.
+- The production build script executes Astro diagnostics, ESLint, Prettier check, Vitest, and Astro production build in sequence.
+- The one-time formatting workflow was removed after its formatting commit; no temporary workflow remains.
+- The repository still has no committed `package-lock.json`; this remains an explicit Phase 1.1 blocker and is not covered by Phase 1.5 verification.
+
+**Phase 1.7 preflight**
+
+- Confirmed repository `vivobook244/eeu-lab`, working branch `main`, and latest commit `1bcd8322a3ddc793e40147172128ca9d9de59948`.
+- Confirmed the existing homepage and React island provide stable semantic targets for a first browser smoke test.
+- Reviewed the official Playwright installation, configuration, and web-server guidance.
+- Selected exact `@playwright/test 1.65.1`; official requirements support the project's Node.js 22.x runtime.
+- No additional branch was created.
+
+**Phase 1.7 implementation scope**
+
+- Add a separate Playwright configuration and `tests/e2e/` test directory.
+- Test the Astro production preview by default; allow an explicitly supplied `PLAYWRIGHT_BASE_URL` for deployed-site checks.
+- Cover desktop Chromium and mobile Chromium emulation.
+- Verify homepage title/content and the hydrated React interaction.
+- Run browser tests in a dedicated GitHub Actions workflow rather than the Vercel production build, so browser binaries are not installed during deployment.
+
+**Validation**
+
+- Phase 1.5 Vercel status: PASS.
+- Phase 1.7 implementation and CI execution: pending.
+- Do not mark Phase 1.7 VERIFIED until the GitHub Actions browser test run is green.
+
+**Next**
+
+Run the new GitHub Actions E2E workflow. If green, continue to Phase 1.8; if red, inspect logs and repair before proceeding.
