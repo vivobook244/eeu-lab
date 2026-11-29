@@ -73,6 +73,20 @@ The initial unit-test runner is Vitest, configured in the repository-root `vites
 
 The production build invokes the one-shot runner. During the bootstrap period it may report that no test files exist; this is not evidence that any physics behavior has been validated. Phase 4 must add real solver tests and make an empty suite fail.
 
+### 3.2 Initial Playwright end-to-end configuration
+
+The browser-test runner is Playwright Test, configured in the repository-root `playwright.config.ts`.
+
+- Discover browser tests only under `tests/e2e/`; keep them separate from Vitest's `*.test.ts` unit-test discovery.
+- Use Chromium in desktop and mobile device-emulation projects for the initial smoke-test baseline.
+- By default, Playwright starts Astro's production preview server at `http://127.0.0.1:4321`; build the site before running E2E tests.
+- Set `PLAYWRIGHT_BASE_URL` to test a deployed URL. In that mode, Playwright must not start a local server.
+- Use web-first assertions and semantic locators; avoid arbitrary sleeps and fragile selectors.
+- Keep browser tests out of the Vercel production build command. Run them in the dedicated GitHub Actions workflow so browser binaries are installed only in the E2E job.
+- Keep HTML reports and failure artifacts out of version control.
+
+The initial smoke test verifies the public homepage title, primary heading, learning-principle content, and the hydrated React interaction on desktop and mobile Chromium. These checks establish browser automation wiring, not full accessibility or cross-browser certification.
+
 ## 4. Physics model unit testing
 
 Every solver must have tests before it is integrated into a learner-facing experiment.
