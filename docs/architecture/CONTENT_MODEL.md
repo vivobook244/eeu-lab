@@ -11,11 +11,11 @@ EEU LAB uses Astro build-time content collections for authored learning material
 
 ## 2. Collections
 
-| Collection | Purpose                                                       | Current status                                                       |
-| ---------- | ------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `labs`     | Laboratory metadata and domain grouping                       | Initial Mechanics Lab entries in Indonesian and English; draft       |
-| `topics`   | Physics topic/experiment explanations and learning objectives | Initial GLB topic entries in Indonesian and English; draft           |
-| `articles` | Supporting explanatory articles                               | Initial motion-introduction entries in Indonesian and English; draft |
+| Collection | Purpose | Current status |
+| --- | --- | --- |
+| `labs` | Laboratory metadata and domain grouping | Initial Mechanics Lab entries in Indonesian and English; draft |
+| `topics` | Physics topic/experiment explanations and learning objectives | Initial GLB topic entries in Indonesian and English; draft |
+| `articles` | Supporting explanatory articles | Initial motion-introduction entries in Indonesian and English; draft |
 
 Each collection is registered with a schema and a local Markdown glob loader. The loader preserves locale subdirectories in entry IDs (for example, `id/mechanics` and `en/mechanics`) so collection references remain unambiguous. The initial entries are real draft content records, not published pages or route placeholders.
 
@@ -25,7 +25,7 @@ Every collection uses these shared concepts:
 
 - `title`: human-readable localized title.
 - `description`: concise localized summary.
-- `locale`: fixed `id` or `en` value.
+- `locale`: one of the identifiers exported by `src/i18n/config.ts` and validated by the content schema.
 - `slug`: lowercase kebab-case URL segment.
 - `translationKey`: stable language-independent identity shared by translated entries.
 - `status`: `draft` or `published`.
@@ -94,6 +94,6 @@ Do not store executable JavaScript/TypeScript, arbitrary HTML scripts, solver fu
 - Labs, topics, and articles have explicit typed schemas.
 - Localized entries have stable translation identity and validated locale values.
 - Topic-to-lab and article-to-topic relationships use typed collection references.
-- Draft/published lifecycle is explicit and draft content is excluded from public route generation.
+- Draft/published lifecycle is explicit and draft content is excluded from public routes.
 - Content remains separate from solver code, simulation state, and UI components.
 - Initial Indonesian/English draft records validate without creating public placeholder pages.
