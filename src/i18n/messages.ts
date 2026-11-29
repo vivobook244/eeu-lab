@@ -23,7 +23,6 @@ export interface HomeMessages {
   headerBadge: string;
   switchLanguageLabel: string;
   switchLanguageAriaLabel: string;
-  statusBadge: string;
   heroEyebrow: string;
   tagline: string;
   introduction: string;
@@ -45,7 +44,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     headerBadge: "LABORATORIUM FISIKA INTERAKTIF",
     switchLanguageLabel: "English",
     switchLanguageAriaLabel: "Ganti bahasa ke English",
-    statusBadge: "DALAM PENGEMBANGAN",
     heroEyebrow: "LABORATORIUM FISIKA INTERAKTIF",
     tagline: "Explore. Experiment. Understand.",
     introduction: "Pelajari fisika dengan mengeksplorasi konsep, mengubah parameter, melakukan eksperimen, dan memahami hasilnya.",
@@ -90,7 +88,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     headerBadge: "INTERACTIVE PHYSICS LABORATORY",
     switchLanguageLabel: "Bahasa Indonesia",
     switchLanguageAriaLabel: "Switch language to Bahasa Indonesia",
-    statusBadge: "IN DEVELOPMENT",
     heroEyebrow: "INTERACTIVE PHYSICS LABORATORY",
     tagline: "Explore. Experiment. Understand.",
     introduction: "Learn physics by exploring concepts, changing parameters, running experiments, and understanding the results.",
