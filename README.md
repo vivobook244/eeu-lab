@@ -12,6 +12,7 @@ EEU LAB is an interactive physics laboratory focused on helping learners explore
 - Tailwind CSS (added in Phase 1.4)
 - ESLint and Prettier (added in Phase 1.5)
 - Vitest (added in Phase 1.6)
+- Playwright (added in Phase 1.7)
 
 ## Requirements
 
@@ -52,6 +53,16 @@ npm run test:run
 npm run test:watch
 ```
 
+Run browser end-to-end tests against the production preview:
+
+```bash
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+To test a deployed environment instead, set `PLAYWRIGHT_BASE_URL` to its URL before running `npm run test:e2e`. When this variable is set, Playwright does not start a local preview server.
+
 Check formatting or apply formatting:
 
 ```bash
@@ -59,7 +70,7 @@ npm run format:check
 npm run format
 ```
 
-Build for production (includes type diagnostics and lint):
+Build for production (includes type diagnostics, lint, formatting, and unit tests):
 
 ```bash
 npm run build
