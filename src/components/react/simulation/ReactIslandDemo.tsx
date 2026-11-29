@@ -1,6 +1,20 @@
 import { useState } from "react";
 
-export default function ReactIslandDemo() {
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  statusLabel: string;
+  buttonLabel: string;
+}
+
+export default function ReactIslandDemo({
+  eyebrow,
+  title,
+  description,
+  statusLabel,
+  buttonLabel,
+}: Props) {
   const [interactionCount, setInteractionCount] = useState(0);
 
   return (
@@ -9,20 +23,16 @@ export default function ReactIslandDemo() {
       aria-labelledby="react-island-title"
     >
       <div>
-        <p className="mb-2 text-[0.68rem] font-bold tracking-[0.16em] text-blue-700">
-          UJI INTEGRASI
-        </p>
+        <p className="mb-2 text-[0.68rem] font-bold tracking-[0.16em] text-blue-700">{eyebrow}</p>
         <h2 id="react-island-title" className="text-lg font-bold tracking-tight text-slate-900">
-          Komponen interaktif siap diuji
+          {title}
         </h2>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          Bagian ini dirender oleh Astro dan dihidupkan oleh React di browser.
-        </p>
+        <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
         <p className="text-sm text-slate-600" aria-live="polite">
-          Interaksi berhasil:{" "}
+          {statusLabel}:{" "}
           <strong className="text-slate-950 tabular-nums">{interactionCount}</strong>
         </p>
         <button
@@ -30,7 +40,7 @@ export default function ReactIslandDemo() {
           type="button"
           onClick={() => setInteractionCount((count) => count + 1)}
         >
-          Uji interaksi React
+          {buttonLabel}
         </button>
       </div>
     </section>
