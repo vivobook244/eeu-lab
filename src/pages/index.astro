@@ -1,22 +1,17 @@
 ---
 import ReactIslandDemo from "../components/react/simulation/ReactIslandDemo";
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
 const title = "EEU LAB";
 const description =
   "Explore. Experiment. Understand. Laboratorium fisika interaktif untuk belajar melalui eksperimen.";
 ---
 
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#f8fafc" />
-    <title>{title} — Laboratorium Fisika Interaktif</title>
-  </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
+<BaseLayout
+  title={`${title} — Laboratorium Fisika Interaktif`}
+  description={description}
+  lang="id"
+>
     <div class="relative isolate min-h-screen overflow-hidden">
       <div
         aria-hidden="true"
@@ -106,5 +101,4 @@ const description =
         <p>Explore. Experiment. Understand.</p>
       </footer>
     </div>
-  </body>
-</html>
+</BaseLayout>
