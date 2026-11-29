@@ -173,12 +173,18 @@ Exit criteria: development server and production build work; linting and tests e
   - Define hydration and browser API boundaries
   - Avoid generic component libraries, empty folders, and abstractions without repeated real use
 - 2.4 Establish content data model
+  - Use Astro build-time content collections with local Markdown loaders and Zod schemas
+  - Define typed labs, topics, and articles collections
+  - Define locale, stable translation identity, slug, status, ordering, and relationships
+  - Use typed collection references for topic-to-lab and article-to-topic relationships
+  - Define draft/published lifecycle and ensure drafts are excluded from public routes
+  - Keep physics solver definitions and mutable experiment state outside content files
 - 2.5 Establish Indonesian/English localization structure
 - 2.6 Establish SEO metadata strategy
 - 2.7 Establish error and not-found handling
 - 2.8 Establish client state strategy
 
-Exit criteria: application structure supports content pages and interactive simulations without premature backend dependencies. Phase 2.1 requires a shared typed Astro document layout used by the homepage. Phase 2.2 requires a documented locale-first route map, page responsibilities, static route-generation rules, and a safe migration plan for the temporary root page. Phase 2.3 requires explicit Astro/React component responsibilities, dependency direction, state ownership, hydration rules, and a reuse policy that avoids premature abstractions.
+Exit criteria: application structure supports content pages and interactive simulations without premature backend dependencies. Phase 2.1 requires a shared typed Astro document layout used by the homepage. Phase 2.2 requires a documented locale-first route map, page responsibilities, static route-generation rules, and a safe migration plan for the temporary root page. Phase 2.3 requires explicit Astro/React component responsibilities, dependency direction, state ownership, hydration rules, and a reuse policy that avoids premature abstractions. Phase 2.4 requires validated Astro content collections for labs, topics, and articles, locale/translation metadata, typed references, and a draft/published lifecycle that keeps unreviewed content out of public routes.
 
 ### Phase 3 — UI/UX Foundation
 
