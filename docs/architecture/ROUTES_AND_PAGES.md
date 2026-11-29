@@ -17,13 +17,13 @@ Route files are composition boundaries. They resolve a URL, load validated conte
 
 ## 3. Canonical public route map
 
-| Route pattern | Page type | Responsibility |
-| --- | --- | --- |
-| `/[locale]/` | Localized homepage | Introduce EEU LAB and direct learners to the available physics laboratories. |
-| `/[locale]/labs/` | Laboratory directory | List available laboratories and learning areas. |
-| `/[locale]/labs/[labSlug]/` | Laboratory overview | Explain one laboratory and link to its topics/experiments. |
-| `/[locale]/physics/[domain]/[topicSlug]/` | Topic and experiment | Explain a physics topic and compose its interactive experiment when available. |
-| `/[locale]/articles/[articleSlug]/` | Supporting article | Present a focused explanatory article related to a physics topic or experiment. |
+| Route pattern                             | Page type            | Responsibility                                                                  |
+| ----------------------------------------- | -------------------- | ------------------------------------------------------------------------------- |
+| `/[locale]/`                              | Localized homepage   | Introduce EEU LAB and direct learners to the available physics laboratories.    |
+| `/[locale]/labs/`                         | Laboratory directory | List available laboratories and learning areas.                                 |
+| `/[locale]/labs/[labSlug]/`               | Laboratory overview  | Explain one laboratory and link to its topics/experiments.                      |
+| `/[locale]/physics/[domain]/[topicSlug]/` | Topic and experiment | Explain a physics topic and compose its interactive experiment when available.  |
+| `/[locale]/articles/[articleSlug]/`       | Supporting article   | Present a focused explanatory article related to a physics topic or experiment. |
 
 Initial locale values:
 
