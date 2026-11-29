@@ -7,12 +7,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 1 — Project Initialization
-- Current subphase: 1.8 — Configure package scripts and environment handling (next)
+- Current subphase: 1.8 — Configure package scripts and environment handling (implementation in progress; validation pending)
 - Overall status: IN PROGRESS
 - Phase 1.1 status: IMPLEMENTED (Vercel dependency installation and production build PASS; committed lockfile pending; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `6b34b86c020712c61588b36d40c2d9e7defd67a2`
-- Latest documentation commit before this progress update: `36fc86464061a52433acaafd882eb60e693b929b`
-- Next planned work: Continue Phase 1.8 — package scripts and environment handling. Phase 1.1 still requires a committed npm lockfile.
+- Latest phase artifact commit: `980da3386daf893c6461da601077d42218b417aa`
+- Latest documentation commit before this progress update: `980da3386daf893c6461da601077d42218b417aa`
+- Next planned work: Validate Phase 1.8 package scripts and environment documentation through Vercel/GitHub Actions. Phase 1.1 still requires a committed npm lockfile.
 
 ## Status definitions
 
@@ -37,10 +37,11 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 1.2 | Integrate React | VERIFIED | Official integration and hydrated React island deployed; user confirmed the interactive counter works in the Vercel deployment on 2026-11-26. |
 | 1.3 | Configure strict TypeScript | VERIFIED | Vercel build on 2026-11-27: `astro check` reported 0 errors, 0 warnings, 0 hints; Astro static production build and deployment completed successfully. |
 | 1.4 | Integrate Tailwind CSS | VERIFIED | Vercel production build passed; project owner confirmed the landing page renders normally on desktop and mobile, and the React counter interaction had previously been confirmed working. |
-| 1.5 | Configure ESLint and Prettier | VERIFIED | GitHub Vercel status for latest `main` commit `1bcd8322a3ddc793e40147172128ca9d9de59948` is `success`; production build gate includes diagnostics, ESLint, Prettier, Vitest, and Astro build. |
+| 1.5 | Configure ESLint and Prettier | VERIFIED | Vercel deployment status for commit `1bcd8322a3ddc793e40147172128ca9d9de59948` is `success`; the production gate includes diagnostics, ESLint, Prettier, Vitest, and Astro build. |
 | 1.6 | Configure Vitest | VERIFIED | Vercel build on 2026-11-27 installed dependencies, ran Vitest 5.1.2 successfully, and completed Astro production build/deployment. Runner reported no test files; temporary `passWithNoTests` allows this until Phase 4 adds real physics tests. |
-| 1.7 | Configure Playwright | VERIFIED | Vercel deployment succeeded and GitHub Actions run `46226795292` passed the production build plus all 6 desktop/mobile Chromium E2E tests on commit `6b34b86`. |
-| 1.8–1.9 | Remaining Phase 1 setup | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
+| 1.7 | Configure Playwright | VERIFIED | Vercel deployment and GitHub Actions run `46226889943` passed; all 6 desktop/mobile Chromium E2E tests passed on commit `980da33`. |
+| 1.8 | Configure package scripts and environment handling | IN PROGRESS | Consolidated validation command and environment policy are being documented; Vercel/GitHub Actions validation pending. |
+| 1.9 | Configure Vercel deployment | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -1067,3 +1068,55 @@ Run the new GitHub Actions E2E workflow. If green, continue to Phase 1.8; if red
 **Next**
 
 Continue Phase 1.8 — Configure package scripts and environment handling. If a later quality gate is red, repair it before proceeding.
+
+### 2026-11-29 — Phase 1.8 package and environment handling implemented
+
+**Phase:** 1 — Project Initialization  
+**Subphase:** 1.8 — Configure package scripts and environment handling  
+**Status:** IMPLEMENTED
+
+**Preflight inspection**
+
+- Confirmed repository `vivobook244/eeu-lab`, sole working branch `main`, and latest pre-implementation commit `980da3386daf893c6461da601077d42218b417aa`.
+- Audited `package.json`, README setup instructions, `.gitignore`, Astro configuration, and existing deployment workflow.
+- Confirmed the application currently has no environment-variable consumers and Astro builds as a static site.
+- Confirmed `.gitignore` excludes `.env` and `.env.*` while permitting an intentional `.env.example`.
+- No additional branch was created.
+
+**Implementation**
+
+- Added a single `npm run validate` command for Astro diagnostics, ESLint, Prettier check, and Vitest.
+- Refactored `npm run build` to reuse `npm run validate` before Astro static generation; quality-gate commands are no longer duplicated in the build script.
+- Updated README instructions to distinguish the consolidated validation command, individual checks, and the separate Playwright E2E command.
+- Added `docs/development/ENVIRONMENT.md` documenting the current no-variable requirement and rules for future public/server-only values, Vercel scopes, validation, examples, and secret handling.
+- Did not add `.env.example`, a schema package, or unused runtime configuration because there are no environment variables to document yet.
+
+**Files updated or created**
+
+- `package.json`
+- `README.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/development/ENVIRONMENT.md` (new)
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Implementation commits**
+
+- `542e3af12225309c685987e036f97a17b80100e2` — `build: consolidate project validation command`
+- `c8d1f4b7932bb4ae65d77fa6e7ff9b849c500d67` — `docs: define application environment policy`
+- `503df74681f0b4ab718498ba5d8d589e21afb5be` — `docs: document consolidated validation command`
+- `c7faf45812753d1347eb05c5a1196d76069e2deb` — `docs: define Phase 1.8 acceptance criteria`
+
+**Validation**
+
+- GitHub read-back and source inspection: pending final review.
+- Vercel and GitHub Actions quality-gate validation: pending.
+- Phase remains IMPLEMENTED until the latest deployment and browser workflow pass.
+
+**Limitations**
+
+- `package-lock.json` is still absent; Phase 1.1 remains IMPLEMENTED, not VERIFIED.
+- No environment variables are currently required. Future variable-specific validation must be added with the first real consumer.
+
+**Next**
+
+Validate the latest `main` commit. If green, proceed to Phase 1.9 — Configure Vercel deployment; if red, repair the issue first.
