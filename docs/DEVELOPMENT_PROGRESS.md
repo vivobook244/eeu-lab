@@ -7,12 +7,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 1 — Project Initialization
-- Current subphase: 1.7 — Configure Playwright (implementation in progress; GitHub Actions validation pending)
+- Current subphase: 1.8 — Configure package scripts and environment handling (next)
 - Overall status: IN PROGRESS
 - Phase 1.1 status: IMPLEMENTED (Vercel dependency installation and production build PASS; committed lockfile pending; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `1bcd8322a3ddc793e40147172128ca9d9de59948`
-- Latest documentation commit before this progress update: `1bcd8322a3ddc793e40147172128ca9d9de59948`
-- Next planned work: Validate the Playwright GitHub Actions workflow and browser smoke tests. Phase 1.1 still requires a committed npm lockfile.
+- Latest phase artifact commit: `6b34b86c020712c61588b36d40c2d9e7defd67a2`
+- Latest documentation commit before this progress update: `36fc86464061a52433acaafd882eb60e693b929b`
+- Next planned work: Continue Phase 1.8 — package scripts and environment handling. Phase 1.1 still requires a committed npm lockfile.
 
 ## Status definitions
 
@@ -39,7 +39,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 1.4 | Integrate Tailwind CSS | VERIFIED | Vercel production build passed; project owner confirmed the landing page renders normally on desktop and mobile, and the React counter interaction had previously been confirmed working. |
 | 1.5 | Configure ESLint and Prettier | VERIFIED | GitHub Vercel status for latest `main` commit `1bcd8322a3ddc793e40147172128ca9d9de59948` is `success`; production build gate includes diagnostics, ESLint, Prettier, Vitest, and Astro build. |
 | 1.6 | Configure Vitest | VERIFIED | Vercel build on 2026-11-27 installed dependencies, ran Vitest 5.1.2 successfully, and completed Astro production build/deployment. Runner reported no test files; temporary `passWithNoTests` allows this until Phase 4 adds real physics tests. |
-| 1.7 | Configure Playwright | IN PROGRESS | Playwright 1.65.1, desktop/mobile Chromium smoke tests, and dedicated GitHub Actions workflow are being added; CI validation pending. |
+| 1.7 | Configure Playwright | VERIFIED | Vercel deployment succeeded and GitHub Actions run `46226795292` passed the production build plus all 6 desktop/mobile Chromium E2E tests on commit `6b34b86`. |
 | 1.8–1.9 | Remaining Phase 1 setup | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
@@ -1008,3 +1008,62 @@ Deploy the latest `main` commit and inspect the Vercel build output. If formatti
 **Next**
 
 Run the new GitHub Actions E2E workflow. If green, continue to Phase 1.8; if red, inspect logs and repair before proceeding.
+
+### 2026-11-29 — Phase 1.7 Playwright verified
+
+**Phase:** 1 — Project Initialization  
+**Subphase:** 1.7 — Configure Playwright  
+**Status:** VERIFIED
+
+**Preflight and implementation**
+
+- Confirmed repository `vivobook244/eeu-lab`, sole working branch `main`, and final tested commit `6b34b86c020712c61588b36d40c2d9e7defd67a2`.
+- Added exact `@playwright/test 1.65.1` and `@types/node 22.20.7` dependencies.
+- Added `playwright.config.ts` with desktop Chromium and Pixel 7 mobile Chromium projects.
+- Configured local production preview by default and optional deployed-site testing through `PLAYWRIGHT_BASE_URL`.
+- Added three semantic homepage smoke tests covering page identity/content, hydrated React interaction, and horizontal overflow.
+- Added a dedicated GitHub Actions workflow that builds the site, installs Chromium, runs E2E tests, and uploads diagnostics. E2E tests remain outside the Vercel build command.
+- Added Playwright scripts, README instructions, test strategy, roadmap criteria, and ignored test artifacts.
+- No additional branch was created.
+
+**Implementation and repair commits**
+
+- `7c50a8e4c3400b1bdd45d37d4bc6e285134b7617` — `build: add Playwright end-to-end test tooling`
+- `4469a5cc0e2289ee56d67157458582b303a953ab` — `docs: document Playwright test workflow`
+- `d26e5da3d12370253883086f74efeefd5cc8d2d1` — `chore: ignore Playwright test artifacts`
+- `0287dbc71c74e1c0b5776439185375a261484361` — `test: define Playwright browser test strategy`
+- `db9c17c5b1236619ade9df464e987bc43b95389b` — `docs: define Playwright phase acceptance criteria`
+- `36fc86464061a52433acaafd882eb60e693b929b` — `docs: record Playwright implementation start`
+- `160043719ed156d72f4ec925f921bc1a1366f361` — `test: configure Playwright browser projects`
+- `2ed63d37301d14a44d8e588916d4fffb7d8be955` — `test: add homepage browser smoke tests`
+- `2e1afaf211d87649310302df360885e315d93191` — `ci: run Playwright browser smoke tests`
+- `c94fcaaa54f2fe26d6a60f3e3fac2045f71d502b` — `build: add Node.js type definitions for Playwright`
+- `09e58f80121b8a925250292dc2769c07dbed6ffd` — `fix: satisfy strict Playwright configuration types`
+- `987522aeec6e6836a009e0cd4ba043c25dec86b7` — `test: make homepage heading assertion resilient`
+- `e86bb9ff9bd85b69872aaf0affe2b1846974e8ff` — `style: format Playwright configuration`
+- `6b34b86c020712c61588b36d40c2d9e7defd67a2` — `chore: remove one-time Playwright formatting workflow`
+
+**Validation evidence**
+
+- GitHub Actions run `46226795292`: SUCCESS.
+- Dependency installation: PASS.
+- Production quality gate (`astro check`, ESLint, Prettier, Vitest, Astro build): PASS.
+- Chromium and system dependency installation: PASS.
+- Playwright: 6 tests passed across desktop Chromium and Pixel 7 mobile Chromium (3 tests per project).
+- Vercel combined commit status for `6b34b86c020712c61588b36d40c2d9e7defd67a2`: SUCCESS.
+- Temporary one-time formatting workflow was removed after the formatting commit.
+
+**Failures found and repaired during validation**
+
+- Initial diagnostics identified missing Node.js global type definitions and an optional `workers: undefined` value incompatible with `exactOptionalPropertyTypes`. Added the pinned Node 22 type definitions and conditionally omitted `workers` outside CI; strict TypeScript settings were preserved.
+- The next quality-gate run identified a Prettier-only formatting issue in `playwright.config.ts`. The project-pinned Prettier formatter corrected it; the subsequent full build and E2E run passed.
+
+**Scope and limitations**
+
+- Current browser matrix covers Chromium desktop and Pixel 7 mobile emulation only. Firefox, WebKit/Safari, and a full accessibility audit remain for later QA.
+- These are initial homepage smoke tests, not physics simulation journeys; simulation E2E coverage will be added when the first experiments exist.
+- `package-lock.json` is still absent. Phase 1.1 remains IMPLEMENTED, not VERIFIED.
+
+**Next**
+
+Continue Phase 1.8 — Configure package scripts and environment handling. If a later quality gate is red, repair it before proceeding.
