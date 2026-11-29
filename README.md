@@ -95,6 +95,7 @@ npm run preview
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Development progress](docs/DEVELOPMENT_PROGRESS.md)
 - [Development workflow](docs/development/DEVELOPMENT_WORKFLOW.md)
+- [Environment configuration](docs/development/ENVIRONMENT.md)
 - [Architecture](docs/architecture/APPLICATION_ARCHITECTURE.md)
 - [Project structure](docs/architecture/PROJECT_STRUCTURE.md)
 - [Coding standards](docs/architecture/CODING_STANDARDS.md)
