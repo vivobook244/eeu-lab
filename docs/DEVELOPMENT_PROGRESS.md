@@ -7,12 +7,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 1 — Project Initialization
-- Current subphase: 1.9 — Configure Vercel deployment (implementation in progress; final deployment/CI validation pending)
+- Current subphase: 1.1 — Commit npm lockfile (remaining Phase 1 acceptance item)
 - Overall status: IN PROGRESS
 - Phase 1.1 status: IMPLEMENTED (Vercel dependency installation and production build PASS; committed lockfile pending; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `93891c755e23ba331dcdfc711c9d0e66f6873568`
-- Latest documentation commit before this progress update: `93891c755e23ba331dcdfc711c9d0e66f6873568`
-- Next planned work: Validate the Phase 1.9 deployment guide and Vercel workflow on the latest `main` commit. Phase 1.1 still requires a committed npm lockfile.
+- Latest phase artifact commit: `afe0b9e44a922faa27fe5327513adcb8d740c888`
+- Latest documentation commit before this progress update: `680b06ebfe53b90d2f5bd2eda3e515c03309a453`
+- Next planned work: Generate and validate the committed npm lockfile to close Phase 1.1. Phase 1 still cannot close until this requirement is met.
 
 ## Status definitions
 
@@ -41,7 +41,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 1.6 | Configure Vitest | VERIFIED | Vercel build on 2026-11-27 installed dependencies, ran Vitest 5.1.2 successfully, and completed Astro production build/deployment. Runner reported no test files; temporary `passWithNoTests` allows this until Phase 4 adds real physics tests. |
 | 1.7 | Configure Playwright | VERIFIED | Vercel deployment and GitHub Actions run `46226889943` passed; all 6 desktop/mobile Chromium E2E tests passed on commit `980da33`. |
 | 1.8 | Configure package scripts and environment handling | VERIFIED | Vercel status for commit `14670073` is `success`; GitHub Actions run `46227040576` passed the consolidated validation/build and all 6 desktop/mobile E2E tests. |
-| 1.9 | Configure Vercel deployment | IN PROGRESS | Documenting the verified static Astro/Vercel workflow; final deployment and CI validation pending. |
+| 1.9 | Configure Vercel deployment | VERIFIED | Vercel deployment and GitHub Actions run `46227218049` passed on commit `afe0b9e`; static Astro build, quality gates, and 6 browser tests passed. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -1214,3 +1214,41 @@ Proceed to Phase 1.9 — Configure Vercel deployment. Preserve the single-branch
 **Next**
 
 Validate the latest `main` commit through Vercel and GitHub Actions. If green, close Phase 1.9 and Phase 1; if red, repair before marking VERIFIED.
+
+### 2026-11-29 — Phase 1.9 Vercel deployment verified
+
+**Phase:** 1 — Project Initialization  
+**Subphase:** 1.9 — Configure Vercel deployment  
+**Status:** VERIFIED
+
+**Verification evidence**
+
+- Verified commit `afe0b9e44a922faa27fe5327513adcb8d740c888` on the sole branch `main`.
+- GitHub combined commit status reports Vercel: `success`.
+- GitHub Actions browser workflow run `46227218049`: `success`.
+- The workflow installed dependencies, ran the consolidated validation and Astro static build, installed Chromium, and passed all 6 desktop/mobile browser tests.
+- Confirmed the deployment guide, README link, and roadmap acceptance criteria are present in the final GitHub tree.
+- Confirmed the repository still has exactly one branch: `main`.
+
+**Deployment decisions and scope**
+
+- Vercel's existing GitHub connection and Astro framework detection are sufficient for the current static site; no `vercel.json` or Astro server adapter was added.
+- The documented production build command is `npm run build`; the static output directory is `dist/`.
+- The production workflow is based on `main`; the project remains single-branch.
+- Custom-domain configuration and preview-branch behavior remain deferred and are not claimed as verified.
+
+**Commits**
+
+- `0fad28ce3bc938f8e99005e1eaf75483c679fa54` — `docs: define Vercel deployment workflow`
+- `58f58812f45cf0aa6f20ba1b9dceacf4190469e5` — `docs: link Vercel deployment guide`
+- `680b06ebfe53b90d2f5bd2eda3e515c03309a453` — `docs: define Vercel deployment acceptance criteria`
+- `afe0b9e44a922faa27fe5327513adcb8d740c888` — `docs: record Phase 1.9 deployment implementation`
+
+**Remaining Phase 1 blocker**
+
+- `package-lock.json` is still absent. Phase 1.1 remains IMPLEMENTED, not VERIFIED; therefore Phase 1 as a whole is not yet complete.
+- The next task is to generate the npm lockfile using the repository-pinned Node.js runtime, validate with `npm ci`, and commit the lockfile on `main`.
+
+**Next**
+
+Complete the remaining Phase 1.1 lockfile requirement. Do not begin Phase 2 until the lockfile is committed and the final deployment checks are green.
