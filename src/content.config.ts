@@ -14,12 +14,14 @@ const domainSchema = z.enum([
 ]);
 const statusSchema = z.enum(["draft", "published"]);
 
-const labs = defineCollection({
-  loader: glob({
-    base: "./src/content/labs",
+const markdownLoader = (base: string) =>
+  glob({
+    base,
     pattern: "**/*.md",
     generateId: ({ entry }) => entry.replace(/\.md$/, ""),
-  }),
+  });
+const labs = defineCollection({
+  loader: markdownLoader("./src/content/labs"),
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(1),
@@ -33,11 +35,7 @@ const labs = defineCollection({
 });
 
 const topics = defineCollection({
-  loader: glob({
-    base: "./src/content/topics",
-    pattern: "**/*.md",
-    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
-  }),
+  loader: markdownLoader("./src/content/topics"),
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(1),
@@ -54,11 +52,7 @@ const topics = defineCollection({
 });
 
 const articles = defineCollection({
-  loader: glob({
-    base: "./src/content/articles",
-    pattern: "**/*.md",
-    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
-  }),
+  loader: markdownLoader("./src/content/articles"),
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(1),
