@@ -153,6 +153,11 @@ Exit criteria: development server and production build work; linting and tests e
 ### Phase 2 — Application Architecture
 
 - 2.1 Establish application layouts
+  - Create a typed shared Astro document layout for title, description, and locale
+  - Centralize the HTML document shell, viewport, description, theme color, and global stylesheet import
+  - Refactor the existing homepage to use the shared layout without changing its content or appearance
+  - Preserve Astro server rendering and the existing hydrated React island
+  - Validate document language, title, metadata, and React interaction in desktop/mobile browser tests
 - 2.2 Establish route and page architecture
 - 2.3 Establish reusable component boundaries
 - 2.4 Establish content data model
