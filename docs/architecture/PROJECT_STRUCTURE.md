@@ -85,7 +85,7 @@ docs/
   DECISIONS.md
 ```
 
-The tree is a target map, not a requirement to create every folder immediately. Remove or defer any subdirectory that has no concrete module yet. The canonical URL patterns, page types, and Astro static-route rules are defined in [ROUTES_AND_PAGES.md](./ROUTES_AND_PAGES.md). Component locations and dependency boundaries are defined in [COMPONENT_BOUNDARIES.md](./COMPONENT_BOUNDARIES.md).
+The tree is a target map, not a requirement to create every folder immediately. Remove or defer any subdirectory that has no concrete module yet. The canonical URL patterns, page types, and Astro static-route rules are defined in [ROUTES_AND_PAGES.md](./ROUTES_AND_PAGES.md). Component locations and dependency boundaries are defined in [COMPONENT_BOUNDARIES.md](./COMPONENT_BOUNDARIES.md). Content schemas and relationship rules are defined in [CONTENT_MODEL.md](./CONTENT_MODEL.md).
 
 ## 3. Directory responsibilities
 
@@ -95,7 +95,7 @@ The tree is a target map, not a requirement to create every folder immediately. 
 | `src/layouts/`                | Shared Astro document/page layouts                                      | Own document shell and metadata composition                   |
 | `src/components/astro/`       | Reusable Astro-only content and layout components                       | Keep static rendering where possible                          |
 | `src/components/react/`       | React islands and interactive UI                                        | UI orchestration only; no duplicated solver equations         |
-| `src/content/`                | Authored lessons and articles, grouped by locale                        | Data/content only; never execute arbitrary content code       |
+| `src/content/`                | Authored labs, topics, and articles, grouped by locale                  | Validated content only; never execute arbitrary content code  |
 | `src/i18n/`                   | Locale definitions, labels, and localization helpers                    | Avoid embedding page-specific content here                    |
 | `src/physics/`                | Pure physics domain: constants, units, math, model parameters, solvers  | Must not depend on UI, Astro, DOM, browser APIs, or renderers |
 | `src/simulation/runtime/`     | Lifecycle, clock, stepping, and solver coordination                     | May depend on Physics Domain; must not depend on React        |
