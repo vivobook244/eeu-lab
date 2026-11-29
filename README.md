@@ -4,6 +4,8 @@
 
 EEU LAB is an interactive physics laboratory focused on helping learners explore physics through scientifically grounded simulations.
 
+The public homepages are available in [Bahasa Indonesia](/id/) and [English](/en/).
+
 ## Technology
 
 - Astro
