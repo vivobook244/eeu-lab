@@ -32,8 +32,7 @@ export default function ReactIslandDemo({
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
         <p className="text-sm text-slate-600" aria-live="polite">
-          {statusLabel}:{" "}
-          <strong className="text-slate-950 tabular-nums">{interactionCount}</strong>
+          {statusLabel}: <strong className="text-slate-950 tabular-nums">{interactionCount}</strong>
         </p>
         <button
           className="rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"

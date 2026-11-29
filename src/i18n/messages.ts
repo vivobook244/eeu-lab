@@ -38,7 +38,8 @@ export interface HomeMessages {
 export const homeMessages: Record<Locale, HomeMessages> = {
   id: {
     pageTitle: "EEU LAB — Laboratorium Fisika Interaktif",
-    description: "Explore. Experiment. Understand. Laboratorium fisika interaktif untuk belajar melalui eksperimen.",
+    description:
+      "Explore. Experiment. Understand. Laboratorium fisika interaktif untuk belajar melalui eksperimen.",
     brand: "EEU LAB",
     brandAriaLabel: "Beranda EEU LAB",
     headerBadge: "LABORATORIUM FISIKA INTERAKTIF",
@@ -46,7 +47,8 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     switchLanguageAriaLabel: "Ganti bahasa ke English",
     heroEyebrow: "LABORATORIUM FISIKA INTERAKTIF",
     tagline: "Explore. Experiment. Understand.",
-    introduction: "Pelajari fisika dengan mengeksplorasi konsep, mengubah parameter, melakukan eksperimen, dan memahami hasilnya.",
+    introduction:
+      "Pelajari fisika dengan mengeksplorasi konsep, mengubah parameter, melakukan eksperimen, dan memahami hasilnya.",
     developmentStatus: "Sedang dalam pengembangan",
     focusLabel: "Fokus: Fisika",
     principlesAriaLabel: "Prinsip pembelajaran EEU LAB",
@@ -82,7 +84,8 @@ export const homeMessages: Record<Locale, HomeMessages> = {
   },
   en: {
     pageTitle: "EEU LAB — Interactive Physics Laboratory",
-    description: "Explore. Experiment. Understand. An interactive physics laboratory for learning through experiments.",
+    description:
+      "Explore. Experiment. Understand. An interactive physics laboratory for learning through experiments.",
     brand: "EEU LAB",
     brandAriaLabel: "EEU LAB home",
     headerBadge: "INTERACTIVE PHYSICS LABORATORY",
@@ -90,7 +93,8 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     switchLanguageAriaLabel: "Switch language to Bahasa Indonesia",
     heroEyebrow: "INTERACTIVE PHYSICS LABORATORY",
     tagline: "Explore. Experiment. Understand.",
-    introduction: "Learn physics by exploring concepts, changing parameters, running experiments, and understanding the results.",
+    introduction:
+      "Learn physics by exploring concepts, changing parameters, running experiments, and understanding the results.",
     developmentStatus: "Currently in development",
     focusLabel: "Focus: Physics",
     principlesAriaLabel: "EEU LAB learning principles",

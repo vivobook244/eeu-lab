@@ -11,9 +11,14 @@ test("Indonesian homepage renders localized content and language navigation", as
 
   await expect(page).toHaveTitle("EEU LAB — Laboratorium Fisika Interaktif");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("EEU LAB");
-  await expect(page.getByText("Pelajari fisika dengan mengeksplorasi konsep", { exact: false })).toBeVisible();
+  await expect(
+    page.getByText("Pelajari fisika dengan mengeksplorasi konsep", { exact: false }),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Jelajahi konsep" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Ganti bahasa ke English" })).toHaveAttribute("href", "/en/");
+  await expect(page.getByRole("link", { name: "Ganti bahasa ke English" })).toHaveAttribute(
+    "href",
+    "/en/",
+  );
 });
 
 test("English homepage renders localized content and language navigation", async ({ page }) => {
@@ -21,9 +26,13 @@ test("English homepage renders localized content and language navigation", async
 
   await expect(page).toHaveTitle("EEU LAB — Interactive Physics Laboratory");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("EEU LAB");
-  await expect(page.getByText("Learn physics by exploring concepts", { exact: false })).toBeVisible();
+  await expect(
+    page.getByText("Learn physics by exploring concepts", { exact: false }),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Explore concepts" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Switch language to Bahasa Indonesia" })).toHaveAttribute("href", "/id/");
+  await expect(
+    page.getByRole("link", { name: "Switch language to Bahasa Indonesia" }),
+  ).toHaveAttribute("href", "/id/");
 });
 
 test("language switcher navigates between localized homepages", async ({ page }) => {
@@ -56,7 +65,9 @@ test("English React interaction responds to user input", async ({ page }) => {
   await expect(interactionStatus).toContainText("Interactions completed: 1");
 });
 
-test("localized homepages fit the configured viewport without horizontal overflow", async ({ page }) => {
+test("localized homepages fit the configured viewport without horizontal overflow", async ({
+  page,
+}) => {
   for (const route of ["/id/", "/en/"]) {
     await page.goto(route);
 

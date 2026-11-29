@@ -96,7 +96,7 @@ The tree is a target map, not a requirement to create every folder immediately. 
 | `src/components/astro/`       | Reusable Astro-only content and layout components                       | Keep static rendering where possible                          |
 | `src/components/react/`       | React islands and interactive UI                                        | UI orchestration only; no duplicated solver equations         |
 | `src/content/`                | Authored labs, topics, and articles, grouped by locale                  | Validated content only; never execute arbitrary content code  |
-| `src/i18n/`                   | Supported locales, typed UI messages, and locale helpers                  | Keep content records in `src/content/`                        |
+| `src/i18n/`                   | Supported locales, typed UI messages, and locale helpers                | Keep content records in `src/content/`                        |
 | `src/physics/`                | Pure physics domain: constants, units, math, model parameters, solvers  | Must not depend on UI, Astro, DOM, browser APIs, or renderers |
 | `src/simulation/runtime/`     | Lifecycle, clock, stepping, and solver coordination                     | May depend on Physics Domain; must not depend on React        |
 | `src/simulation/measurement/` | Sampling and measurement data derived from simulation state             | Must preserve explicit units and time basis                   |

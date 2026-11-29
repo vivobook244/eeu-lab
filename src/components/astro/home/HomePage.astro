@@ -76,7 +76,10 @@ const languageSwitchUrl = getRelativeLocaleUrl(alternateLocale);
         </div>
       </section>
 
-      <section class="mx-auto mt-20 grid w-full max-w-5xl gap-4 sm:mt-24 sm:grid-cols-3" aria-label={messages.principlesAriaLabel}>
+      <section
+        class="mx-auto mt-20 grid w-full max-w-5xl gap-4 sm:mt-24 sm:grid-cols-3"
+        aria-label={messages.principlesAriaLabel}
+      >
         {messages.principles.map((principle) => (
           <article class="rounded-2xl border border-slate-200/80 bg-white/80 p-6 shadow-sm shadow-slate-900/[0.03]">
             <span class="text-xs font-bold tracking-[0.16em] text-blue-700">
@@ -88,7 +91,10 @@ const languageSwitchUrl = getRelativeLocaleUrl(alternateLocale);
         ))}
       </section>
 
-      <section class="mx-auto mt-16 w-full max-w-2xl sm:mt-20" aria-label={messages.interactionAriaLabel}>
+      <section
+        class="mx-auto mt-16 w-full max-w-2xl sm:mt-20"
+        aria-label={messages.interactionAriaLabel}
+      >
         <ReactIslandDemo
           client:load
           eyebrow={messages.interaction.eyebrow}
