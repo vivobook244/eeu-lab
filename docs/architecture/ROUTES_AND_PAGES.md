@@ -17,17 +17,18 @@ Route files are composition boundaries. They resolve a URL, load validated conte
 
 ## 3. Canonical public route map
 
-| Route pattern                             | Page type            | Responsibility                                                                  |
-| ----------------------------------------- | -------------------- | ------------------------------------------------------------------------------- |
-| `/[locale]/`                              | Localized homepage   | Introduce EEU LAB and direct learners to the available physics laboratories.    |
-| `/[locale]/labs/`                         | Laboratory directory | List available laboratories and learning areas.                                 |
-| `/[locale]/labs/[labSlug]/`               | Laboratory overview  | Explain one laboratory and link to its topics/experiments.                      |
-| `/[locale]/physics/[domain]/[topicSlug]/` | Topic and experiment | Explain a physics topic and compose its interactive experiment when available.  |
-| `/[locale]/articles/[articleSlug]/`       | Supporting article   | Present a focused explanatory article related to a physics topic or experiment. |
+| Route pattern | Page type | Responsibility |
+| --- | --- | --- |
+| `/` | Default-locale redirect | Redirect to `/id/`. |
+| `/[locale]/` | Localized homepage | Introduce EEU LAB and direct learners to the available physics laboratories. |
+| `/[locale]/labs/` | Laboratory directory | List available laboratories and learning areas. |
+| `/[locale]/labs/[labSlug]/` | Laboratory overview | Explain one laboratory and link to its topics/experiments. |
+| `/[locale]/physics/[domain]/[topicSlug]/` | Topic and experiment | Explain a physics topic and compose its interactive experiment when available. |
+| `/[locale]/articles/[articleSlug]/` | Supporting article | Present a focused explanatory article related to a physics topic or experiment. |
 
-Initial locale values:
+Supported locale values:
 
-- `id` — Indonesian.
+- `id` — Indonesian (default).
 - `en` — English.
 
 Initial domain and lab slugs should use stable identifiers such as `mechanics`; translated titles belong in localized content, not in URL slugs.
@@ -69,15 +70,15 @@ Initial domain and lab slugs should use stable identifiers such as `mechanics`; 
 - React islands are added only for real interaction and use the least aggressive hydration directive that meets the learning experience.
 - Do not introduce an Astro server adapter, API routes, or backend dependencies for route resolution.
 
-## 6. Current root route and migration
+## 6. Root route and locale routing
 
-The current `/` homepage is a temporary Indonesian bootstrap page from Phase 1. It is not yet the canonical localized homepage.
+Astro's built-in i18n routing prefixes both locales, including the default locale, and redirects the unprefixed root URL to `/id/`. The localized homepages are implemented at `/id/` and `/en/`; the root URL is not a third copy of the homepage.
 
-During Phase 2.5, move the Indonesian homepage to `/id/` and add `/en/` only when complete English content is ready. Decide the final `/` behavior at that point (locale chooser or a deliberate redirect) and validate it with the SEO rules in Phase 2.6. Do not add an empty English route or an early redirect to a page that does not exist.
+Other localized content routes are added only when their translated content is ready. Missing translations must not silently fall back to another locale.
 
 ## 7. Deferred routing concerns
 
-- Locale dictionaries and localized content loading are implemented in Phase 2.5.
+- Locale dictionaries and localized content loading are implemented in Phase 2.5; details are in [LOCALIZATION.md](./LOCALIZATION.md).
 - Canonical URLs, reciprocal `hreflang`, social metadata, and sitemap behavior are implemented in Phase 2.6.
 - Custom 404 handling and invalid dynamic-route behavior are implemented in Phase 2.7.
 - The content schema and static path source are implemented with the content model in Phase 2.4.
@@ -96,5 +97,5 @@ During Phase 2.5, move the Indonesian homepage to `/id/` and add `/en/` only whe
 - Locale-first URLs and slug conventions are documented.
 - Route, content, layout, and physics responsibilities are separated.
 - Static generation rules for dynamic routes are explicit.
-- Current root-route migration is documented without creating premature redirects or placeholder pages.
+- Root-route default-locale behavior is documented and verified.
 - Deferred localization, SEO, content schema, and 404 concerns are assigned to their correct phases.
