@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (next)
-- Current subphase: 2.2 — Establish route and page architecture (next)
+- Current subphase: 2.2 — Establish route and page architecture (implementation in progress; validation pending)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
@@ -1374,3 +1374,49 @@ Validate the shared layout through the full production quality gate and browser 
 **Next**
 
 Proceed to Phase 2.2 — Establish route and page architecture. Keep the public-first Astro model and single `main` branch.
+
+### 2026-11-29 — Phase 2.2 route and page architecture documented
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.2 — Establish route and page architecture  
+**Status:** IMPLEMENTED
+
+**Preflight inspection**
+
+- Confirmed repository `vivobook244/eeu-lab`, sole branch `main`, and pre-implementation commit `11729399bb86fb1277fedab40e1bc17ff419f87d`.
+- Reviewed the existing architecture, project structure, current root homepage, and the approved Indonesian/English URL convention.
+- Confirmed the current `/` homepage is still a temporary Indonesian bootstrap page and that no localized route pages exist yet.
+- No additional branch was created.
+
+**Implementation**
+
+- Added `docs/architecture/ROUTES_AND_PAGES.md` defining locale-first public route patterns for homepages, lab directory/overview pages, physics topic/experiment pages, and supporting articles.
+- Defined lowercase kebab-case slugs, fixed `id`/`en` locale segments, static Astro route generation, dynamic parameter validation, and the responsibilities of each page type.
+- Documented the temporary root homepage and a safe Phase 2.5 migration to `/id/` and `/en/`; no early redirect, empty English page, or placeholder route was added.
+- Linked the route specification from `APPLICATION_ARCHITECTURE.md` and `PROJECT_STRUCTURE.md`.
+- Expanded Phase 2.2 roadmap tasks and acceptance criteria.
+
+**Files created or updated**
+
+- `docs/architecture/ROUTES_AND_PAGES.md` (new)
+- `docs/architecture/APPLICATION_ARCHITECTURE.md`
+- `docs/architecture/PROJECT_STRUCTURE.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Implementation commits**
+
+- `07c27821d193bbea429befc1c822a29f85fdda41` — `docs: define public route and page architecture`
+- `493bfc6471d6fce0b4af4196259f08eb5bf63124` — `docs: link route architecture specification`
+- `c121036b8c5d57b15200ed08d6e9a2ec2efc27e3` — `docs: link route map from project structure`
+- `5ab116c2e6cdb8f45cb02cce3c8334a9445e02fb` — `docs: define Phase 2.2 route acceptance criteria`
+
+**Validation**
+
+- GitHub read-back and link/path review: pending.
+- This subphase changes architecture documentation only; application build/tests are not functionally required, though repository CI still runs its normal quality gate.
+- Phase remains IMPLEMENTED until the latest GitHub Actions and Vercel checks pass.
+
+**Next**
+
+Validate the route specification and continue to Phase 2.3 — Establish reusable component boundaries. Do not create page placeholders before content and localization phases define real content.
