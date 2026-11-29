@@ -11,8 +11,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `20ce8d99876db3e2c381450ea02dc6d56503dcd3`
-- Latest documentation commit before this progress update: `90c1a7df903422ba5763c23be8a0a8cd0af3a0df`
+- Latest phase artifact commit: `e1b4463a2a93f02a5b06071ce3d85a32b13eb3c3`
+- Latest documentation commit before this progress update: `4f090b1e6a148c55cf6f187cfd75794aa553c74e`
 - Next planned work: Generate and validate the committed npm lockfile to close Phase 1.1. Phase 1 still cannot close until this requirement is met.
 
 ## Status definitions
@@ -1673,3 +1673,75 @@ Validate every content record and relationship through Astro's content layer. If
 **Next**
 
 Proceed to Phase 2.5 — Establish localization structure. Use the existing `id`/`en` draft records and stable translation keys; do not publish incomplete translations.
+
+### 2026-11-29 — Phase 2.5 localization implemented; Vercel verification blocked
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.5 — Establish localization structure  
+**Status:** IMPLEMENTED (deployment verification BLOCKED)
+
+**Preflight inspection**
+
+- Confirmed repository `vivobook244/eeu-lab`, sole branch `main`, and pre-implementation commit `720a75466572c5e1ece7e5634cd2b9bcb614ae8a`.
+- Reviewed Astro's official i18n routing guide and configured the built-in routing model.
+- Confirmed the existing homepage was Indonesian-only at `/`, while content records already existed in both locales.
+- No additional branch was created.
+
+**Implementation**
+
+- Configured Astro i18n with default locale `id`, supported locales `id` and `en`, `prefixDefaultLocale: true`, and `redirectToDefaultLocale: true`.
+- Added typed locale configuration and shared typed UI message dictionaries.
+- Added one shared Astro homepage component and localized `/id/` and `/en/` page entry points.
+- Added a visible, keyboard-accessible language switcher using Astro's `getRelativeLocaleUrl()` helper.
+- Localized React island labels through typed component props.
+- Reused the supported locale tuple in the Astro content collection schema.
+- Root `/` redirects to `/id/`; missing translated topic/article pages do not silently fall back to another locale.
+- Added desktop/mobile E2E coverage for root redirect, both localized homepages, language switching, both React interactions, and horizontal overflow.
+- Added `docs/architecture/LOCALIZATION.md` and updated route, content, architecture, project structure, roadmap, and README documentation.
+
+**Implementation commits**
+
+- `12d4293cec2f0ad989d3b06ff17b8e289caa9d6d` — `feat: configure Astro locale routing`
+- `c534983d05e0641be38a1805bf0956b82a6285d5` — `feat: add typed locale configuration`
+- `8a2856918857f9b5bff103dfa047554072aefefe` — `feat: add Indonesian and English UI messages`
+- `984644fdff8ce1e79474b578020685d1c5c146ca` — `feat: add shared localized homepage component`
+- `f9ad5c4e83febdefb025317f0f9dc14ba2816387` — `feat: add Indonesian homepage route`
+- `197ad3818da3f4532d19448d569a1c30cb52c3c1` — `feat: add English homepage route`
+- `384c21bd8b124f056300cb9bfca0904d87e2e35b` — `refactor: route root to default locale`
+- `b8551a8770dec9614591440b5477ea2b0b0a5577` — `feat: localize React island props`
+- `0edca0792ef60519f7d7685945171e4d3f6259e8` — `refactor: reuse locale identifiers in content schemas`
+- `afcf6d06a3b015a71e1e2ed7dbe802edacbec5e5` — `test: cover localized homepage routes`
+- `e0a39c032e11bcd836543752d86153dfc4cf6888` — `docs: define localization architecture`
+- `2e2a085148763272440940540ad89d4142915e15` — `docs: update localized route behavior`
+- `f7d5bb688e87a32b4a3ee86beefc99a29435d115` — `docs: link content model to locale configuration`
+- `1c74c1e204dffcb676070db70857d486edd58a6d` — `docs: link localization architecture`
+- `b851dad67ef29c6e02c4d38fa61dcc7ce4ce6444` — `docs: document i18n source structure`
+- `7abac5df1d403394ef7f0a5095493646d92117b9` — `docs: define Phase 2.5 localization acceptance criteria`
+- `4f090b1e6a148c55cf6f187cfd75794aa553c74e` — `docs: document localized homepage URLs`
+- `1ef3c0c4988dde3e5391b3db7e82b04e90eedb65` — `style: format localization implementation`
+- `e1b4463a2a93f02a5b06071ce3d85a32b13eb3c3` — `chore: remove one-time localization formatter`
+
+**GitHub Actions validation**
+
+- GitHub Actions run `46229213145`: SUCCESS.
+- `npm ci`: PASS.
+- Astro diagnostics, ESLint, Prettier, Vitest runner, and Astro production build: PASS.
+- Playwright: 14/14 tests passed across desktop Chromium and Pixel 7 mobile Chromium.
+- Tests passed for root redirect, Indonesian and English homepage content, language-switch navigation, localized React interactions, and viewport overflow.
+
+**Vercel deployment status**
+
+- Vercel status for final commit `e1b4463a2a93f02a5b06071ce3d85a32b13eb3c3`: FAILURE with target `build-rate-limit`.
+- This is a Vercel platform build-rate limit response, not an Astro/TypeScript build diagnostic. The GitHub Actions production build and browser tests passed.
+- Do not weaken the build command, remove checks, or change application code to work around a platform quota.
+- Phase 2.5 remains IMPLEMENTED, not VERIFIED, until Vercel successfully deploys the final commit.
+
+**Temporary workflow cleanup**
+
+- The one-time localization formatter workflow was removed after the formatting commit.
+- No temporary formatter workflow remains in the repository.
+- The permanent browser E2E workflow continues to install dependencies with `npm ci` from the committed lockfile.
+
+**Next**
+
+Wait for Vercel's build-rate limit to clear or for the project owner to resolve the account limit, then redeploy `main` and verify the same commit. Do not proceed to Phase 2.6 until Vercel reports success.
