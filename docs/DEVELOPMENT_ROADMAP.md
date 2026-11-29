@@ -1,7 +1,7 @@
 # EEU LAB — Development Roadmap
 
 Version: 1.0
-Last updated: 2026-11-26
+Last updated: 2026-11-29
 Repository: https://github.com/vivobook244/eeu-lab
 Working branch: `main`
 
@@ -128,6 +128,11 @@ Exit criteria: engineering decisions and workflow are documented; repository bas
   - Allow an empty test suite only during the tooling bootstrap; remove that allowance when the first domain unit tests are introduced
   - Verify the runner initializes and the production build completes in Vercel
 - 1.7 Configure Playwright
+  - Add a pinned Playwright Test dependency and separate E2E test directory
+  - Configure desktop and mobile Chromium smoke-test projects
+  - Support both local production preview and an explicitly supplied deployed base URL
+  - Run browser tests in a dedicated GitHub Actions workflow, outside the Vercel build gate
+  - Verify homepage semantics and the hydrated React interaction
 - 1.8 Configure package scripts and environment handling
 - 1.9 Configure Vercel deployment
 
