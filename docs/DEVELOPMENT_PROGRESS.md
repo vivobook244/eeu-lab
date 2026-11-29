@@ -7,12 +7,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (next)
-- Current subphase: 2.3 — Establish reusable component boundaries (implementation in progress; validation pending)
+- Current subphase: 2.4 — Establish content data model (next)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `d422f3d794ba18e954be8f59476bd9b3c6d995b7`
-- Latest documentation commit before this progress update: `5ab116c2e6cdb8f45cb02cce3c8334a9445e02fb`
+- Latest phase artifact commit: `20fe7124f32b4350207b8065ddba6ec830cf99b7`
+- Latest documentation commit before this progress update: `6b80f895f986a295d8648fb4c4ed29ddeeeec307`
 - Next planned work: Generate and validate the committed npm lockfile to close Phase 1.1. Phase 1 still cannot close until this requirement is met.
 
 ## Status definitions
@@ -1512,3 +1512,47 @@ Proceed to Phase 2.3 — Establish reusable component boundaries. Keep route fil
 **Next**
 
 Validate the component-boundary specification and continue to Phase 2.4 — Establish content data model. Avoid implementing empty component directories before real content/components exist.
+
+### 2026-11-29 — Phase 2.3 component boundaries verified
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.3 — Establish reusable component boundaries  
+**Status:** VERIFIED
+
+**Verification evidence**
+
+- Verified final commit `20fe7124f32b4350207b8065ddba6ec830cf99b7` on the sole branch `main`.
+- Vercel combined commit status: `success`.
+- GitHub Actions browser workflow run `46228306470`: `success`.
+- Astro diagnostics, ESLint, Prettier, Vitest runner, and Astro static build: PASS.
+- Playwright: all 6 desktop/mobile Chromium homepage smoke tests passed.
+- Confirmed the temporary formatter workflow was removed and only the permanent project workflows remain.
+
+**Implementation commits**
+
+- `6f11cafdac705698cf0a0e420abd2826857eb168` — `docs: define component boundaries`
+- `93519da71ed48d1f7e4d8c37b6a9e0c89db8156e` — `docs: link component boundaries from architecture`
+- `efefebdc26fc60fb6b52e044f7d2642664e58ff9` — `docs: link component boundaries from project structure`
+- `6b80f895f986a295d8648fb4c4ed29ddeeeec307` — `docs: define Phase 2.3 component acceptance criteria`
+- `d7d8916fe3c93f5ba3d876b532029cc48d7d9dd5` — `docs: record Phase 2.3 component boundaries`
+- `485b0022083720ac8e667d3e5f226809b4b78e6d` — `style: format component boundary document`
+- `20fe7124f32b4350207b8065ddba6ec830cf99b7` — `chore: remove one-time component formatter workflow`
+
+**Failure and repair record**
+
+- The initial documentation run passed Astro diagnostics and ESLint but failed Prettier on the component boundary table.
+- Applied the project's pinned Prettier output to the affected document and removed the temporary formatter workflow.
+- The subsequent Vercel deployment and full GitHub Actions browser workflow passed. No quality gate was weakened.
+
+**Acceptance criteria**
+
+- Astro layout, static Astro, interactive React, simulation UI, and shared UI primitive responsibilities are explicit: PASS.
+- Dependency direction between UI, runtime, physics, and visualization is explicit: PASS.
+- Transient UI state and authoritative simulation state ownership are explicit: PASS.
+- Typed prop contracts, physical-unit naming, and hydration rules are explicit: PASS.
+- Reuse policy avoids premature generic abstractions and empty directories: PASS.
+- Current React demo is identified as a temporary Phase 1 smoke fixture: PASS.
+
+**Next**
+
+Proceed to Phase 2.4 — Establish content data model. Define validated content records before creating placeholder topic or article pages.
