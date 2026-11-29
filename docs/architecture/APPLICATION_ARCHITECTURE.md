@@ -105,7 +105,7 @@ Rules:
 
 ## 6. Content architecture
 
-Use Astro content collections or the current supported Astro content API for authored lessons and articles. Define schemas with TypeScript/Zod validation supported by the selected Astro version.
+Use Astro build-time content collections for authored labs, topics, and articles. The current typed schemas and relationships are defined in [CONTENT_MODEL.md](./CONTENT_MODEL.md) and `src/content.config.ts`.
 
 Content should be separated from React UI and physics solver code.
 
