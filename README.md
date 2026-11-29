@@ -16,7 +16,7 @@ EEU LAB is an interactive physics laboratory focused on helping learners explore
 
 ## Requirements
 
-- Node.js 22.23.4 or newer
+- Node.js 22.23.4 (Node.js 22.x)
 - npm
 
 Use the repository-pinned Node version:
