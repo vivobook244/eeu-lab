@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (next)
-- Current subphase: 2.4 — Establish content data model (next)
+- Current subphase: 2.4 — Establish content data model (implementation in progress; validation pending)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
@@ -1556,3 +1556,62 @@ Validate the component-boundary specification and continue to Phase 2.4 — Esta
 **Next**
 
 Proceed to Phase 2.4 — Establish content data model. Define validated content records before creating placeholder topic or article pages.
+
+### 2026-11-29 — Phase 2.4 content data model implemented
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.4 — Establish content data model  
+**Status:** IMPLEMENTED
+
+**Preflight inspection**
+
+- Confirmed repository `vivobook244/eeu-lab`, sole branch `main`, and pre-implementation commit `20fe7124f32b4350207b8065ddba6ec830cf99b7`.
+- Reviewed the official Astro content collections guide and API for the current content loader/schema model.
+- Confirmed no content collection configuration or authored content records existed before this subphase.
+- No additional branch was created.
+
+**Implementation**
+
+- Added `src/content.config.ts` using Astro's build-time `glob()` loader, `defineCollection()`, `reference()`, and `astro/zod` schemas.
+- Defined `labs`, `topics`, and `articles` collections with validated locale, slug, translation key, status, ordering, and collection-specific metadata.
+- Added typed topic-to-lab and article-to-topic references.
+- Added Indonesian and English draft records for Mechanics Lab, GLB, and an introductory motion article.
+- All initial records use `status: draft`; no public routes or placeholder pages were created.
+- Kept solver implementations, physical constants, numerical parameters, and mutable experiment state outside content files.
+- Added `docs/architecture/CONTENT_MODEL.md` and linked the content model from architecture, project structure, and roadmap documents.
+
+**Files created or updated**
+
+- `src/content.config.ts` (new)
+- `src/content/labs/id/mechanics.md` and `src/content/labs/en/mechanics.md` (new)
+- `src/content/topics/id/gerak-lurus-beraturan.md` and `src/content/topics/en/uniform-linear-motion.md` (new)
+- `src/content/articles/id/mengamati-gerak.md` and `src/content/articles/en/observing-motion.md` (new)
+- `docs/architecture/CONTENT_MODEL.md` (new)
+- `docs/architecture/APPLICATION_ARCHITECTURE.md`
+- `docs/architecture/PROJECT_STRUCTURE.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Implementation commits**
+
+- `4c28c3c7726bac0b28e1e3bc3d1e95bde61e3553` — `feat: define typed Astro content collections`
+- `9ab73c1ca92275cbedf862c611a15bbb88c5586f` — `content: add Indonesian Mechanics Lab draft`
+- `352f958d3fab2632837f95e7d9c29e4c7b7588af` — `content: add English Mechanics Lab draft`
+- `d7ba9b846faf4b4aea8da5eada734c2817e4d326` — `content: add Indonesian GLB topic draft`
+- `23afd5accac9657e37bc980f8915ac60a9647961` — `content: add English uniform motion topic draft`
+- `8f9bfa56dba4b8b39e229d54ae9cc241344d0948` — `content: add Indonesian motion article draft`
+- `cd5ec8b89bce844ed47aacb4f8af6dd2beafde93` — `content: add English motion article draft`
+- `158b91356e2694c0c1d9f5a0b6d70b63aa19ec09` — `docs: define content collection model`
+- `2f6f7920d529a8eec8eaf8efdbbdc51ed97d8ee0` — `docs: link content model from architecture`
+- `9939e69571c95524bd987ba5d01e666e7e01de1a` — `docs: update content directory responsibilities`
+- `8555c7d28687b2a75b35b1d21b4542486c294f23` — `docs: define Phase 2.4 content model acceptance criteria`
+
+**Validation**
+
+- Astro content schema generation and diagnostics: pending.
+- ESLint, Prettier, production build, and Playwright desktop/mobile smoke tests: pending.
+- Phase remains IMPLEMENTED until the final Vercel and GitHub Actions checks pass.
+
+**Next**
+
+Validate every content record and relationship through Astro's content layer. If green, continue to Phase 2.5 — Establish Indonesian/English localization structure; if red, repair before proceeding.
