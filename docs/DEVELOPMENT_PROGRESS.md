@@ -7,12 +7,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 1 — Project Initialization
-- Current subphase: 1.8 — Configure package scripts and environment handling (implementation in progress; validation pending)
+- Current subphase: 1.9 — Configure Vercel deployment (next)
 - Overall status: IN PROGRESS
 - Phase 1.1 status: IMPLEMENTED (Vercel dependency installation and production build PASS; committed lockfile pending; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `542e3af12225309c685987e036f97a17b80100e2`
-- Latest documentation commit before this progress update: `503df74681f0b4ab718498ba5d8d589e21afb5be`
-- Next planned work: Validate Phase 1.8 package scripts and environment documentation through Vercel/GitHub Actions. Phase 1.1 still requires a committed npm lockfile.
+- Latest documentation commit before this progress update: `a493c3bb8fdbabebae0f42dd706e73941f4b6c5b`
+- Next planned work: Continue Phase 1.9 — Configure Vercel deployment. Phase 1.1 still requires a committed npm lockfile.
 
 ## Status definitions
 
@@ -40,7 +40,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 1.5 | Configure ESLint and Prettier | VERIFIED | Vercel deployment status for commit `1bcd8322a3ddc793e40147172128ca9d9de59948` is `success`; the production gate includes diagnostics, ESLint, Prettier, Vitest, and Astro build. |
 | 1.6 | Configure Vitest | VERIFIED | Vercel build on 2026-11-27 installed dependencies, ran Vitest 5.1.2 successfully, and completed Astro production build/deployment. Runner reported no test files; temporary `passWithNoTests` allows this until Phase 4 adds real physics tests. |
 | 1.7 | Configure Playwright | VERIFIED | Vercel deployment and GitHub Actions run `46226889943` passed; all 6 desktop/mobile Chromium E2E tests passed on commit `980da33`. |
-| 1.8 | Configure package scripts and environment handling | IN PROGRESS | Consolidated validation command and environment policy are being documented; Vercel/GitHub Actions validation pending. |
+| 1.8 | Configure package scripts and environment handling | VERIFIED | Vercel status for commit `14670073` is `success`; GitHub Actions run `46227040576` passed the consolidated validation/build and all 6 desktop/mobile E2E tests. |
 | 1.9 | Configure Vercel deployment | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
@@ -1120,3 +1120,46 @@ Continue Phase 1.8 — Configure package scripts and environment handling. If a 
 **Next**
 
 Validate the latest `main` commit. If green, proceed to Phase 1.9 — Configure Vercel deployment; if red, repair the issue first.
+
+### 2026-11-29 — Phase 1.8 package and environment handling verified
+
+**Phase:** 1 — Project Initialization  
+**Subphase:** 1.8 — Configure package scripts and environment handling  
+**Status:** VERIFIED
+
+**Verification evidence**
+
+- Verified final tested commit `14670073de3772c6b838f89013e1e6e4891491b7` on the sole branch `main`.
+- Vercel combined commit status: `success`.
+- GitHub Actions browser workflow run `46227040576`: `success`.
+- The production build executed `npm run validate` followed by `astro build`; diagnostics, ESLint, Prettier, Vitest, and static generation all passed.
+- Playwright completed all 6 tests: 3 desktop Chromium and 3 Pixel 7 mobile Chromium tests passed.
+- Read back the final package scripts, README, environment policy, and roadmap from GitHub.
+
+**Acceptance criteria**
+
+- One `validate` command covers diagnostics, lint, formatting, and unit tests: PASS.
+- Production build reuses the validation command rather than duplicating the quality-gate sequence: PASS.
+- README documents the full validation command and individual commands: PASS.
+- Environment policy clearly states that no environment variables are currently required and defines safe future use of Astro `PUBLIC_` variables, server-only values, Vercel scopes, and validation: PASS.
+- No unused environment schema dependency or placeholder `.env.example` was added: PASS.
+- `.env` and `.env.*` remain ignored; an intentional `.env.example` remains permitted: PASS.
+
+**Commits**
+
+- `542e3af12225309c685987e036f97a17b80100e2` — `build: consolidate project validation command`
+- `c8d1f4b7932bb4ae65d77fa6e7ff9b849c500d67` — `docs: define application environment policy`
+- `503df74681f0b4ab718498ba5d8d589e21afb5be` — `docs: document consolidated validation command`
+- `c7faf45812753d1347eb05c5a1196d76069e2deb` — `docs: define Phase 1.8 acceptance criteria`
+- `92c8b7d435f2ae361f79354d9c228ce41a504574` — `docs: record Phase 1.8 implementation`
+- `a493c3bb8fdbabebae0f42dd706e73941f4b6c5b` — `docs: link environment configuration guide`
+- `14670073de3772c6b838f89013e1e6e4891491b7` — `docs: refresh Phase 1.8 progress snapshot`
+
+**Limitations / deferred work**
+
+- The project currently has no environment variables; future variable-specific validation is added with the first real consumer.
+- `package-lock.json` remains absent, so Phase 1.1 is still IMPLEMENTED rather than VERIFIED.
+
+**Next**
+
+Proceed to Phase 1.9 — Configure Vercel deployment. Preserve the single-branch rule and validate every new deployment before closing the phase.
