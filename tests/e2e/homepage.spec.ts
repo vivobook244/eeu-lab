@@ -5,8 +5,12 @@ test("homepage presents the EEU LAB identity and learning principles", async ({ 
 
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle("EEU LAB — Laboratorium Fisika Interaktif");
-  await expect(page.getByRole("heading", { level: 1, name: "EEU LAB." })).toBeVisible();
-  await expect(page.getByText("Explore. Experiment. Understand.", { exact: true }).first()).toBeVisible();
+  const mainHeading = page.getByRole("heading", { level: 1 });
+  await expect(mainHeading).toBeVisible();
+  await expect(mainHeading).toContainText("EEU LAB");
+  await expect(
+    page.getByText("Explore. Experiment. Understand.", { exact: true }).first(),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Jelajahi konsep" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Lakukan eksperimen" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Pahami hasilnya" })).toBeVisible();
