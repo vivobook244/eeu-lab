@@ -82,7 +82,7 @@ No charting library is selected yet. Phase 6 should evaluate whether native SVG 
 
 ## 5. Routing and localization
 
-Public URL convention (the full route map and page responsibilities are defined in [ROUTES_AND_PAGES.md](./ROUTES_AND_PAGES.md)):
+Public URL convention (the full route map and page responsibilities are defined in [ROUTES_AND_PAGES.md](./ROUTES_AND_PAGES.md); locale routing and translation rules are defined in [LOCALIZATION.md](./LOCALIZATION.md)):
 
 - Indonesian: `/id/physics/mechanics/...`
 - English: `/en/physics/mechanics/...`
