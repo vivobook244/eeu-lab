@@ -1,8 +1,9 @@
 import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { locales } from "./i18n/config";
 
-const localeSchema = z.enum(["id", "en"]);
+const localeSchema = z.enum(locales);
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const translationKeySchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const domainSchema = z.enum([
