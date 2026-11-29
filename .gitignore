@@ -18,3 +18,7 @@ dist/
 
 # Vitest cache and reports
 .vitest/
+
+# Playwright output
+playwright-report/
+test-results/
