@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (next)
-- Current subphase: 2.1 — Establish application layouts (next)
+- Current subphase: 2.1 — Establish application layouts (implementation in progress; validation pending)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
@@ -1288,3 +1288,46 @@ Complete the remaining Phase 1.1 lockfile requirement. Do not begin Phase 2 unti
 **Next**
 
 Proceed to Phase 2 — Application Architecture, beginning with 2.1 Establish application layouts. Keep the single-branch `main` policy and append-only progress history.
+
+### 2026-11-29 — Phase 2.1 shared Astro layout implemented
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.1 — Establish application layouts  
+**Status:** IMPLEMENTED
+
+**Preflight inspection**
+
+- Confirmed repository `vivobook244/eeu-lab`, sole branch `main`, and pre-implementation commit `a462f7adacc0d0ef28304d1dd0f775c02fe4a1a8`.
+- Reviewed the architecture and project-structure specifications; `src/layouts/` is the documented home for shared Astro layouts.
+- Confirmed the existing homepage owned the full HTML document shell and imported global CSS directly; no shared layout existed.
+- Preserved the static Astro-first rendering model and existing React island boundary.
+
+**Implementation**
+
+- Added `src/layouts/BaseLayout.astro` with typed `title`, `description`, and `lang` props (`id` or `en`).
+- Centralized the HTML document shell, language attribute, charset, viewport, description metadata, theme color, document title, body theme classes, and global stylesheet import.
+- Refactored `src/pages/index.astro` to use `BaseLayout` while retaining its existing content, responsive markup, and React island.
+- Kept the layout server-rendered; no additional React hydration or client-side state was introduced.
+
+**Files updated or created**
+
+- `src/layouts/BaseLayout.astro` (new)
+- `src/pages/index.astro`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Implementation commits**
+
+- `5121790956cb0c168e89fef7a139cd528f8f60ba` — `feat: add shared Astro document layout`
+- `66e3eb86887f15a2ba1b8fe1d9142eb814bef3d2` — `refactor: render homepage through shared layout`
+- `04691d5bedead73889a574755c1683765127be07` — `docs: define shared layout acceptance criteria`
+
+**Validation**
+
+- GitHub read-back and final source review: pending.
+- Astro diagnostics, lint, Prettier, unit runner, production build, and Playwright desktop/mobile smoke tests: pending.
+- Phase remains IMPLEMENTED until Vercel and GitHub Actions checks pass.
+
+**Next**
+
+Validate the shared layout through the full production quality gate and browser smoke tests. If green, continue to Phase 2.2; if red, repair before proceeding.
