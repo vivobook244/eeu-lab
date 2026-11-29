@@ -7,12 +7,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (next)
-- Current subphase: 2.4 — Establish content data model (implementation in progress; validation pending)
+- Current subphase: 2.5 — Establish localization structure (next)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `20fe7124f32b4350207b8065ddba6ec830cf99b7`
-- Latest documentation commit before this progress update: `6b80f895f986a295d8648fb4c4ed29ddeeeec307`
+- Latest phase artifact commit: `20ce8d99876db3e2c381450ea02dc6d56503dcd3`
+- Latest documentation commit before this progress update: `90c1a7df903422ba5763c23be8a0a8cd0af3a0df`
 - Next planned work: Generate and validate the committed npm lockfile to close Phase 1.1. Phase 1 still cannot close until this requirement is met.
 
 ## Status definitions
@@ -1615,3 +1615,61 @@ Proceed to Phase 2.4 — Establish content data model. Define validated content 
 **Next**
 
 Validate every content record and relationship through Astro's content layer. If green, continue to Phase 2.5 — Establish Indonesian/English localization structure; if red, repair before proceeding.
+
+### 2026-11-29 — Phase 2.4 content data model verified
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.4 — Establish content data model  
+**Status:** VERIFIED
+
+**Verification evidence**
+
+- Verified final commit `20ce8d99876db3e2c381450ea02dc6d56503dcd3` on the sole branch `main`.
+- Vercel combined commit status: `success`.
+- GitHub Actions browser workflow run `46228705252`: `success`.
+- Astro content synchronization and schema/reference validation: PASS.
+- Astro diagnostics: 0 errors, 0 warnings, 0 hints.
+- ESLint, Prettier, Vitest runner, Astro static build, and Playwright: PASS.
+- All 6 desktop/mobile Chromium homepage smoke tests passed.
+- Confirmed all initial collection entries remain draft and no public placeholder routes were created.
+
+**Implementation commits**
+
+- `4c28c3c7726bac0b28e1e3bc3d1e95bde61e3553` — `feat: define typed Astro content collections`
+- `9ab73c1ca92275cbedf862c611a15bbb88c5586f` — `content: add Indonesian Mechanics Lab draft`
+- `352f958d3fab2632837f95e7d9c29e4c7b7588af` — `content: add English Mechanics Lab draft`
+- `d7ba9b846faf4b4aea8da5eada734c2817e4d326` — `content: add Indonesian GLB topic draft`
+- `23afd5accac9657e37bc980f8915ac60a9647961` — `content: add English uniform motion topic draft`
+- `8f9bfa56dba4b8b39e229d54ae9cc241344d0948` — `content: add Indonesian motion article draft`
+- `cd5ec8b89bce844ed47aacb4f8af6dd2beafde93` — `content: add English motion article draft`
+- `158b91356e2694c0c1d9f5a0b6d70b63aa19ec09` — `docs: define content collection model`
+- `2f6f7920d529a8eec8eaf8efdbbdc51ed97d8ee0` — `docs: link content model from architecture`
+- `9939e69571c95524bd987ba5d01e666e7e01de1a` — `docs: update content directory responsibilities`
+- `8555c7d28687b2a75b35b1d21b4542486c294f23` — `docs: define Phase 2.4 content model acceptance criteria`
+- `24342d6fe17a2b39cbbafa9d22006574e2685375` — `docs: record Phase 2.4 content model implementation`
+- `26201f69f980ebaa8daa55fc95d1c6b8c8ca442f` — `fix: preserve locale paths in content entry IDs`
+- `90c1a7df903422ba5763c23be8a0a8cd0af3a0df` — `docs: clarify locale-aware content entry IDs`
+- `c2ea97776aa14b854eb4af7898b6c6cc7c0db8ff` — `style: format content model document`
+- `3e9ffe762cb54231f46b0f764a5ce39bfdfc73fc` — `chore: remove one-time content formatter workflow`
+- `20ce8d99876db3e2c381450ea02dc6d56503dcd3` — `refactor: share locale-aware content loader`
+
+**Failure and repair record**
+
+- Initial content validation found that Astro's default `glob()` IDs were based on filenames, so translated entries with the same filename could not be uniquely referenced by locale path.
+- Added a custom `generateId()` that preserves each entry's relative locale path (`id/...` and `en/...`). The typed references then resolved successfully.
+- The initial content-model document also failed Prettier. Applied the project's pinned formatter and removed the one-time formatting workflow.
+- Refactored the repeated locale-aware loader setup into a shared helper.
+- The final Vercel deployment and full GitHub Actions workflow passed. No quality gate was weakened.
+
+**Acceptance criteria**
+
+- Typed `labs`, `topics`, and `articles` collections: PASS.
+- Indonesian/English locale values and stable translation keys: PASS.
+- Topic-to-lab and article-to-topic typed references: PASS.
+- Draft/published lifecycle and draft-only initial content: PASS.
+- Content remains separate from physics solver code and simulation state: PASS.
+- No empty route placeholders or public draft pages: PASS.
+
+**Next**
+
+Proceed to Phase 2.5 — Establish localization structure. Use the existing `id`/`en` draft records and stable translation keys; do not publish incomplete translations.
