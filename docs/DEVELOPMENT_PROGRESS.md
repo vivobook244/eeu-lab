@@ -6,12 +6,13 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 - Last updated: 2026-11-29
 - Active branch: `main`
-- Current phase: Phase 1 — Project Initialization
-- Current subphase: 1.1 — Commit npm lockfile (remaining Phase 1 acceptance item)
-- Overall status: IN PROGRESS
-- Phase 1.1 status: IMPLEMENTED (Vercel dependency installation and production build PASS; committed lockfile pending; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `afe0b9e44a922faa27fe5327513adcb8d740c888`
-- Latest documentation commit before this progress update: `680b06ebfe53b90d2f5bd2eda3e515c03309a453`
+- Current phase: Phase 2 — Application Architecture (next)
+- Current subphase: 2.1 — Establish application layouts (next)
+- Phase 1 status: VERIFIED
+- Overall project status: IN PROGRESS
+- Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
+- Latest phase artifact commit: `d6981dd4847049a5210b57f87141094c27b13e63`
+- Latest documentation commit before this progress update: `7ba42ea7e457c402457487a1932d2d91f3ac1767`
 - Next planned work: Generate and validate the committed npm lockfile to close Phase 1.1. Phase 1 still cannot close until this requirement is met.
 
 ## Status definitions
@@ -33,7 +34,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 | 0.5 | Define testing and validation strategy | VERIFIED | Mathematical, runtime, measurement/graph, UI, E2E, scientific review, reproducibility, and release validation documented. |
 | 0.6 | Record development workflow and decision log | VERIFIED | Workflow, validation, commit, history, defect, decision, and handoff procedures documented and reviewed. |
-| 1.1 | Initialize Astro | IMPLEMENTED | Vercel dependency installation and production build PASS; committed package lockfile pending. Local dev-server testing is waived in favor of the Vercel deployment per the agreed workflow. |
+| 1.1 | Initialize Astro | VERIFIED | Committed `package-lock.json` (`a5fc2ae`, lockfile v3); `npm ci`, full quality gate, Astro build, and browser tests passed. Local dev-server testing is waived in favor of the Vercel deployment per the agreed workflow. |
 | 1.2 | Integrate React | VERIFIED | Official integration and hydrated React island deployed; user confirmed the interactive counter works in the Vercel deployment on 2026-11-26. |
 | 1.3 | Configure strict TypeScript | VERIFIED | Vercel build on 2026-11-27: `astro check` reported 0 errors, 0 warnings, 0 hints; Astro static production build and deployment completed successfully. |
 | 1.4 | Integrate Tailwind CSS | VERIFIED | Vercel production build passed; project owner confirmed the landing page renders normally on desktop and mobile, and the React counter interaction had previously been confirmed working. |
@@ -1252,3 +1253,38 @@ Validate the latest `main` commit through Vercel and GitHub Actions. If green, c
 **Next**
 
 Complete the remaining Phase 1.1 lockfile requirement. Do not begin Phase 2 until the lockfile is committed and the final deployment checks are green.
+
+### 2026-11-29 — Phase 1.1 lockfile verified; Phase 1 complete
+
+**Phase:** 1 — Project Initialization  
+**Subphase:** 1.1 — Initialize Astro / reproducible dependency installation  
+**Status:** VERIFIED
+
+**Implementation and verification**
+
+- Generated `package-lock.json` with repository-pinned Node.js `22.23.4` and npm lockfile version 3.
+- Committed lockfile as `a5fc2ae7f05724b683842b7e093c693d133021a7` (`build: add reproducible npm lockfile`).
+- `npm ci --no-audit --no-fund` passed and installed 421 packages from the generated lockfile.
+- `npm run build` passed: Astro diagnostics 0 errors/0 warnings/0 hints, ESLint, Prettier, Vitest runner, and Astro static build.
+- Playwright passed all 6 tests across desktop Chromium and Pixel 7 mobile Chromium.
+- Removed the temporary lockfile-generation workflow in commit `c8586cd210bf0aa6ec89d97b57c306cab466b3b9`.
+- Updated the permanent browser E2E workflow to use `npm ci --no-audit --no-fund` in commit `d6981dd4847049a5210b57f87141094c27b13e63`.
+- Vercel combined status for final `main` commit `d6981dd`: `success`.
+- GitHub Actions browser workflow run `46227514975`: `success`.
+- Confirmed only the `main` branch exists and no temporary lockfile workflow remains.
+
+**Phase 1 closure**
+
+- Phase 0 subphases 0.1–0.6: VERIFIED.
+- Phase 1 subphases 1.1–1.9: VERIFIED.
+- Phase 1 engineering setup is complete. Phase 2 may now begin.
+
+**Remaining limitations carried forward**
+
+- Vitest is configured with temporary `passWithNoTests: true` until the first real physics-domain unit tests are introduced in Phase 4. Remove that option when those tests exist.
+- Playwright currently covers homepage smoke tests in Chromium desktop/mobile emulation only. Broader browser, accessibility, and physics-simulation journeys belong to later QA phases.
+- The current project is static Astro with no required environment variables, backend, database, or authentication.
+
+**Next**
+
+Proceed to Phase 2 — Application Architecture, beginning with 2.1 Establish application layouts. Keep the single-branch `main` policy and append-only progress history.
