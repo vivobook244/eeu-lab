@@ -6,13 +6,13 @@ This document defines when to use Astro layouts, static Astro components, React 
 
 ## 2. Component categories
 
-| Category | Location | Owns | Must not own |
-| --- | --- | --- | --- |
-| Document/page layouts | `src/layouts/` | HTML document shell, shared page frame, document-level metadata composition | Physics, experiment state, page-specific scientific calculations |
-| Static Astro components | `src/components/astro/` | Reusable static content composition and semantic page sections | Client state, browser event handlers, physics solvers |
-| Interactive React components | `src/components/react/` | Browser interaction, transient UI state, accessible controls | Authoritative simulation state, physics equations, route/content ownership |
-| Simulation React UI | `src/components/react/simulation/` | Experiment controls, scene composition, measurement/graph presentation, runtime commands | Solver implementations, numerical integration, authoritative model calculations |
-| Shared React UI primitives | `src/components/react/ui/` | Small reusable interactive controls with a stable shared contract | Product-specific workflows, physics logic, global state by default |
+| Category                     | Location                           | Owns                                                                                     | Must not own                                                                    |
+| ---------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Document/page layouts        | `src/layouts/`                     | HTML document shell, shared page frame, document-level metadata composition              | Physics, experiment state, page-specific scientific calculations                |
+| Static Astro components      | `src/components/astro/`            | Reusable static content composition and semantic page sections                           | Client state, browser event handlers, physics solvers                           |
+| Interactive React components | `src/components/react/`            | Browser interaction, transient UI state, accessible controls                             | Authoritative simulation state, physics equations, route/content ownership      |
+| Simulation React UI          | `src/components/react/simulation/` | Experiment controls, scene composition, measurement/graph presentation, runtime commands | Solver implementations, numerical integration, authoritative model calculations |
+| Shared React UI primitives   | `src/components/react/ui/`         | Small reusable interactive controls with a stable shared contract                        | Product-specific workflows, physics logic, global state by default              |
 
 Create a category directory only when its first real component exists. Do not commit empty folders or placeholder components.
 
