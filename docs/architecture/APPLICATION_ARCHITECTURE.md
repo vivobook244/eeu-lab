@@ -47,6 +47,7 @@ Astro Pages / Layouts
 
 Rules:
 
+- Component responsibilities and permitted UI dependency directions are detailed in [COMPONENT_BOUNDARIES.md](./COMPONENT_BOUNDARIES.md).
 - Physics Domain must not import Astro, React, DOM, Canvas, SVG, chart libraries, or browser APIs.
 - Simulation Runtime may call Physics Domain and publish serializable snapshots for the UI.
 - Visualization reads simulation snapshots; it must not calculate the scientific model.
