@@ -10,8 +10,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Current subphase: 1.8 — Configure package scripts and environment handling (implementation in progress; validation pending)
 - Overall status: IN PROGRESS
 - Phase 1.1 status: IMPLEMENTED (Vercel dependency installation and production build PASS; committed lockfile pending; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `980da3386daf893c6461da601077d42218b417aa`
-- Latest documentation commit before this progress update: `980da3386daf893c6461da601077d42218b417aa`
+- Latest phase artifact commit: `542e3af12225309c685987e036f97a17b80100e2`
+- Latest documentation commit before this progress update: `503df74681f0b4ab718498ba5d8d589e21afb5be`
 - Next planned work: Validate Phase 1.8 package scripts and environment documentation through Vercel/GitHub Actions. Phase 1.1 still requires a committed npm lockfile.
 
 ## Status definitions
