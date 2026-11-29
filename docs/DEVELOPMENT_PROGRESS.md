@@ -7,12 +7,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (next)
-- Current subphase: 2.1 — Establish application layouts (implementation in progress; validation pending)
+- Current subphase: 2.2 — Establish route and page architecture (next)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `d6981dd4847049a5210b57f87141094c27b13e63`
-- Latest documentation commit before this progress update: `7ba42ea7e457c402457487a1932d2d91f3ac1767`
+- Latest phase artifact commit: `11729399bb86fb1277fedab40e1bc17ff419f87d`
+- Latest documentation commit before this progress update: `04691d5bedead73889a574755c1683765127be07`
 - Next planned work: Generate and validate the committed npm lockfile to close Phase 1.1. Phase 1 still cannot close until this requirement is met.
 
 ## Status definitions
@@ -1331,3 +1331,46 @@ Proceed to Phase 2 — Application Architecture, beginning with 2.1 Establish ap
 **Next**
 
 Validate the shared layout through the full production quality gate and browser smoke tests. If green, continue to Phase 2.2; if red, repair before proceeding.
+
+### 2026-11-29 — Phase 2.1 shared Astro layout verified
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.1 — Establish application layouts  
+**Status:** VERIFIED
+
+**Verification evidence**
+
+- Verified final commit `11729399bb86fb1277fedab40e1bc17ff419f87d` on the sole branch `main`.
+- Vercel combined commit status: `success`.
+- GitHub Actions browser workflow run `46227827016`: `success`.
+- Astro diagnostics: 0 errors, 0 warnings, 0 hints.
+- ESLint, Prettier, Vitest runner, and Astro static build: PASS.
+- Playwright: all 6 desktop Chromium and Pixel 7 mobile Chromium smoke tests passed; homepage title/content, React hydration interaction, and viewport overflow checks remain green.
+- Confirmed the one-time formatting workflow was removed; no temporary workflow remains.
+
+**Implementation commits**
+
+- `5121790956cb0c168e89fef7a139cd528f8f60ba` — `feat: add shared Astro document layout`
+- `66e3eb86887f15a2ba1b8fe1d9142eb814bef3d2` — `refactor: render homepage through shared layout`
+- `04691d5bedead73889a574755c1683765127be07` — `docs: define shared layout acceptance criteria`
+- `36ecb3b957e3984054d2325e489338ae7cfd522f` — `docs: record Phase 2.1 layout implementation`
+- `2be3be681aef433868ef2286ce94d7a090e2960f` — `style: format homepage Astro layout`
+- `11729399bb86fb1277fedab40e1bc17ff419f87d` — `chore: remove one-time Astro formatting workflow`
+
+**Failure and repair record**
+
+- The initial Astro layout refactor passed type diagnostics and lint but failed the Prettier gate on `src/pages/index.astro` indentation.
+- Ran the project-pinned Prettier formatter against the affected Astro page and committed its exact output. No quality gate was weakened.
+- The subsequent Vercel deployment and complete GitHub Actions build/browser workflow passed.
+
+**Acceptance criteria**
+
+- Shared Astro layout owns document structure, language, title, description, viewport, theme color, and global stylesheet: PASS.
+- Layout props are typed and constrain locale to `id` or `en`: PASS.
+- Homepage now composes content through the shared layout: PASS.
+- Existing homepage content and React island remain functional: PASS.
+- No unnecessary React hydration or client state was introduced: PASS.
+
+**Next**
+
+Proceed to Phase 2.2 — Establish route and page architecture. Keep the public-first Astro model and single `main` branch.
