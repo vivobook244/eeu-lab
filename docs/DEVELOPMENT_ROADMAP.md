@@ -159,6 +159,12 @@ Exit criteria: development server and production build work; linting and tests e
   - Preserve Astro server rendering and the existing hydrated React island
   - Validate document language, title, metadata, and React interaction in desktop/mobile browser tests
 - 2.2 Establish route and page architecture
+  - Define locale-first public URL patterns and stable slug conventions
+  - Define homepage, laboratory directory/overview, physics topic/experiment, and article page responsibilities
+  - Define static Astro route parameter validation and `getStaticPaths()` expectations
+  - Document the temporary root homepage and its migration to `/id/` and `/en/` in Phase 2.5
+  - Keep route composition separate from content schemas, SEO metadata, and physics solver logic
+  - Defer redirects, placeholder pages, server adapters, and backend routes until a real requirement exists
 - 2.3 Establish reusable component boundaries
 - 2.4 Establish content data model
 - 2.5 Establish Indonesian/English localization structure
@@ -166,7 +172,7 @@ Exit criteria: development server and production build work; linting and tests e
 - 2.7 Establish error and not-found handling
 - 2.8 Establish client state strategy
 
-Exit criteria: application structure supports content pages and interactive simulations without premature backend dependencies.
+Exit criteria: application structure supports content pages and interactive simulations without premature backend dependencies. Phase 2.1 requires a shared typed Astro document layout used by the homepage. Phase 2.2 requires a documented locale-first route map, page responsibilities, static route-generation rules, and a safe migration plan for the temporary root page.
 
 ### Phase 3 — UI/UX Foundation
 
