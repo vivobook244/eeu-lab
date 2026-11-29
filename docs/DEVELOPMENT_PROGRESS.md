@@ -7,12 +7,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-11-29
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (next)
-- Current subphase: 2.2 — Establish route and page architecture (implementation in progress; validation pending)
+- Current subphase: 2.3 — Establish reusable component boundaries (next)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `11729399bb86fb1277fedab40e1bc17ff419f87d`
-- Latest documentation commit before this progress update: `04691d5bedead73889a574755c1683765127be07`
+- Latest phase artifact commit: `d422f3d794ba18e954be8f59476bd9b3c6d995b7`
+- Latest documentation commit before this progress update: `5ab116c2e6cdb8f45cb02cce3c8334a9445e02fb`
 - Next planned work: Generate and validate the committed npm lockfile to close Phase 1.1. Phase 1 still cannot close until this requirement is met.
 
 ## Status definitions
@@ -1420,3 +1420,48 @@ Proceed to Phase 2.2 — Establish route and page architecture. Keep the public-
 **Next**
 
 Validate the route specification and continue to Phase 2.3 — Establish reusable component boundaries. Do not create page placeholders before content and localization phases define real content.
+
+### 2026-11-29 — Phase 2.2 route and page architecture verified
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.2 — Establish route and page architecture  
+**Status:** VERIFIED
+
+**Verification evidence**
+
+- Verified final commit `d422f3d794ba18e954be8f59476bd9b3c6d995b7` on the sole branch `main`.
+- Vercel combined commit status: `success`.
+- GitHub Actions browser workflow run `46228065683`: `success`.
+- Repository quality gate and Astro static build passed.
+- All 6 Playwright desktop/mobile Chromium homepage smoke tests passed.
+- Confirmed route documentation and links are present in the GitHub tree.
+- Confirmed the one-time formatting workflow was removed and no temporary workflow remains.
+
+**Implementation commits**
+
+- `07c27821d193bbea429befc1c822a29f85fdda41` — `docs: define public route and page architecture`
+- `493bfc6471d6fce0b4af4196259f08eb5bf63124` — `docs: link route architecture specification`
+- `c121036b8c5d57b15200ed08d6e9a2ec2efc27e3` — `docs: link route map from project structure`
+- `5ab116c2e6cdb8f45cb02cce3c8334a9445e02fb` — `docs: define Phase 2.2 route acceptance criteria`
+- `57d1afe3de7b9c119bb8aedddeb6950a0cf2e7c0` — `docs: record Phase 2.2 route architecture`
+- `7e1d8f882ec79309736599350f4bfeb24c3de41b` — `style: format route architecture document`
+- `d422f3d794ba18e954be8f59476bd9b3c6d995b7` — `chore: remove one-time route formatter workflow`
+
+**Failure and repair record**
+
+- The first documentation CI run passed Astro diagnostics and ESLint but failed Prettier on the new route table.
+- Ran the project's pinned Prettier version on the affected document, committed the formatter output, and removed the temporary formatting workflow.
+- The subsequent Vercel deployment and full GitHub Actions browser workflow passed. No quality gate was weakened.
+
+**Acceptance criteria**
+
+- Public route patterns and page types are explicit: PASS.
+- Locale-first URLs and slug conventions are documented: PASS.
+- Route, content, layout, and physics responsibilities are separated: PASS.
+- Static Astro generation and dynamic parameter validation expectations are explicit: PASS.
+- Root homepage migration to `/id/` and `/en/` is deferred safely to Phase 2.5 without premature redirects/placeholders: PASS.
+- Localization, SEO, content schema, and 404 responsibilities are assigned to later subphases: PASS.
+
+**Next**
+
+Proceed to Phase 2.3 — Establish reusable component boundaries. Keep route files focused on page composition and do not move physics logic into UI components.
