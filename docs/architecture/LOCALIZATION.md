@@ -47,7 +47,7 @@ Astro's built-in i18n routing is configured with `prefixDefaultLocale: true` and
 
 ## 6. Deferred localization work
 
-- Canonical URLs, reciprocal `hreflang`, Open Graph metadata, and sitemap localization are Phase 2.6.
+- Canonical URLs, reciprocal `hreflang`, Open Graph metadata, and sitemap localization are implemented in [SEO.md](./SEO.md) as Phase 2.6.
 - Localized 404 and unavailable-translation handling are Phase 2.7.
 - Full localized labs, topics, and article pages are created when their content is ready; draft collection records are not automatically published.
 - Browser-language suggestion or locale preference storage is not part of the initial product scope.
