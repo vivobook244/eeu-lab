@@ -6,7 +6,7 @@ const localizedPages = [
 
 export function GET(): Response {
   const entries = localizedPages
-    .map(({ locale, path }) => {
+    .map(({ path }) => {
       const alternates = localizedPages
         .map(
           (alternate) =>
