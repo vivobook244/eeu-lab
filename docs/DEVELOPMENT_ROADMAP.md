@@ -190,10 +190,16 @@ Exit criteria: development server and production build work; linting and tests e
   - Keep missing translations unavailable rather than silently falling back to another language
   - Add desktop/mobile E2E coverage for both locales and language switching
 - 2.6 Establish SEO metadata strategy
+  - Configure the exact Vercel production origin as Astro's canonical site URL
+  - Add absolute canonical URLs and reciprocal `id`/`en`/`x-default` hreflang links
+  - Add localized Open Graph and Twitter summary metadata without inventing image assets
+  - Generate an XML sitemap containing only existing published localized routes
+  - Publish robots.txt with sitemap discovery
+  - Add desktop/mobile browser tests for metadata, sitemap, and robots behavior
 - 2.7 Establish error and not-found handling
 - 2.8 Establish client state strategy
 
-Exit criteria: application structure supports content pages and interactive simulations without premature backend dependencies. Phase 2.1 requires a shared typed Astro document layout used by the homepage. Phase 2.2 requires a documented locale-first route map, page responsibilities, static route-generation rules, and a safe migration plan for the temporary root page. Phase 2.3 requires explicit Astro/React component responsibilities, dependency direction, state ownership, hydration rules, and a reuse policy that avoids premature abstractions. Phase 2.4 requires validated Astro content collections for labs, topics, and articles, locale/translation metadata, typed references, and a draft/published lifecycle that keeps unreviewed content out of public routes. Phase 2.5 requires working `/id/` and `/en/` homepages, a root redirect to the default locale, shared typed UI dictionaries, and tested language navigation without fallback to incomplete translations.
+Exit criteria: application structure supports content pages and interactive simulations without premature backend dependencies. Phase 2.1 requires a shared typed Astro document layout used by the homepage. Phase 2.2 requires a documented locale-first route map, page responsibilities, static route-generation rules, and a safe migration plan for the temporary root page. Phase 2.3 requires explicit Astro/React component responsibilities, dependency direction, state ownership, hydration rules, and a reuse policy that avoids premature abstractions. Phase 2.4 requires validated Astro content collections for labs, topics, and articles, locale/translation metadata, typed references, and a draft/published lifecycle that keeps unreviewed content out of public routes. Phase 2.5 requires working `/id/` and `/en/` homepages, a root redirect to the default locale, shared typed UI dictionaries, and tested language navigation without fallback to incomplete translations. Phase 2.6 requires a single verified production origin, correct canonical and reciprocal locale metadata, localized social metadata, a sitemap limited to real published routes, crawler discovery rules, and automated browser coverage.
 
 ### Phase 3 — UI/UX Foundation
 
