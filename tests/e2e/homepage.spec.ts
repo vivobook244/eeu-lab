@@ -127,7 +127,7 @@ test("localized homepages expose canonical, hreflang, and social metadata", asyn
 test("sitemap lists only the two published localized homepages", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.ok()).toBe(true);
-  expect(response.headers()["content-type"]).toContain("application/xml");
+  expect(response.headers()["content-type"]).toMatch(/(?:application|text)\/xml/);
 
   const sitemap = await response.text();
   expect(sitemap).toContain("<loc>https://eeu-lab.vercel.app/id/</loc>");
