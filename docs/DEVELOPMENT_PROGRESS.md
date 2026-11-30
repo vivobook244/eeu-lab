@@ -1857,6 +1857,7 @@ Establish one production URL identity and provide localized search/social metada
 - `a5ab4b333b373d655762ffe67ecce62063866d86` — latest repository HEAD before this progress-log commit.
 
 **Validation details**
+
 - Initial CI runs exposed and corrected an unused sitemap binding, formatting differences, and an overly strict sitemap MIME-type assertion.
 - Final GitHub Actions run `46377239078`: SUCCESS. Astro diagnostics: 0 errors, 0 warnings, 0 hints; ESLint, Prettier, Vitest runner, production Astro build, and Playwright passed.
 - Playwright: 20/20 desktop/mobile Chromium checks passed, including canonical URLs, reciprocal hreflang, x-default, Open Graph, Twitter metadata, sitemap entries, and robots.txt.
