@@ -10,7 +10,7 @@
 
 ## 2. URL and routing behavior
 
-Astro's built-in i18n routing is configured with `prefixDefaultLocale: true` and `redirectToDefaultLocale: true`.
+Astro's built-in i18n routing is configured with `prefixDefaultLocale: true` and `redirectToDefaultLocale: false`. The root route `src/pages/index.astro` performs one explicit redirect to `/id/` with `Astro.redirect()`; this avoids a duplicate root route during static prerendering.
 
 - Indonesian homepage: `/id/`.
 - English homepage: `/en/`.
