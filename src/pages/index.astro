@@ -1,6 +1,8 @@
 ---
 /**
- * Astro's i18n routing redirects this root URL to the default locale (/id/).
- * Keep this route file so the static redirect can be generated.
+ * Keep the unprefixed homepage as a single explicit redirect.
+ * Astro's automatic i18n redirect is disabled to avoid generating
+ * a duplicate root route during static prerendering.
  */
+return Astro.redirect("/id/", 302);
 ---
