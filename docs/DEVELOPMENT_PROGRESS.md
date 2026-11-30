@@ -4,16 +4,16 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 ## Current snapshot
 
-- Last updated: 2026-11-29
+- Last updated: 2026-11-30
 - Active branch: `main`
-- Current phase: Phase 2 — Application Architecture (next)
-- Current subphase: 2.5 — Establish localization structure (next)
+- Current phase: Phase 2 — Application Architecture (in progress)
+- Current subphase: 2.6 — Establish SEO metadata strategy (implemented; verification pending)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `e1b4463a2a93f02a5b06071ce3d85a32b13eb3c3`
 - Latest documentation commit before this progress update: `4f090b1e6a148c55cf6f187cfd75794aa553c74e`
-- Next planned work: Generate and validate the committed npm lockfile to close Phase 1.1. Phase 1 still cannot close until this requirement is met.
+- Next planned work: Verify Phase 2.6 SEO metadata, sitemap, and crawler endpoints through GitHub Actions and the Vercel production deployment.
 
 ## Status definitions
 
@@ -43,7 +43,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 1.7 | Configure Playwright | VERIFIED | Vercel deployment and GitHub Actions run `46226889943` passed; all 6 desktop/mobile Chromium E2E tests passed on commit `980da33`. |
 | 1.8 | Configure package scripts and environment handling | VERIFIED | Vercel status for commit `14670073` is `success`; GitHub Actions run `46227040576` passed the consolidated validation/build and all 6 desktop/mobile E2E tests. |
 | 1.9 | Configure Vercel deployment | VERIFIED | Vercel deployment and GitHub Actions run `46227218049` passed on commit `afe0b9e`; static Astro build, quality gates, and 6 browser tests passed. |
-| 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
+| 2.5 | Establish localization structure | VERIFIED | Vercel production build passed on 2026-11-30; project owner confirmed root redirect, both locale homepages, and desktop/mobile language switching work. |\n| 2.6 | Establish SEO metadata strategy | IMPLEMENTED | Production origin configured as https://eeu-lab.vercel.app; canonical, reciprocal hreflang, Open Graph/Twitter metadata, sitemap, robots.txt, and Playwright assertions added. Awaiting CI and production verification. |\n| 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
 
@@ -1781,3 +1781,73 @@ Wait for Vercel's build-rate limit to clear or for the project owner to resolve 
 
 - Inspect GitHub Actions and the Vercel build for the final commit.
 - Confirm `/` redirects to `/id/`, `/id/` and `/en/` both render, and no route-conflict warning remains.
+
+
+### 2026-11-30 — Phase 2.5 localization verified
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.5 — Establish localization structure  
+**Status:** VERIFIED
+
+**Objective**
+Confirm that the Indonesian and English routes, explicit root redirect, localized page copy, and language navigation work in the deployed application.
+
+**Verification**
+- Vercel production build and deployment completed successfully for commit `81ff2e41fd139878619f713ff0d899b4eeab25af`.
+- Production build generated exactly `/id/`, `/en/`, and the explicit root redirect output without a duplicate-route warning.
+- Project owner manually confirmed all browser checks: `/` redirects to `/id/`; Indonesian and English homepages render; the language switcher works on desktop and mobile.
+- Earlier automated localization coverage passed 14/14 desktop/mobile Chromium checks before the final root-route correction; the final corrected deployment was separately confirmed by the project owner. This entry does not claim a new 14-test Playwright run against the final correction.
+
+**Artifacts**
+- `astro.config.mjs`
+- `src/pages/index.astro`
+- `src/pages/id/index.astro`
+- `src/pages/en/index.astro`
+- `src/i18n/config.ts`
+- `src/i18n/messages.ts`
+- `docs/architecture/LOCALIZATION.md`
+
+**Verification reference**
+- Vercel deployment for commit `81ff2e41fd139878619f713ff0d899b4eeab25af`: success.
+- Project-owner production browser confirmation: 2026-11-30.
+
+### 2026-11-30 — Phase 2.6 SEO metadata strategy implemented
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.6 — Establish SEO metadata strategy  
+**Status:** IMPLEMENTED
+
+**Objective**
+Establish one production URL identity and provide localized search/social metadata and crawler discovery without indexing draft or nonexistent pages.
+
+**Work completed**
+- Set Astro's production `site` to `https://eeu-lab.vercel.app`.
+- Added absolute canonical URLs for each localized homepage.
+- Added reciprocal `id` and `en` hreflang links and `x-default` pointing to the Indonesian homepage.
+- Added localized Open Graph metadata and Twitter summary metadata. No image metadata is emitted because no production social image has been created yet.
+- Added a static `/sitemap.xml` endpoint containing only the existing localized homepages, with reciprocal XHTML alternates.
+- Added `/robots.txt` to allow public crawling and advertise the sitemap.
+- Added Playwright assertions for canonical, hreflang, x-default, Open Graph, Twitter, robots, and sitemap behavior.
+- Updated route and localization architecture documentation and added `docs/architecture/SEO.md`.
+
+**Artifacts**
+- `astro.config.mjs`
+- `src/layouts/BaseLayout.astro`
+- `src/components/astro/home/HomePage.astro`
+- `src/pages/sitemap.xml.ts`
+- `public/robots.txt`
+- `tests/e2e/homepage.spec.ts`
+- `docs/architecture/SEO.md`
+- `docs/architecture/ROUTES_AND_PAGES.md`
+- `docs/architecture/LOCALIZATION.md`
+
+**Validation**
+- Source changes and test assertions committed on `main`.
+- GitHub Actions and Vercel production validation are pending; status remains IMPLEMENTED until both relevant gates and production endpoints are verified.
+- No new branch was created.
+
+**Latest commit at progress preparation**
+- `a5ab4b333b373d655762ffe67ecce62063866d86` — latest repository HEAD before this progress-log commit.
+
+**Next**
+Run GitHub Actions and verify the deployed `/id/`, `/en/`, `/sitemap.xml`, and `/robots.txt` endpoints before marking Phase 2.6 VERIFIED.
