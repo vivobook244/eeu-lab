@@ -11,8 +11,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `e1b4463a2a93f02a5b06071ce3d85a32b13eb3c3`
-- Latest documentation commit before this progress update: `4f090b1e6a148c55cf6f187cfd75794aa553c74e`
+- Latest phase artifact commit: `9f5e2445cf7cfeee47c61e5bcd36baf95a1340fb`
+- Latest documentation commit before this progress update: `c0b6252ec26e7a1791dd78b4ce25cfe02343ad2c`
 - Next planned work: Verify Phase 2.6 SEO metadata, sitemap, and crawler endpoints through GitHub Actions and the Vercel production deployment.
 
 ## Status definitions
@@ -1849,12 +1849,19 @@ Establish one production URL identity and provide localized search/social metada
 **Validation**
 
 - Source changes and test assertions committed on `main`.
-- GitHub Actions and Vercel production validation are pending; status remains IMPLEMENTED until both relevant gates and production endpoints are verified.
+- GitHub Actions run `46377239078` passed the production build and 20 desktop/mobile Chromium checks. Vercel deployment for commit `9f5e2445cf7cfeee47c61e5bcd36baf95a1340fb` reports `success`. Production endpoint and rendered metadata inspection remain pending; status remains IMPLEMENTED until that final check is confirmed.
 - No new branch was created.
 
 **Latest commit at progress preparation**
 
 - `a5ab4b333b373d655762ffe67ecce62063866d86` — latest repository HEAD before this progress-log commit.
 
+**Validation details**
+- Initial CI runs exposed and corrected an unused sitemap binding, formatting differences, and an overly strict sitemap MIME-type assertion.
+- Final GitHub Actions run `46377239078`: SUCCESS. Astro diagnostics: 0 errors, 0 warnings, 0 hints; ESLint, Prettier, Vitest runner, production Astro build, and Playwright passed.
+- Playwright: 20/20 desktop/mobile Chromium checks passed, including canonical URLs, reciprocal hreflang, x-default, Open Graph, Twitter metadata, sitemap entries, and robots.txt.
+- Vercel status for source commit `9f5e2445cf7cfeee47c61e5bcd36baf95a1340fb`: SUCCESS.
+- The temporary CI formatting repair was removed; the permanent browser workflow is restored to read-only repository permissions.
+
 **Next**
-Run GitHub Actions and verify the deployed `/id/`, `/en/`, `/sitemap.xml`, and `/robots.txt` endpoints before marking Phase 2.6 VERIFIED.
+Inspect the deployed `/id/`, `/en/`, `/sitemap.xml`, and `/robots.txt` endpoints and page source on the production domain before marking Phase 2.6 VERIFIED.
