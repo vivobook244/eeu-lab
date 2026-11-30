@@ -79,20 +79,17 @@ test("localized homepages fit the configured viewport without horizontal overflo
   }
 });
 
-
 test("localized homepages expose canonical, hreflang, and social metadata", async ({ page }) => {
   const expected = [
     {
       route: "/id/",
       canonical: "https://eeu-lab.vercel.app/id/",
-      alternate: "https://eeu-lab.vercel.app/en/",
       locale: "id_ID",
       title: "EEU LAB — Laboratorium Fisika Interaktif",
     },
     {
       route: "/en/",
       canonical: "https://eeu-lab.vercel.app/en/",
-      alternate: "https://eeu-lab.vercel.app/id/",
       locale: "en_US",
       title: "EEU LAB — Interactive Physics Laboratory",
     },
@@ -100,7 +97,9 @@ test("localized homepages expose canonical, hreflang, and social metadata", asyn
 
   for (const item of expected) {
     await page.goto(item.route);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", item.canonical);
+    await expect(
+      page.locator('link[rel="canonical"]'),
+    ).toHaveAttribute("href", item.canonical);
     await expect(page.locator('link[rel="alternate"][hreflang="id"]')).toHaveAttribute(
       "href",
       "https://eeu-lab.vercel.app/id/",
@@ -129,10 +128,9 @@ test("localized homepages expose canonical, hreflang, and social metadata", asyn
       "content",
       "summary",
     );
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "index, follow",
-    );
+    await expect(
+      page.locator('meta[name="robots"]'),
+    ).toHaveAttribute("content", "index, follow");
   }
 });
 
