@@ -72,14 +72,14 @@ Initial domain and lab slugs should use stable identifiers such as `mechanics`; 
 
 ## 6. Root route and locale routing
 
-Astro's built-in i18n routing prefixes both locales, including the default locale, and redirects the unprefixed root URL to `/id/`. The localized homepages are implemented at `/id/` and `/en/`; the root URL is not a third copy of the homepage.
+Astro's built-in i18n routing prefixes both locales, including the default locale. Automatic root redirection is disabled; `src/pages/index.astro` explicitly redirects the unprefixed root URL to `/id/` to avoid a duplicate static route. The localized homepages are implemented at `/id/` and `/en/`; the root URL is not a third copy of the homepage.
 
 Other localized content routes are added only when their translated content is ready. Missing translations must not silently fall back to another locale.
 
 ## 7. Deferred routing concerns
 
 - Locale dictionaries and localized content loading are implemented in Phase 2.5; details are in [LOCALIZATION.md](./LOCALIZATION.md).
-- Canonical URLs, reciprocal `hreflang`, social metadata, and sitemap behavior are implemented in Phase 2.6.
+- Canonical URLs, reciprocal `hreflang`, social metadata, and sitemap behavior are implemented in [SEO.md](./SEO.md) as Phase 2.6.
 - Custom 404 handling and invalid dynamic-route behavior are implemented in Phase 2.7.
 - The content schema and static path source are implemented with the content model in Phase 2.4.
 - Route-level experiment query parameters are designed only when a concrete shareable experiment-state requirement exists.
