@@ -43,7 +43,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 1.7 | Configure Playwright | VERIFIED | Vercel deployment and GitHub Actions run `46226889943` passed; all 6 desktop/mobile Chromium E2E tests passed on commit `980da33`. |
 | 1.8 | Configure package scripts and environment handling | VERIFIED | Vercel status for commit `14670073` is `success`; GitHub Actions run `46227040576` passed the consolidated validation/build and all 6 desktop/mobile E2E tests. |
 | 1.9 | Configure Vercel deployment | VERIFIED | Vercel deployment and GitHub Actions run `46227218049` passed on commit `afe0b9e`; static Astro build, quality gates, and 6 browser tests passed. |
-| 2.5 | Establish localization structure | VERIFIED | Vercel production build passed on 2026-11-30; project owner confirmed root redirect, both locale homepages, and desktop/mobile language switching work. |\n| 2.6 | Establish SEO metadata strategy | IMPLEMENTED | Production origin configured as https://eeu-lab.vercel.app; canonical, reciprocal hreflang, Open Graph/Twitter metadata, sitemap, robots.txt, and Playwright assertions added. Awaiting CI and production verification. |\n| 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
+| 2.5 | Establish localization structure | VERIFIED | Vercel production build passed on 2026-11-30; project owner confirmed root redirect, both locale homepages, and desktop/mobile language switching work. |
+| 2.6 | Establish SEO metadata strategy | IMPLEMENTED | Production origin configured as https://eeu-lab.vercel.app; canonical, reciprocal hreflang, Open Graph/Twitter metadata, sitemap, robots.txt, and Playwright assertions added. Awaiting CI and production verification. |\n| 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
 
@@ -1781,7 +1782,6 @@ Wait for Vercel's build-rate limit to clear or for the project owner to resolve 
 
 - Inspect GitHub Actions and the Vercel build for the final commit.
 - Confirm `/` redirects to `/id/`, `/id/` and `/en/` both render, and no route-conflict warning remains.
-
 
 ### 2026-11-30 — Phase 2.5 localization verified
 
