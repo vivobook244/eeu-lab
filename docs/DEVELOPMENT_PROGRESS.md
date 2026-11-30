@@ -1793,12 +1793,14 @@ Wait for Vercel's build-rate limit to clear or for the project owner to resolve 
 Confirm that the Indonesian and English routes, explicit root redirect, localized page copy, and language navigation work in the deployed application.
 
 **Verification**
+
 - Vercel production build and deployment completed successfully for commit `81ff2e41fd139878619f713ff0d899b4eeab25af`.
 - Production build generated exactly `/id/`, `/en/`, and the explicit root redirect output without a duplicate-route warning.
 - Project owner manually confirmed all browser checks: `/` redirects to `/id/`; Indonesian and English homepages render; the language switcher works on desktop and mobile.
 - Earlier automated localization coverage passed 14/14 desktop/mobile Chromium checks before the final root-route correction; the final corrected deployment was separately confirmed by the project owner. This entry does not claim a new 14-test Playwright run against the final correction.
 
 **Artifacts**
+
 - `astro.config.mjs`
 - `src/pages/index.astro`
 - `src/pages/id/index.astro`
@@ -1808,6 +1810,7 @@ Confirm that the Indonesian and English routes, explicit root redirect, localize
 - `docs/architecture/LOCALIZATION.md`
 
 **Verification reference**
+
 - Vercel deployment for commit `81ff2e41fd139878619f713ff0d899b4eeab25af`: success.
 - Project-owner production browser confirmation: 2026-11-30.
 
@@ -1821,6 +1824,7 @@ Confirm that the Indonesian and English routes, explicit root redirect, localize
 Establish one production URL identity and provide localized search/social metadata and crawler discovery without indexing draft or nonexistent pages.
 
 **Work completed**
+
 - Set Astro's production `site` to `https://eeu-lab.vercel.app`.
 - Added absolute canonical URLs for each localized homepage.
 - Added reciprocal `id` and `en` hreflang links and `x-default` pointing to the Indonesian homepage.
@@ -1831,6 +1835,7 @@ Establish one production URL identity and provide localized search/social metada
 - Updated route and localization architecture documentation and added `docs/architecture/SEO.md`.
 
 **Artifacts**
+
 - `astro.config.mjs`
 - `src/layouts/BaseLayout.astro`
 - `src/components/astro/home/HomePage.astro`
@@ -1842,11 +1847,13 @@ Establish one production URL identity and provide localized search/social metada
 - `docs/architecture/LOCALIZATION.md`
 
 **Validation**
+
 - Source changes and test assertions committed on `main`.
 - GitHub Actions and Vercel production validation are pending; status remains IMPLEMENTED until both relevant gates and production endpoints are verified.
 - No new branch was created.
 
 **Latest commit at progress preparation**
+
 - `a5ab4b333b373d655762ffe67ecce62063866d86` — latest repository HEAD before this progress-log commit.
 
 **Next**

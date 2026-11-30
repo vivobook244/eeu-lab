@@ -97,9 +97,7 @@ test("localized homepages expose canonical, hreflang, and social metadata", asyn
 
   for (const item of expected) {
     await page.goto(item.route);
-    await expect(
-      page.locator('link[rel="canonical"]'),
-    ).toHaveAttribute("href", item.canonical);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", item.canonical);
     await expect(page.locator('link[rel="alternate"][hreflang="id"]')).toHaveAttribute(
       "href",
       "https://eeu-lab.vercel.app/id/",
@@ -120,17 +118,9 @@ test("localized homepages expose canonical, hreflang, and social metadata", asyn
       "content",
       item.locale,
     );
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
-      "content",
-      item.title,
-    );
-    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
-      "content",
-      "summary",
-    );
-    await expect(
-      page.locator('meta[name="robots"]'),
-    ).toHaveAttribute("content", "index, follow");
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", item.title);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
   }
 });
 

@@ -13,15 +13,10 @@ export function GET(): Response {
             `    <xhtml:link rel="alternate" hreflang="${alternate.locale}" href="${siteUrl}${alternate.path}" />`,
         )
         .join("\n");
-      const xDefault =
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/id/" />`;
-      return [
-        "  <url>",
-        `    <loc>${siteUrl}${path}</loc>`,
-        alternates,
-        xDefault,
-        "  </url>",
-      ].join("\n");
+      const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/id/" />`;
+      return ["  <url>", `    <loc>${siteUrl}${path}</loc>`, alternates, xDefault, "  </url>"].join(
+        "\n",
+      );
     })
     .join("\n");
 
