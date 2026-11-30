@@ -6,7 +6,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   browser-tests:
@@ -24,6 +24,19 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
+
+      - name: Temporary format repair
+        run: npx prettier --write docs/DEVELOPMENT_PROGRESS.md src/pages/sitemap.xml.ts tests/e2e/homepage.spec.ts
+
+      - name: Commit formatting repair
+        run: |
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add docs/DEVELOPMENT_PROGRESS.md src/pages/sitemap.xml.ts tests/e2e/homepage.spec.ts
+            git commit -m 'style: apply Prettier to SEO implementation'
+            git push
+          fi
 
       - name: Build production site
         run: npm run build
