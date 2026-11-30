@@ -1746,7 +1746,6 @@ Proceed to Phase 2.5 — Establish localization structure. Use the existing `id`
 
 Wait for Vercel's build-rate limit to clear or for the project owner to resolve the account limit, then redeploy `main` and verify the same commit. Do not proceed to Phase 2.6 until Vercel reports success.
 
-
 ### 2026-11-30 — Fix duplicate root route during localization build
 
 **Phase:** 2 — Application Architecture  
