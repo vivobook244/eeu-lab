@@ -1745,3 +1745,40 @@ Proceed to Phase 2.5 — Establish localization structure. Use the existing `id`
 **Next**
 
 Wait for Vercel's build-rate limit to clear or for the project owner to resolve the account limit, then redeploy `main` and verify the same commit. Do not proceed to Phase 2.6 until Vercel reports success.
+
+
+### 2026-11-30 — Fix duplicate root route during localization build
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.5 — Establish localization structure  
+**Status:** IMPLEMENTED (awaiting production deployment verification)
+
+**Preflight inspection**
+
+- Confirmed repository `vivobook244/eeu-lab`, sole branch `main`, and starting commit `10e88919a3caf63c7efd62913c69333e196d68a0`.
+- Reviewed the successful Vercel build log. All quality gates passed, but Astro emitted a prerender route-conflict warning for `/`.
+- Inspected `astro.config.mjs`, `src/pages/index.astro`, the localization documentation, and the existing root-redirect browser test.
+
+**Fix**
+
+- Disabled Astro's automatic `redirectToDefaultLocale` route generation while retaining `prefixDefaultLocale: true`.
+- Made `src/pages/index.astro` explicitly redirect to `/id/` using `Astro.redirect()`, keeping a single owner for the root route.
+- Updated the localization architecture document to record the explicit redirect strategy.
+- Preserved the existing root redirect E2E test and all other quality gates.
+- No new branch, dependency, adapter, or hosting configuration was added.
+
+**Implementation commits**
+
+- `0c0c46d4fc8386eaa65279dd10988178f586eabe` — `fix: disable duplicate automatic root locale redirect`
+- `039ff8da73376abc6a4330367aabccc2cdfbdb43` — `fix: redirect root route explicitly to Indonesian homepage`
+- Documentation update follows in the current commit.
+
+**Validation**
+
+- Pending GitHub Actions and Vercel deployment for the final documentation commit.
+- Do not mark Phase 2.5 VERIFIED until the root redirect browser test passes and Vercel deploys successfully without the route-conflict warning.
+
+**Next**
+
+- Inspect GitHub Actions and the Vercel build for the final commit.
+- Confirm `/` redirects to `/id/`, `/id/` and `/en/` both render, and no route-conflict warning remains.
