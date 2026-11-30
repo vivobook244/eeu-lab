@@ -12,11 +12,22 @@ interface Props {
 
 const { locale, messages } = Astro.props;
 const homeUrl = getRelativeLocaleUrl(locale);
+const alternateUrls = {
+  id: new URL(getRelativeLocaleUrl("id"), Astro.site).toString(),
+  en: new URL(getRelativeLocaleUrl("en"), Astro.site).toString(),
+};
+const canonicalUrl = alternateUrls[locale];
 const alternateLocale = getAlternateLocale(locale);
 const languageSwitchUrl = getRelativeLocaleUrl(alternateLocale);
 ---
 
-<BaseLayout title={messages.pageTitle} description={messages.description} lang={locale}>
+<BaseLayout
+  title={messages.pageTitle}
+  description={messages.description}
+  lang={locale}
+  canonicalUrl={canonicalUrl}
+  alternateUrls={alternateUrls}
+>
   <div class="relative isolate min-h-screen overflow-hidden">
     <div
       aria-hidden="true"
