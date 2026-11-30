@@ -78,3 +78,83 @@ test("localized homepages fit the configured viewport without horizontal overflo
     expect(hasHorizontalOverflow).toBe(false);
   }
 });
+
+
+test("localized homepages expose canonical, hreflang, and social metadata", async ({ page }) => {
+  const expected = [
+    {
+      route: "/id/",
+      canonical: "https://eeu-lab.vercel.app/id/",
+      alternate: "https://eeu-lab.vercel.app/en/",
+      locale: "id_ID",
+      title: "EEU LAB — Laboratorium Fisika Interaktif",
+    },
+    {
+      route: "/en/",
+      canonical: "https://eeu-lab.vercel.app/en/",
+      alternate: "https://eeu-lab.vercel.app/id/",
+      locale: "en_US",
+      title: "EEU LAB — Interactive Physics Laboratory",
+    },
+  ];
+
+  for (const item of expected) {
+    await page.goto(item.route);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", item.canonical);
+    await expect(page.locator('link[rel="alternate"][hreflang="id"]')).toHaveAttribute(
+      "href",
+      "https://eeu-lab.vercel.app/id/",
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
+      "href",
+      "https://eeu-lab.vercel.app/en/",
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+      "href",
+      "https://eeu-lab.vercel.app/id/",
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      item.canonical,
+    );
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
+      "content",
+      item.locale,
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      item.title,
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      "content",
+      "summary",
+    );
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "index, follow",
+    );
+  }
+});
+
+test("sitemap lists only the two published localized homepages", async ({ request }) => {
+  const response = await request.get("/sitemap.xml");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("application/xml");
+
+  const sitemap = await response.text();
+  expect(sitemap).toContain("<loc>https://eeu-lab.vercel.app/id/</loc>");
+  expect(sitemap).toContain("<loc>https://eeu-lab.vercel.app/en/</loc>");
+  expect(sitemap).toContain('hreflang="x-default"');
+  expect(sitemap).not.toContain("draft");
+  expect(sitemap).not.toContain("https://eeu-lab.vercel.app/</loc>");
+});
+
+test("robots.txt allows public crawling and advertises the sitemap", async ({ request }) => {
+  const response = await request.get("/robots.txt");
+  expect(response.ok()).toBe(true);
+  const robots = await response.text();
+
+  expect(robots).toContain("User-agent: *");
+  expect(robots).toContain("Allow: /");
+  expect(robots).toContain("Sitemap: https://eeu-lab.vercel.app/sitemap.xml");
+});
