@@ -229,6 +229,12 @@ Exit criteria: application structure supports content pages and interactive simu
   - Apply the token system to the existing shared homepage as a limited proof of use
   - Record the durable visual direction in `docs/architecture/VISUAL_DESIGN_TOKENS.md` and `docs/DECISIONS.md`
 - 3.2 Build responsive layout primitives
+  - Centralize mobile-first page gutters and standard, wide, and reading container widths
+  - Add reusable section, vertical stack, wrapping cluster, and auto-fit grid composition primitives
+  - Keep layout responsive through fluid sizing and natural document flow without JavaScript dependencies
+  - Adopt the standard container in the existing homepage header, main region, and footer without redesigning content
+  - Document layout usage, responsive rules, accessibility expectations, and boundaries in `docs/architecture/RESPONSIVE_LAYOUT_SYSTEM.md`
+  - Record the durable layout decision and append implementation/validation evidence to the phase history
 - 3.3 Build navigation and site shell
 - 3.4 Build homepage
 - 3.5 Build laboratory directory
@@ -236,7 +242,7 @@ Exit criteria: application structure supports content pages and interactive simu
 - 3.7 Build reusable UI components
 - 3.8 Validate mobile and desktop layouts
 
-Exit criteria: core public-facing pages are navigable, responsive, and consistent. Phase 3.1 specifically requires documented brand and semantic color roles, a centralized Tailwind v4 token implementation, a system-first type stack and scale, accessible usage rules, and at least one existing page using the new tokens. Do not add remote fonts, a component library, dark mode, or a design-system dependency in this subphase.
+Exit criteria: core public-facing pages are navigable, responsive, and consistent. Phase 3.2 specifically requires centralized fluid gutters and container widths, reusable section/stack/cluster/grid primitives, mobile-first natural-flow behavior, limited adoption in the existing homepage, and documented responsive/accessibility rules. Phase 3.1 specifically requires documented brand and semantic color roles, a centralized Tailwind v4 token implementation, a system-first type stack and scale, accessible usage rules, and at least one existing page using the new tokens. Do not add remote fonts, a component library, dark mode, or a design-system dependency in this subphase.
 
 ### Phase 4 — Physics Domain Core
 
