@@ -2103,3 +2103,51 @@ Proceed to Phase 3.2 — Build responsive layout primitives.
 **Decision**
 
 Phase 3.1 acceptance criteria are met. Move to Phase 3.2 — responsive layout primitives. No visual regression or manual browser inspection is claimed by this verification record.
+
+### 2026-12-01 — Phase 3.2 responsive layout primitives implemented
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.2 — Build responsive layout primitives  
+**Status:** IMPLEMENTED (CI/Vercel validation pending)
+
+**Objective**
+
+Create a small mobile-first layout foundation with consistent responsive gutters and reusable composition primitives, without beginning the site shell or homepage redesign.
+
+**Work completed**
+
+- Added centralized fluid layout tokens for standard, wide, and reading-width containers, responsive page gutters, and section spacing.
+- Added reusable `layout-container`, `layout-container-wide`, and `layout-container-reading` classes.
+- Added `layout-section`, `layout-stack`, `layout-cluster`, and auto-fit `layout-grid` composition primitives with narrowly scoped CSS custom-property overrides.
+- Adopted the standard container in the existing homepage header, main region, and footer; page content and visual composition were otherwise preserved.
+- Documented responsive usage, accessibility expectations, and scope boundaries.
+- Recorded DEC-022 and expanded Phase 3.2 roadmap tasks and acceptance criteria.
+- Kept the implementation CSS-only: no component library, JavaScript layout dependency, dark mode, or remote font was introduced.
+
+**Artifacts**
+
+- Updated `src/styles/global.css`.
+- Updated `src/components/astro/home/HomePage.astro`.
+- Added `docs/architecture/RESPONSIVE_LAYOUT_SYSTEM.md`.
+- Updated `docs/DECISIONS.md` with DEC-022.
+- Updated `docs/DEVELOPMENT_ROADMAP.md`.
+
+**Commits**
+
+- `1f559adbac8b86dbc1ece95400ae13f5bf41b6e7` — feat(ui): add responsive layout primitives
+- `ad771dda11d8574ee2bfc5157d40043ae148b932` — refactor(ui): use shared responsive container
+- `1e9254f93001c4c7bf4f93f1293ede9105d53bca` — docs(ui): document responsive layout system
+- `9386b5ef22b18271a86cbdb864798afec6992b8d` — docs(architecture): record responsive layout decision
+- `14b67037b7cb0a526a302f017a0f814f0c18ec73` — docs(roadmap): define responsive layout phase criteria
+
+**Validation**
+
+- Pending Vercel validation for the final progress-log commit.
+- No claim is made yet for successful Astro diagnostics, ESLint, Prettier, or production build on this subphase.
+- No browser viewport, screenshot, or visual regression test has been run.
+- Vitest currently has no test files; layout behavior is not covered by unit tests.
+- Manual narrow/mobile and desktop browser inspection remains pending.
+
+**Next**
+
+Check the final commit's GitHub/Vercel status. If green, mark Phase 3.2 VERIFIED and proceed to Phase 3.3 — Build navigation and site shell. If red, fix the failing gate before proceeding.
