@@ -1866,3 +1866,62 @@ Establish one production URL identity and provide localized search/social metada
 
 **Next**
 Inspect the deployed `/id/`, `/en/`, `/sitemap.xml`, and `/robots.txt` endpoints and page source on the production domain before marking Phase 2.6 VERIFIED.
+
+### 2026-12-01 — Phase 2.6 SEO verified; Phase 2.7 not-found handling started
+
+**Phase:** 2 — Application Architecture  
+**Subphases:** 2.6 — SEO Metadata Strategy; 2.7 — Error and Not-Found Handling  
+**Phase 2.6 status:** VERIFIED  
+**Phase 2.7 status:** IN PROGRESS
+
+**Phase 2.6 production verification**
+
+- Project owner confirmed that all three production endpoints are accessible: /id/, /sitemap.xml, and /robots.txt.
+- Existing verification evidence remains valid: GitHub Actions run 46377586022 succeeded; the SEO browser suite passed 20/20 desktop/mobile Chromium checks; Astro diagnostics reported 0 errors, 0 warnings, and 0 hints; ESLint, Prettier, Vitest runner, and production build passed; Vercel reported success for the SEO deployment.
+- Phase 2.6 acceptance criteria are met and the phase is now VERIFIED.
+
+**Phase 2.7 preflight**
+
+- Confirmed repository vivobook244/eeu-lab, sole branch main, and starting HEAD 0628df9a48a6edf0c74388287cc80a709354d535.
+- Confirmed the application remains statically generated Astro with no application server or API runtime.
+- Confirmed no existing custom 404 page or application-owned error route was present.
+- Reviewed BaseLayout metadata, locale configuration, route architecture, Playwright configuration, and existing browser tests.
+- No additional branch was created.
+
+**Phase 2.7 implementation**
+
+- Added src/pages/404.astro as a bilingual, responsive static not-found page with recovery links to /id/ and /en/.
+- Extended BaseLayout.astro to support an explicit robots directive and optional canonical/alternate metadata. Existing normal pages retain their existing index/follow canonical and hreflang behavior; the 404 page uses noindex, follow and omits canonical/hreflang.
+- Added Playwright coverage for unknown Indonesian and English nested routes, expected HTTP 404 status, localized recovery links, and error metadata.
+- Added docs/architecture/ERROR_HANDLING.md documenting static 404 behavior, future published-content route constraints, and why application-owned HTTP 500 handling is outside the current static-only architecture.
+- Updated ROUTES_AND_PAGES.md, LOCALIZATION.md, and DEVELOPMENT_ROADMAP.md with the Phase 2.7 behavior and acceptance criteria.
+- No dependency, adapter, backend, or server runtime was added.
+
+**Implementation and repair commits**
+
+- 01cc09c821e5fc4637b449fc711af99b1fd14575 — feat: support noindex metadata for error pages
+- 8650a0236a71daa48c5d5a6f31fcd40fbe331b12 — feat: add localized custom not-found page
+- 1add0ce639af918989b30cd17aa51fa5051b7873 — test: cover localized not-found routes
+- 235e8bd2ce04e0474dc16ef77e2a17833bd9adc5 — docs: define static error handling strategy
+- 9154f0a197e7ff176133874a9cf1a7c3eb4fee2c — docs: link route architecture to error handling
+- c10583d94f9ed7c104899e000610f0cc7e56dc17 — docs: document localized not-found behavior
+- 4192c32be245d6150f1b7dea55908a292178b5f0 — style: format optional SEO metadata markup
+- b0551a6dcf299aad1dcabd447e3a41c0883a832e — style: shorten not-found test descriptions
+- 3f32c5843a80fc9108c6ac864bb024a2cddd4c9c — docs: define Phase 2.7 not-found acceptance criteria
+
+**Validation and repair record**
+
+- The first browser workflow attempt found a Prettier formatting failure in BaseLayout.astro and tests/e2e/homepage.spec.ts. Astro diagnostics and ESLint had passed before the formatting gate stopped the build.
+- Corrected the formatting issues without weakening or skipping any quality gate.
+- The final formatting repair and subsequent complete GitHub Actions/Vercel verification are pending at the time of this entry.
+- Production behavior of the Vercel 404 response has not yet been confirmed.
+
+**Known limitations**
+
+- The custom fallback is bilingual because a shared statically generated 404 document cannot reliably infer the intended locale from an unknown URL. It links directly to both locale homepages.
+- Application-owned HTTP 500 handling remains out of scope while the project is a static Astro site with no server runtime.
+- Future dynamic content routes do not exist yet; this phase defines and tests the expected 404 behavior for representative unknown nested paths.
+
+**Next**
+
+Inspect the current GitHub Actions result. If green, verify the deployed Vercel 404 response and recovery links. If red, repair the failing gate before marking Phase 2.7 VERIFIED or proceeding to Phase 2.8.
