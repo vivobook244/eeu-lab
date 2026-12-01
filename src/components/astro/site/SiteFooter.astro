@@ -1,0 +1,42 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { Locale } from "@/i18n/config";
+import type { FooterMessages } from "@/i18n/messages";
+
+interface Props {
+  locale: Locale;
+  messages: FooterMessages;
+}
+
+const { locale, messages } = Astro.props;
+const homeUrl = getRelativeLocaleUrl(locale);
+---
+
+<footer class="border-t border-ink-200/80 bg-white">
+  <div class="layout-container flex flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-1 text-center sm:text-left">
+      <a
+        href={homeUrl}
+        class="text-sm font-bold tracking-[0.16em] text-ink-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+      >
+        EEU LAB
+      </a>
+      <p class="text-xs text-ink-500">{messages.tagline}</p>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-ink-600 sm:justify-end">
+      <a
+        href={`${homeUrl}#principles`}
+        class="rounded-md transition hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+      >
+        {messages.learningApproachLabel}
+      </a>
+      <a
+        href={`${homeUrl}#top`}
+        class="rounded-md transition hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+      >
+        {messages.backToTopLabel}
+      </a>
+      <span class="text-ink-400">© {new Date().getFullYear()} EEU LAB</span>
+    </div>
+  </div>
+</footer>
