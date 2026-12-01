@@ -12,15 +12,15 @@ Client state must support interactive physics experiments without turning the co
 
 ## 2. State categories and ownership
 
-| State category | Authoritative owner | Examples | Lifetime |
-| --- | --- | --- | --- |
-| Route and content state | Astro/router and content collections | Locale, topic slug, published lesson content | Navigation/build |
-| Transient presentation state | Nearest React component that needs it | Open panel, selected tab, tooltip, input draft | Component/island lifetime |
-| Experiment configuration | Simulation island until validated; then runtime receives an immutable configuration | Initial velocity, acceleration, duration, model options | Experiment session |
-| Live experiment state | Simulation Runtime | Lifecycle, simulation time, solver state, current measurements | Experiment session |
-| Physics model state | Pure Physics Domain values managed by Runtime | Position, velocity, model-specific state | Solver transition |
-| Shareable configuration | URL query parameters after schema validation | Selected model and safe initial parameters | URL/navigation |
-| Persistent user state | Not introduced | Accounts, saved experiments, cross-device history | Deferred |
+| State category               | Authoritative owner                                                                 | Examples                                                       | Lifetime                  |
+| ---------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------- |
+| Route and content state      | Astro/router and content collections                                                | Locale, topic slug, published lesson content                   | Navigation/build          |
+| Transient presentation state | Nearest React component that needs it                                               | Open panel, selected tab, tooltip, input draft                 | Component/island lifetime |
+| Experiment configuration     | Simulation island until validated; then runtime receives an immutable configuration | Initial velocity, acceleration, duration, model options        | Experiment session        |
+| Live experiment state        | Simulation Runtime                                                                  | Lifecycle, simulation time, solver state, current measurements | Experiment session        |
+| Physics model state          | Pure Physics Domain values managed by Runtime                                       | Position, velocity, model-specific state                       | Solver transition         |
+| Shareable configuration      | URL query parameters after schema validation                                        | Selected model and safe initial parameters                     | URL/navigation            |
+| Persistent user state        | Not introduced                                                                      | Accounts, saved experiments, cross-device history              | Deferred                  |
 
 A value must have one authoritative owner. Other layers may hold derived display values or immutable snapshots, but must not independently mutate a second copy of the same authoritative state.
 
@@ -76,14 +76,14 @@ Only state that is useful to share, bookmark, or restore through navigation belo
 
 ```text
 Astro route + validated content
-             |
+|     |
              v
      React simulation island
        |              ^
        | commands     | immutable snapshots
        v              |
     Runtime controller
-       |
+|     |
        v
    Physics Domain
    pure solver transitions
