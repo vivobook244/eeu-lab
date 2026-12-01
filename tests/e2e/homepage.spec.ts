@@ -146,3 +146,38 @@ test("robots.txt allows public crawling and advertises the sitemap", async ({ re
   expect(robots).toContain("Allow: /");
   expect(robots).toContain("Sitemap: https://eeu-lab.vercel.app/sitemap.xml");
 });
+
+test("unknown Indonesian content routes return the custom 404 page", async ({ page }) => {
+  const response = await page.goto("/id/labs/this-laboratory-does-not-exist/");
+
+  expect(response?.status()).toBe(404);
+  await expect(page).toHaveTitle("404 — Halaman tidak ditemukan | EEU LAB");
+  await expect(page.getByRole("heading", { name: "Halaman tidak ditemukan" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Kembali ke beranda" })).toHaveAttribute(
+    "href",
+    "/id/",
+  );
+});
+
+test("unknown English content routes return the bilingual custom 404 page", async ({ page }) => {
+  const response = await page.goto("/en/physics/mechanics/this-topic-does-not-exist/");
+
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back to homepage" })).toHaveAttribute(
+    "href",
+    "/en/",
+  );
+});
+
+test("the custom 404 page is excluded from search indexing", async ({ page }) => {
+  await page.goto("/id/this-route-does-not-exist/");
+
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    "noindex, follow",
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+});
+
