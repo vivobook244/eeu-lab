@@ -177,3 +177,47 @@ test("the custom 404 page is excluded from search indexing", async ({ page }) =>
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
 });
+
+
+test("mobile navigation disclosure opens and exposes localized destinations", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/id/");
+
+  const menu = page.locator("header details");
+  await expect(menu).not.toHaveAttribute("open", "");
+
+  await page.getByRole("button", { name: "Buka menu navigasi" }).click();
+  await expect(page.getByRole("navigation", { name: "Navigasi mobile" })).toBeVisible();
+  await expect(
+    page.getByRole("navigation", { name: "Navigasi mobile" }).getByRole("link", {
+      name: "Cara belajar",
+    }),
+  ).toHaveAttribute("href", "/id/#principles");
+});
+
+test("desktop navigation exposes the real homepage sections", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en/");
+
+  const navigation = page.getByRole("navigation", { name: "Primary navigation" });
+  await expect(navigation).toBeVisible();
+  await expect(navigation.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en/");
+  await expect(navigation.getByRole("link", { name: "Learning approach" })).toHaveAttribute(
+    "href",
+    "/en/#principles",
+  );
+});
+
+test("shared footer provides localized section and top links", async ({ page }) => {
+  await page.goto("/id/");
+
+  const footer = page.locator("footer");
+  await expect(footer.getByRole("link", { name: "Cara belajar" })).toHaveAttribute(
+    "href",
+    "/id/#principles",
+  );
+  await expect(footer.getByRole("link", { name: "Kembali ke atas" })).toHaveAttribute(
+    "href",
+    "/id/#top",
+  );
+});
