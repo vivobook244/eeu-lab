@@ -15,14 +15,29 @@ interface InteractionMessage {
   buttonLabel: string;
 }
 
+export interface NavigationMessages {
+  brandAriaLabel: string;
+  primaryNavigationLabel: string;
+  mobileNavigationLabel: string;
+  mobileMenuLabel: string;
+  homeLabel: string;
+  learningApproachLabel: string;
+  switchLanguageLabel: string;
+  switchLanguageAriaLabel: string;
+}
+
+export interface FooterMessages {
+  learningApproachLabel: string;
+  backToTopLabel: string;
+  tagline: string;
+}
+
 export interface HomeMessages {
   pageTitle: string;
   description: string;
   brand: string;
-  brandAriaLabel: string;
-  headerBadge: string;
-  switchLanguageLabel: string;
-  switchLanguageAriaLabel: string;
+  navigation: NavigationMessages;
+  footer: FooterMessages;
   heroEyebrow: string;
   tagline: string;
   introduction: string;
@@ -32,7 +47,7 @@ export interface HomeMessages {
   principles: readonly PrincipleMessage[];
   interactionAriaLabel: string;
   interaction: InteractionMessage;
-  footerTagline: string;
+
 }
 
 export const homeMessages: Record<Locale, HomeMessages> = {
@@ -41,10 +56,21 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     description:
       "Explore. Experiment. Understand. Laboratorium fisika interaktif untuk belajar melalui eksperimen.",
     brand: "EEU LAB",
-    brandAriaLabel: "Beranda EEU LAB",
-    headerBadge: "LABORATORIUM FISIKA INTERAKTIF",
-    switchLanguageLabel: "English",
-    switchLanguageAriaLabel: "Ganti bahasa ke English",
+    navigation: {
+      brandAriaLabel: "Beranda EEU LAB",
+      primaryNavigationLabel: "Navigasi utama",
+      mobileNavigationLabel: "Navigasi mobile",
+      mobileMenuLabel: "Buka menu navigasi",
+      homeLabel: "Beranda",
+      learningApproachLabel: "Cara belajar",
+      switchLanguageLabel: "English",
+      switchLanguageAriaLabel: "Ganti bahasa ke English",
+    },
+    footer: {
+      learningApproachLabel: "Cara belajar",
+      backToTopLabel: "Kembali ke atas",
+      tagline: "Explore. Experiment. Understand.",
+    },
     heroEyebrow: "LABORATORIUM FISIKA INTERAKTIF",
     tagline: "Explore. Experiment. Understand.",
     introduction:
@@ -80,17 +106,28 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       statusLabel: "Interaksi berhasil",
       buttonLabel: "Uji interaksi React",
     },
-    footerTagline: "Explore. Experiment. Understand.",
+
   },
   en: {
     pageTitle: "EEU LAB — Interactive Physics Laboratory",
     description:
       "Explore. Experiment. Understand. An interactive physics laboratory for learning through experiments.",
     brand: "EEU LAB",
-    brandAriaLabel: "EEU LAB home",
-    headerBadge: "INTERACTIVE PHYSICS LABORATORY",
-    switchLanguageLabel: "Bahasa Indonesia",
-    switchLanguageAriaLabel: "Switch language to Bahasa Indonesia",
+    navigation: {
+      brandAriaLabel: "EEU LAB home",
+      primaryNavigationLabel: "Primary navigation",
+      mobileNavigationLabel: "Mobile navigation",
+      mobileMenuLabel: "Open navigation menu",
+      homeLabel: "Home",
+      learningApproachLabel: "Learning approach",
+      switchLanguageLabel: "Bahasa Indonesia",
+      switchLanguageAriaLabel: "Switch language to Bahasa Indonesia",
+    },
+    footer: {
+      learningApproachLabel: "Learning approach",
+      backToTopLabel: "Back to top",
+      tagline: "Explore. Experiment. Understand.",
+    },
     heroEyebrow: "INTERACTIVE PHYSICS LABORATORY",
     tagline: "Explore. Experiment. Understand.",
     introduction:
@@ -126,6 +163,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       statusLabel: "Interactions completed",
       buttonLabel: "Test React interaction",
     },
-    footerTagline: "Explore. Experiment. Understand.",
+
   },
 };
