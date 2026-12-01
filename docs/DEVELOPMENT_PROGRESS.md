@@ -1925,3 +1925,29 @@ Inspect the deployed `/id/`, `/en/`, `/sitemap.xml`, and `/robots.txt` endpoints
 **Next**
 
 Inspect the current GitHub Actions result. If green, verify the deployed Vercel 404 response and recovery links. If red, repair the failing gate before marking Phase 2.7 VERIFIED or proceeding to Phase 2.8.
+
+### 2026-12-01 — Phase 2.7 implementation passes CI and Vercel deployment
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.7 — Establish error and not-found handling  
+**Status:** IMPLEMENTED (production 404 smoke test pending)
+
+**Validation evidence**
+
+- Final implementation commit: c9a344c5b543b71c5c4e2f6f2e4273cd882b2037.
+- GitHub Actions Browser E2E run 46563839652: SUCCESS.
+- Playwright: 26/26 tests passed across desktop Chromium and Pixel 7 mobile Chromium (13 tests per project).
+- New not-found tests passed for unknown Indonesian and English nested routes, HTTP 404 status, locale recovery links, noindex metadata, and absence of canonical/hreflang metadata.
+- Production build and validation gate passed, including Astro diagnostics (0 errors, 0 warnings, 0 hints), ESLint, Prettier, and Vitest runner.
+- Vercel combined commit status for c9a344c5b543b71c5c4e2f6f2e4273cd882b2037: SUCCESS.
+- Temporary formatting workflow was removed; only the permanent Browser E2E workflow remains.
+
+**Remaining production verification**
+
+- The live Vercel 404 response and HTTP status for unknown paths have not yet been independently confirmed.
+- Project owner should open representative unknown routes on the production domain and confirm that the bilingual custom 404 page is shown while the HTTP response remains 404.
+- Do not mark Phase 2.7 VERIFIED until production 404 behavior is confirmed.
+
+**Next**
+
+Complete the production 404 smoke test. If correct, mark Phase 2.7 VERIFIED and proceed to Phase 2.8 — Establish client state strategy. If incorrect, repair Vercel routing/404 behavior without adding unnecessary server infrastructure.
