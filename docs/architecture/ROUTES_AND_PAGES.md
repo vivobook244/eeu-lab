@@ -80,7 +80,7 @@ Other localized content routes are added only when their translated content is r
 
 - Locale dictionaries and localized content loading are implemented in Phase 2.5; details are in [LOCALIZATION.md](./LOCALIZATION.md).
 - Canonical URLs, reciprocal `hreflang`, social metadata, and sitemap behavior are implemented in [SEO.md](./SEO.md) as Phase 2.6.
-- Custom 404 handling and invalid dynamic-route behavior are implemented in Phase 2.7.
+- Custom 404 handling and invalid-route behavior are implemented in [ERROR_HANDLING.md](./ERROR_HANDLING.md) as Phase 2.7.
 - The content schema and static path source are implemented with the content model in Phase 2.4.
 - Route-level experiment query parameters are designed only when a concrete shareable experiment-state requirement exists.
 
