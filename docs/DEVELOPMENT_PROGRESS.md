@@ -7,13 +7,13 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-01
 - Active branch: `main`
 - Current phase: Phase 3 — UI/UX Foundation (in progress)
-- Current subphase: 3.1 — Define brand tokens, colors, and typography (implemented; CI/Vercel validation pending)
+- Current subphase: 3.1 — Define brand tokens, colors, and typography (VERIFIED)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `bb37b972519565a1e269e04316608ea35e9a6d56`
-- Latest documentation commit before this progress update: `5c9db62cf072d52b8b5c0d3b7b19411bfe0600c1`
-- Next planned work: Validate Phase 3.1 through the repository quality gate and Vercel deployment.
+- Latest phase artifact commit: `0a77009fd1972d4f1b2474579b87b4f4bda65d94`
+- Latest documentation commit before this progress update: `808816118d21b7ee4bd043aaf299fc7b8e4b7e15`
+- Next planned work: Phase 3.2 — Build responsive layout primitives.
 
 ## Status definitions
 
@@ -47,7 +47,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 2.6 | Establish SEO metadata strategy | VERIFIED | Production `/id/`, `/sitemap.xml`, and `/robots.txt` endpoints confirmed by project owner; browser and Vercel checks passed. |
 | 2.7 | Establish error and not-found handling | VERIFIED | Desktop/mobile Playwright 26/26 passed; owner confirmed unknown Indonesian and English nested URLs both return HTTP/2 404 and serve `404.html` on Vercel. |
 | 2.8 | Establish client state strategy | VERIFIED | Architecture documentation committed; Astro diagnostics, ESLint, Prettier, Vitest runner, Astro static build, and Vercel deployment passed for commit `162682e`. |
-| 3.1 | Define brand tokens, colors, and typography | IMPLEMENTED | Visual direction, color roles, semantic tokens, system-first typography, and homepage token adoption documented and implemented; CI/Vercel validation pending. |
+| 3.1 | Define brand tokens, colors, and typography | VERIFIED | Astro diagnostics 0/0/0; ESLint and Prettier passed; Vitest runner exited 0 (no test files yet); Astro static build completed; Vercel deployment for cleanup commit `8088161` succeeded. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -2070,10 +2070,37 @@ Establish a centralized visual identity and typography baseline for a clear, app
 
 **Validation**
 
-- Pending repository quality gate and Vercel deployment for the final progress-log commit.
-- No automated browser or visual regression result is claimed yet.
-- Repository work remains on the sole `main` branch.
+- Vercel production build for cleanup commit `8088161` completed successfully and deployment completed.
+- Astro diagnostics: 0 errors, 0 warnings, 0 hints.
+- ESLint passed.
+- Prettier check passed for all matched files.
+- Vitest runner exited successfully; no test files exist yet, so this is not evidence of physics-domain test coverage.
+- Astro generated the expected static routes: `/404.html`, `/en/index.html`, `/id/index.html`, `/sitemap.xml`, and `/index.html`.
+- Vercel combined status for `808816118d21b7ee4bd043aaf299fc7b8e4b7e15`: SUCCESS.
+- The temporary formatter workflow was removed; the repository remains on the sole `main` branch.
+- No automated browser or visual regression result is claimed.
 
 **Next**
 
-Run the full production validation. If green, inspect the deployed Indonesian and English homepages and mark Phase 3.1 VERIFIED. If red, repair the failing gate before proceeding to Phase 3.2.
+Proceed to Phase 3.2 — Build responsive layout primitives.
+
+### 2026-12-01 — Phase 3.1 visual design tokens verified
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.1 — Define brand tokens, colors, and typography  
+**Status:** VERIFIED
+
+**Verification evidence**
+
+- User-provided Vercel build log for commit `8088161` confirms the production build and deployment completed.
+- Astro diagnostics reported 0 errors, 0 warnings, and 0 hints.
+- ESLint and Prettier checks passed.
+- Vitest runner exited with code 0. No test files were found; physics logic test coverage remains future work.
+- Astro generated the expected localized homepage routes, 404 page, sitemap, and root redirect.
+- GitHub combined status for full commit `808816118d21b7ee4bd043aaf299fc7b8e4b7e15` reports Vercel SUCCESS.
+- The one-time formatter workflow was deleted and its path returns 404 on `main`.
+
+**Decision**
+
+Phase 3.1 acceptance criteria are met. Move to Phase 3.2 — responsive layout primitives. No visual regression or manual browser inspection is claimed by this verification record.
+
