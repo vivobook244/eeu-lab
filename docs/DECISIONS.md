@@ -150,3 +150,10 @@ This document records durable project decisions. Add dated entries for changes; 
 
 - Initial engineering decisions recorded.
 - Recorded application layer boundaries, Astro/React rendering strategy, localization routes, simulation state ownership, and 2D-first visualization.
+
+### DEC-022 — Small mobile-first responsive layout primitives
+
+- Date: 2026-12-01
+- Decision: Use a small set of CSS layout primitives backed by centralized responsive custom properties for page containers, section spacing, vertical stacks, wrapping clusters, and auto-fit grids.
+- Rule: Prefer standard document flow and mobile-first composition; preserve DOM reading order; use standard, wide, or reading-width containers according to content needs. Do not add a component library or JavaScript layout dependency for these concerns.
+- Rationale: Give future content pages and interactive laboratories consistent gutters and predictable responsive composition while keeping layout independent of page content and simulation logic.
