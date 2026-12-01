@@ -1,0 +1,105 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getAlternateLocale, type Locale } from "@/i18n/config";
+import type { NavigationMessages } from "@/i18n/messages";
+
+interface Props {
+  locale: Locale;
+  messages: NavigationMessages;
+}
+
+const { locale, messages } = Astro.props;
+const homeUrl = getRelativeLocaleUrl(locale);
+const alternateLocale = getAlternateLocale(locale);
+const languageSwitchUrl = getRelativeLocaleUrl(alternateLocale);
+---
+
+<header class="sticky top-0 z-30 border-b border-ink-200/80 bg-white/90 shadow-sm shadow-ink-900/[0.03] backdrop-blur">
+  <div class="layout-container flex min-h-18 items-center justify-between gap-4 py-3">
+    <a
+      href={homeUrl}
+      class="flex shrink-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+      aria-label={messages.brandAriaLabel}
+    >
+      <span class="grid size-10 place-items-center rounded-xl bg-ink-950 text-sm font-black tracking-tight text-white">
+        EEU
+      </span>
+      <span class="text-sm font-bold tracking-[0.16em] text-ink-800">EEU LAB</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 sm:flex" aria-label={messages.primaryNavigationLabel}>
+      <a
+        href={homeUrl}
+        aria-current="page"
+        class="rounded-lg py-2 text-sm font-semibold text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+      >
+        {messages.homeLabel}
+      </a>
+      <a
+        href={`${homeUrl}#principles`}
+        class="rounded-lg py-2 text-sm font-medium text-ink-600 transition hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+      >
+        {messages.learningApproachLabel}
+      </a>
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <a
+        href={languageSwitchUrl}
+        lang={alternateLocale}
+        aria-label={messages.switchLanguageAriaLabel}
+        class="rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700 transition hover:border-brand-300 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+      >
+        {messages.switchLanguageLabel}
+      </a>
+
+      <details class="group relative sm:hidden">
+        <summary
+          aria-label={messages.mobileMenuLabel}
+          class="grid size-10 cursor-pointer list-none place-items-center rounded-xl border border-ink-200 bg-white text-ink-700 transition hover:border-brand-300 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            class="size-5 group-open:hidden"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            class="hidden size-5 group-open:block"
+          >
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </summary>
+        <nav
+          aria-label={messages.mobileNavigationLabel}
+          class="absolute right-0 top-12 z-40 grid min-w-56 gap-1 rounded-2xl border border-ink-200 bg-white p-2 shadow-xl shadow-ink-900/10"
+        >
+          <a
+            href={homeUrl}
+            aria-current="page"
+            class="rounded-xl px-4 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-brand-600"
+          >
+            {messages.homeLabel}
+          </a>
+          <a
+            href={`${homeUrl}#principles`}
+            class="rounded-xl px-4 py-3 text-sm font-medium text-ink-700 hover:bg-ink-50 focus-visible:outline-2 focus-visible:outline-brand-600"
+          >
+            {messages.learningApproachLabel}
+          </a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
