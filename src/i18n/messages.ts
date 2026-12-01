@@ -47,7 +47,6 @@ export interface HomeMessages {
   principles: readonly PrincipleMessage[];
   interactionAriaLabel: string;
   interaction: InteractionMessage;
-
 }
 
 export const homeMessages: Record<Locale, HomeMessages> = {
@@ -106,7 +105,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       statusLabel: "Interaksi berhasil",
       buttonLabel: "Uji interaksi React",
     },
-
   },
   en: {
     pageTitle: "EEU LAB — Interactive Physics Laboratory",
@@ -163,6 +161,5 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       statusLabel: "Interactions completed",
       buttonLabel: "Test React interaction",
     },
-
   },
 };

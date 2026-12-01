@@ -158,7 +158,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Prefer standard document flow and mobile-first composition; preserve DOM reading order; use standard, wide, or reading-width containers according to content needs. Do not add a component library or JavaScript layout dependency for these concerns.
 - Rationale: Give future content pages and interactive laboratories consistent gutters and predictable responsive composition while keeping layout independent of page content and simulation logic.
 
-
 ### DEC-023 — Localized, accessible site navigation shell
 
 - Date: 2026-12-01

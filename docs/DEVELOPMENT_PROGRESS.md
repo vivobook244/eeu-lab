@@ -2163,7 +2163,6 @@ Create a small mobile-first layout foundation with consistent responsive gutters
 
 Phase 3.3 — Build navigation and site shell. If red, fix the failing gate before proceeding.
 
-
 ### 2026-12-01 — Phase 3.2 responsive layout primitives verified
 
 **Phase:** 3 — UI/UX Foundation  
@@ -2181,7 +2180,6 @@ Phase 3.3 — Build navigation and site shell. If red, fix the failing gate befo
 **Outcome**
 
 Phase 3.2 acceptance criteria are met. Responsive CSS layout primitives are implemented and deployed, and automated desktop/mobile browser smoke tests pass. Proceed to Phase 3.3 — Build navigation and site shell.
-
 
 ### 2026-12-01 — Phase 3.3 navigation and site shell implemented
 

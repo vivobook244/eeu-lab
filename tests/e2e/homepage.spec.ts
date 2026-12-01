@@ -178,7 +178,6 @@ test("the custom 404 page is excluded from search indexing", async ({ page }) =>
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
 });
 
-
 test("mobile navigation disclosure opens and exposes localized destinations", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/id/");
