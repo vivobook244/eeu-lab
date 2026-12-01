@@ -147,7 +147,7 @@ test("robots.txt allows public crawling and advertises the sitemap", async ({ re
   expect(robots).toContain("Sitemap: https://eeu-lab.vercel.app/sitemap.xml");
 });
 
-test("unknown Indonesian content routes return the custom 404 page", async ({ page }) => {
+test("unknown Indonesian routes return the custom 404 page", async ({ page }) => {
   const response = await page.goto("/id/labs/this-laboratory-does-not-exist/");
 
   expect(response?.status()).toBe(404);
@@ -159,7 +159,7 @@ test("unknown Indonesian content routes return the custom 404 page", async ({ pa
   );
 });
 
-test("unknown English content routes return the bilingual custom 404 page", async ({ page }) => {
+test("unknown English routes return the bilingual custom 404 page", async ({ page }) => {
   const response = await page.goto("/en/physics/mechanics/this-topic-does-not-exist/");
 
   expect(response?.status()).toBe(404);
