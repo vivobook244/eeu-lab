@@ -23,62 +23,62 @@ Principles:
 
 Blue is the primary identity and interaction color. Use it for primary actions, active navigation, links, focus indicators, and selected emphasis.
 
-| Token | Hex | Intended use |
-| --- | --- | --- |
-| brand-50 | #eff6ff | Very subtle brand background |
-| brand-100 | #dbeafe | Soft highlight and tinted panels |
-| brand-200 | #bfdbfe | Decorative borders and selected surfaces |
-| brand-300 | #93c5fd | Non-text decoration |
-| brand-400 | #60a5fa | Large decorative elements |
-| brand-500 | #3b82f6 | Charts and non-critical accents |
-| brand-600 | #2563eb | Primary action and brand emphasis |
+| Token     | Hex     | Intended use                                    |
+| --------- | ------- | ----------------------------------------------- |
+| brand-50  | #eff6ff | Very subtle brand background                    |
+| brand-100 | #dbeafe | Soft highlight and tinted panels                |
+| brand-200 | #bfdbfe | Decorative borders and selected surfaces        |
+| brand-300 | #93c5fd | Non-text decoration                             |
+| brand-400 | #60a5fa | Large decorative elements                       |
+| brand-500 | #3b82f6 | Charts and non-critical accents                 |
+| brand-600 | #2563eb | Primary action and brand emphasis               |
 | brand-700 | #1d4ed8 | Hover/active emphasis and text on pale surfaces |
-| brand-800 | #1e40af | Strong emphasis |
-| brand-900 | #1e3a8a | Deep brand surfaces |
+| brand-800 | #1e40af | Strong emphasis                                 |
+| brand-900 | #1e3a8a | Deep brand surfaces                             |
 
 ### Accent — teal
 
 Teal is a secondary accent for experiment-related highlights, scientific annotations, and occasional supporting emphasis. It must not compete with the primary blue.
 
-| Token | Hex | Intended use |
-| --- | --- | --- |
-| accent-50 | #f0fdfa | Subtle accent background |
-| accent-100 | #ccfbf1 | Accent-tinted surface |
-| accent-200 | #99f6e4 | Decorative border |
-| accent-300 | #5eead4 | Non-text decoration |
-| accent-400 | #2dd4bf | Large decorative element |
-| accent-500 | #14b8a6 | Charts and non-critical accents |
-| accent-600 | #0d9488 | Strong accent on pale surfaces |
+| Token      | Hex     | Intended use                         |
+| ---------- | ------- | ------------------------------------ |
+| accent-50  | #f0fdfa | Subtle accent background             |
+| accent-100 | #ccfbf1 | Accent-tinted surface                |
+| accent-200 | #99f6e4 | Decorative border                    |
+| accent-300 | #5eead4 | Non-text decoration                  |
+| accent-400 | #2dd4bf | Large decorative element             |
+| accent-500 | #14b8a6 | Charts and non-critical accents      |
+| accent-600 | #0d9488 | Strong accent on pale surfaces       |
 | accent-700 | #0f766e | Accent text and solid accent actions |
-| accent-800 | #115e59 | Deep accent |
-| accent-900 | #134e4a | Deep accent surface |
+| accent-800 | #115e59 | Deep accent                          |
+| accent-900 | #134e4a | Deep accent surface                  |
 
 ### Neutral — ink
 
 The ink scale is based on a cool slate-neutral range. Use it for text, borders, and quiet backgrounds.
 
-| Token | Hex | Intended use |
-| --- | --- | --- |
-| ink-50 | #f8fafc | Page canvas |
-| ink-100 | #f1f5f9 | Quiet surface |
-| ink-200 | #e2e8f0 | Subtle border |
-| ink-300 | #cbd5e1 | Stronger border |
-| ink-400 | #94a3b8 | Disabled decoration |
+| Token   | Hex     | Intended use                                 |
+| ------- | ------- | -------------------------------------------- |
+| ink-50  | #f8fafc | Page canvas                                  |
+| ink-100 | #f1f5f9 | Quiet surface                                |
+| ink-200 | #e2e8f0 | Subtle border                                |
+| ink-300 | #cbd5e1 | Stronger border                              |
+| ink-400 | #94a3b8 | Disabled decoration                          |
 | ink-500 | #64748b | Muted text; verify contrast for each surface |
-| ink-600 | #475569 | Secondary body text |
-| ink-700 | #334155 | Strong secondary text |
-| ink-800 | #1e293b | Headings |
-| ink-900 | #0f172a | Primary text |
-| ink-950 | #020617 | Highest-emphasis text or dark brand mark |
+| ink-600 | #475569 | Secondary body text                          |
+| ink-700 | #334155 | Strong secondary text                        |
+| ink-800 | #1e293b | Headings                                     |
+| ink-900 | #0f172a | Primary text                                 |
+| ink-950 | #020617 | Highest-emphasis text or dark brand mark     |
 
 ### Semantic colors
 
-| Role | Token | Hex | Rule |
-| --- | --- | --- | --- |
-| Success | success-700 | #15803d | Completed/valid state with a text label |
-| Warning | warning-700 | #a16207 | Caution state with a text label |
-| Danger | danger-700 | #b91c1c | Error/destructive state with a text label |
-| Information | brand-700 | #1d4ed8 | Informational state |
+| Role        | Token       | Hex     | Rule                                      |
+| ----------- | ----------- | ------- | ----------------------------------------- |
+| Success     | success-700 | #15803d | Completed/valid state with a text label   |
+| Warning     | warning-700 | #a16207 | Caution state with a text label           |
+| Danger      | danger-700  | #b91c1c | Error/destructive state with a text label |
+| Information | brand-700   | #1d4ed8 | Informational state                       |
 
 Do not use semantic colors as decoration. Use a pale corresponding background and border when a status panel is required. Avoid placing small white text on lighter accent shades; use the darker semantic token for text and solid actions.
 
@@ -107,15 +107,15 @@ Use Tailwind theme utilities such as `bg-brand-600`, `text-ink-900`, and `border
 
 ### Hierarchy
 
-| Role | Baseline | Guidance |
-| --- | --- | --- |
-| Display | clamp(3rem, 8vw, 6rem) / 1.05 | Homepage hero and rare high-impact page title |
-| H1 | 2.25rem–3rem / 1.15 | One clear page title |
-| H2 | 1.5rem–2rem / 1.25 | Main content section |
-| H3 | 1.125rem–1.25rem / 1.35 | Card and subsection title |
-| Body | 1rem / 1.7 | Default explanatory text |
-| Small | 0.875rem / 1.5 | Supporting copy and controls |
-| Caption | 0.75rem / 1.4 | Metadata; never use for essential instructions |
+| Role    | Baseline                      | Guidance                                       |
+| ------- | ----------------------------- | ---------------------------------------------- |
+| Display | clamp(3rem, 8vw, 6rem) / 1.05 | Homepage hero and rare high-impact page title  |
+| H1      | 2.25rem–3rem / 1.15           | One clear page title                           |
+| H2      | 1.5rem–2rem / 1.25            | Main content section                           |
+| H3      | 1.125rem–1.25rem / 1.35       | Card and subsection title                      |
+| Body    | 1rem / 1.7                    | Default explanatory text                       |
+| Small   | 0.875rem / 1.5                | Supporting copy and controls                   |
+| Caption | 0.75rem / 1.4                 | Metadata; never use for essential instructions |
 
 Rules:
 

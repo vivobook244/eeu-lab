@@ -2077,4 +2077,3 @@ Establish a centralized visual identity and typography baseline for a clear, app
 **Next**
 
 Run the full production validation. If green, inspect the deployed Indonesian and English homepages and mark Phase 3.1 VERIFIED. If red, repair the failing gate before proceeding to Phase 3.2.
-
