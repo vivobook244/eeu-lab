@@ -52,6 +52,7 @@ Rules:
 - Simulation Runtime may call Physics Domain and publish serializable snapshots for the UI.
 - Visualization reads simulation snapshots; it must not calculate the scientific model.
 - React components own user interaction and presentation state, not the underlying physics equations.
+- Client state ownership, URL configuration validation, and Runtime-to-React subscription rules are specified in [CLIENT_STATE_STRATEGY.md](./CLIENT_STATE_STRATEGY.md).
 - Astro owns public routes, static content rendering, document metadata, and page composition.
 
 ## 3. Technology responsibilities
@@ -189,13 +190,17 @@ Runtime rules:
 
 ## 10. State ownership
 
+The detailed state categories, URL rules, persistence boundary, lifecycle, testing requirements, and Runtime-to-React adapter are specified in [CLIENT_STATE_STRATEGY.md](./CLIENT_STATE_STRATEGY.md).
+
+At a high level:
+
 - Astro owns route and server-rendered content state.
 - React owns transient interface state such as selected controls, open panels, and input drafts.
 - Simulation Runtime owns the authoritative live experiment state and lifecycle.
 - Physics Domain owns no global mutable state.
 - Persisting user profiles, saved experiments, or server-side history is out of scope until a real product requirement appears.
 
-Do not introduce Redux, Zustand, or another global state library at initialization. Start with component state and a small explicit runtime controller. Reassess only if real cross-component complexity emerges.
+Do not introduce Redux, Zustand, or another global state library at initialization. Start with built-in component state and a small explicit runtime controller. Reassess only if real cross-component complexity emerges.
 
 ## 11. Source structure
 
