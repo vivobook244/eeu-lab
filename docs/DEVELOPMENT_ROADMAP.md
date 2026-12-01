@@ -219,6 +219,15 @@ Exit criteria: application structure supports content pages and interactive simu
 ### Phase 3 — UI/UX Foundation
 
 - 3.1 Define brand tokens, colors, and typography
+  - Define the visual direction for a clear, trustworthy, approachable digital physics laboratory
+  - Establish primary blue, restrained teal accent, cool neutral ink, and semantic status color roles
+  - Define page, card, muted surface, text, border, and focus-ring semantic tokens
+  - Define a system-first sans-serif and monospace stack without remote font loading or unnecessary font dependencies
+  - Define display, heading, body, small, and caption hierarchy with readable line heights and line lengths
+  - Document contrast, keyboard focus, status communication, chart-series, and scientific-visualization color rules
+  - Centralize implementation tokens in `src/styles/global.css`
+  - Apply the token system to the existing shared homepage as a limited proof of use
+  - Record the durable visual direction in `docs/architecture/VISUAL_DESIGN_TOKENS.md` and `docs/DECISIONS.md`
 - 3.2 Build responsive layout primitives
 - 3.3 Build navigation and site shell
 - 3.4 Build homepage
@@ -227,7 +236,7 @@ Exit criteria: application structure supports content pages and interactive simu
 - 3.7 Build reusable UI components
 - 3.8 Validate mobile and desktop layouts
 
-Exit criteria: core public-facing pages are navigable, responsive, and consistent.
+Exit criteria: core public-facing pages are navigable, responsive, and consistent. Phase 3.1 specifically requires documented brand and semantic color roles, a centralized Tailwind v4 token implementation, a system-first type stack and scale, accessible usage rules, and at least one existing page using the new tokens. Do not add remote fonts, a component library, dark mode, or a design-system dependency in this subphase.
 
 ### Phase 4 — Physics Domain Core
 
