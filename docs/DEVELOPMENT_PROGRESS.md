@@ -4,16 +4,16 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 ## Current snapshot
 
-- Last updated: 2026-11-30
+- Last updated: 2026-12-01
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (in progress)
-- Current subphase: 2.6 — Establish SEO metadata strategy (implemented; verification pending)
+- Current subphase: 2.8 — Establish client state strategy (implemented; CI/Vercel validation pending)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `9f5e2445cf7cfeee47c61e5bcd36baf95a1340fb`
-- Latest documentation commit before this progress update: `c0b6252ec26e7a1791dd78b4ce25cfe02343ad2c`
-- Next planned work: Verify Phase 2.6 SEO metadata, sitemap, and crawler endpoints through GitHub Actions and the Vercel production deployment.
+- Latest phase artifact commit: `59efd1fd8ac9acb7b1d777e1ca54eec3a06f9907`
+- Latest documentation commit before this progress update: `d3b23d7471278990a2c5a7e2ae5f8685048ab810`
+- Next planned work: Validate Phase 2.8 documentation changes through the repository quality gate and Vercel deployment.
 
 ## Status definitions
 
@@ -1951,3 +1951,53 @@ Inspect the current GitHub Actions result. If green, verify the deployed Vercel 
 **Next**
 
 Complete the production 404 smoke test. If correct, mark Phase 2.7 VERIFIED and proceed to Phase 2.8 — Establish client state strategy. If incorrect, repair Vercel routing/404 behavior without adding unnecessary server infrastructure.
+
+### 2026-12-01 — Phase 2.7 production verified; Phase 2.8 client state strategy defined
+
+**Phase:** 2 — Application Architecture  
+**Subphases:** 2.7 — Error and Not-Found Handling; 2.8 — Client State Strategy  
+**Phase 2.7 status:** VERIFIED  
+**Phase 2.8 status:** IMPLEMENTED (CI/Vercel validation pending)
+
+**Phase 2.7 production verification**
+
+- Project owner ran `curl -I` against both unknown localized nested routes:
+  - `https://eeu-lab.vercel.app/id/labs/this-laboratory-does-not-exist/` returned `HTTP/2 404`.
+  - `https://eeu-lab.vercel.app/en/physics/mechanics/this-topic-does-not-exist/` returned `HTTP/2 404`.
+- Both responses included `content-disposition: inline; filename="404.html"` and `content-type: text/html; charset=utf-8`, confirming Vercel serves the custom static 404 document.
+- The second request returned `x-vercel-cache: HIT`; the first returned `MISS`. Both preserved the required HTTP 404 status.
+- Browser E2E run `46563839652` passed 26/26 desktop/mobile Chromium tests. Astro diagnostics reported 0 errors, 0 warnings, and 0 hints; ESLint, Prettier, Vitest runner, and production build passed.
+- Vercel status for implementation commit `c9a344c5b543b71c5c4e2f6f2e4273cd882b2037` was SUCCESS.
+- Phase 2.7 acceptance criteria are met and the phase is now VERIFIED.
+
+**Phase 2.8 preflight and decisions**
+
+- Confirmed repository `vivobook244/eeu-lab`, sole branch `main`; no additional branch was created.
+- Reviewed the existing application architecture and DEC-012: React owns transient UI state, Simulation Runtime owns authoritative live experiment state, and Physics Domain remains pure.
+- Repository code search did not return indexed matches for existing React state/context implementations; this phase therefore formalizes the architecture boundary without claiming a source-code audit of every state usage.
+- No global state library, persistence layer, account system, or backend was introduced.
+
+**Phase 2.8 artifacts**
+
+- Added `docs/architecture/CLIENT_STATE_STRATEGY.md`: state categories and ownership, React local state/reducer/context policy, validated experiment configuration, Runtime controller and immutable snapshot subscription boundary, URL query validation, persistence deferral, lifecycle/reset/cleanup, deterministic testing, and acceptance criteria.
+- Updated `docs/architecture/APPLICATION_ARCHITECTURE.md` to link and align its state ownership section with the new strategy.
+- Added DEC-020 in `docs/DECISIONS.md` to record explicit client state ownership and the no-global-store policy.
+- Expanded Phase 2.8 tasks and exit criteria in `docs/DEVELOPMENT_ROADMAP.md`.
+
+**Commits**
+
+- `59efd1fd8ac9acb7b1d777e1ca54eec3a06f9907` — docs: define client state strategy
+- `35b429c8d18fdbe2b3e776522a8477f16bcf0072` — docs: link application architecture to client state strategy
+- `f24942ed0d0abb2795953eab6c84ec20bc674d33` — docs: record client state ownership decision
+- `d3b23d7471278990a2c5a7e2ae5f8685048ab810` — docs: define client state strategy phase tasks
+
+**Validation**
+
+- Phase 2.8 is documentation/architecture work only; no application source or runtime behavior changed, so no new unit or browser test is claimed for this subphase.
+- The preceding Phase 2.7 code validation remains green; the latest documentation changes require their own repository/Vercel status check before Phase 2.8 can be marked VERIFIED.
+- Production 404 verification for both locales is complete and independently evidenced by the owner's HTTP headers.
+
+**Next**
+
+Check the latest GitHub Actions and Vercel status for the Phase 2.8 documentation commits. If green, mark Phase 2.8 VERIFIED and continue to Phase 3.1 — Define brand tokens, colors, and typography. If red, fix the failing gate before proceeding.
+
