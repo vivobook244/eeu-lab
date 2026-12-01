@@ -32,15 +32,13 @@ const alternateLocaleCode = lang === "id" ? "en_US" : "id_ID";
     <meta name="theme-color" content="#f8fafc" />
     <title>{title}</title>
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-    {
-      alternateUrls && (
-        <>
-          <link rel="alternate" hreflang="id" href={alternateUrls.id} />
-          <link rel="alternate" hreflang="en" href={alternateUrls.en} />
-          <link rel="alternate" hreflang="x-default" href={alternateUrls.id} />
-        </>
-      )
-    }
+    {alternateUrls && (
+      <>
+        <link rel="alternate" hreflang="id" href={alternateUrls.id} />
+        <link rel="alternate" hreflang="en" href={alternateUrls.en} />
+        <link rel="alternate" hreflang="x-default" href={alternateUrls.id} />
+      </>
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="EEU LAB" />
     <meta property="og:title" content={title} />
