@@ -12,11 +12,11 @@ Provide a small, reusable layout foundation for public content and future intera
 
 All container variants use the shared responsive `--layout-gutter` token and center themselves with logical margins.
 
-| Class | Maximum width | Intended use |
-| --- | --- | --- |
-| `layout-container` | 80rem | Standard page header, main content, and footer |
-| `layout-container-wide` | 90rem | Wide dashboards, laboratory workspaces, and data-heavy layouts |
-| `layout-container-reading` | 48rem | Long-form lessons, articles, and explanatory text |
+| Class                      | Maximum width | Intended use                                                   |
+| -------------------------- | ------------- | -------------------------------------------------------------- |
+| `layout-container`         | 80rem         | Standard page header, main content, and footer                 |
+| `layout-container-wide`    | 90rem         | Wide dashboards, laboratory workspaces, and data-heavy layouts |
+| `layout-container-reading` | 48rem         | Long-form lessons, articles, and explanatory text              |
 
 The available width is always constrained by the viewport minus two gutters. The gutter uses a fluid clamp with a 1.25rem minimum and 3rem maximum, preventing content from touching the viewport edge on narrow screens while avoiding excessive whitespace on large screens.
 
