@@ -2135,6 +2135,7 @@ Create a small mobile-first layout foundation with consistent responsive gutters
 **Commits**
 
 - `1f559adbac8b86dbc1ece95400ae13f5bf41b6e7` — feat(ui): add responsive layout primitives
+- `c9a812acff94f0a36c09a36b13a3cce87ca59121` — fix(ui): use broadly supported gutter calculation
 - `ad771dda11d8574ee2bfc5157d40043ae148b932` — refactor(ui): use shared responsive container
 - `1e9254f93001c4c7bf4f93f1293ede9105d53bca` — docs(ui): document responsive layout system
 - `9386b5ef22b18271a86cbdb864798afec6992b8d` — docs(architecture): record responsive layout decision
