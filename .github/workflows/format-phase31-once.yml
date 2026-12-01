@@ -1,0 +1,45 @@
+name: One-time Phase 3.1 formatting
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/format-phase31-once.yml
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Format Phase 3.1 files
+        run: |
+          npx prettier --write \
+            docs/architecture/VISUAL_DESIGN_TOKENS.md \
+            docs/DEVELOPMENT_PROGRESS.md \
+            docs/DEVELOPMENT_ROADMAP.md \
+            docs/DECISIONS.md \
+            src/styles/global.css \
+            src/components/astro/home/HomePage.astro
+      - name: Commit formatted files
+        run: |
+          if git diff --quiet; then
+            echo "No formatting changes required."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/architecture/VISUAL_DESIGN_TOKENS.md docs/DEVELOPMENT_PROGRESS.md docs/DEVELOPMENT_ROADMAP.md docs/DECISIONS.md src/styles/global.css src/components/astro/home/HomePage.astro
+          git commit -m "style: format visual design foundation"
+          git push origin main
