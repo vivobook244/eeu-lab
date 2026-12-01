@@ -1,0 +1,38 @@
+name: One-time progress log formatting
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/format-progress-log-once.yml
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Format progress log
+        run: npx prettier --write docs/DEVELOPMENT_PROGRESS.md
+      - name: Commit formatted file
+        run: |
+          if git diff --quiet; then
+            echo "No formatting changes required."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/DEVELOPMENT_PROGRESS.md
+          git commit -m "style: format development progress log"
+          git push origin main
