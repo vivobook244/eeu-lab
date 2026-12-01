@@ -137,6 +137,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Use built-in React state and explicit props for UI state; use a framework-agnostic Runtime controller with immutable snapshots/subscriptions for live simulation state; validate shareable URL parameters before use; do not add a global state library or persistence layer without a demonstrated requirement.
 - Rationale: Prevent duplicated authoritative state, keep numerical simulation deterministic and testable, and avoid unnecessary client-side complexity.
 
+### DEC-021 — Centralized light visual design tokens
+
+- Date: 2026-12-01
+- Decision: Establish a centralized light-first visual foundation using a blue primary brand palette, a restrained teal accent, cool slate-neutral ink colors, semantic status colors, and a system-first sans-serif/monospace typography stack.
+- Rule: Define color and typography tokens in `src/styles/global.css`; avoid scattered raw brand colors, remote font dependencies, and color-only status communication. Keep readable contrast, visible keyboard focus, and the existing Astro/React boundaries.
+- Rationale: Provide a consistent, accessible, performant visual identity for a welcoming digital physics laboratory without adding unnecessary dependencies or visual complexity.
+
 ## Change history
 
 ### 2026-11-26
