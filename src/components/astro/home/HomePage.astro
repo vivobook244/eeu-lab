@@ -1,4 +1,5 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
 import ReactIslandDemo from "@/components/react/simulation/ReactIslandDemo";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { Locale } from "@/i18n/config";
@@ -26,7 +27,7 @@ const canonicalUrl = alternateUrls[locale];
   canonicalUrl={canonicalUrl}
   alternateUrls={alternateUrls}
 >
-  <div id="top" class="relative isolate min-h-screen overflow-hidden">
+  <div id="top" class="relative isolate min-h-screen">
     <div
       aria-hidden="true"
       class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] bg-gradient-to-b from-brand-100/70 via-ink-50 to-ink-50"
