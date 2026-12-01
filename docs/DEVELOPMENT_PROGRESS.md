@@ -7,13 +7,13 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-01
 - Active branch: `main`
 - Current phase: Phase 2 — Application Architecture (in progress)
-- Current subphase: 2.8 — Establish client state strategy (implemented; CI/Vercel validation pending)
+- Current subphase: 2.8 — Establish client state strategy (VERIFIED)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `59efd1fd8ac9acb7b1d777e1ca54eec3a06f9907`
 - Latest documentation commit before this progress update: `d3b23d7471278990a2c5a7e2ae5f8685048ab810`
-- Next planned work: Validate Phase 2.8 documentation changes through the repository quality gate and Vercel deployment.
+- Next planned work: Phase 3.1 — Define brand tokens, colors, and typography.
 
 ## Status definitions
 
@@ -46,7 +46,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 2.5 | Establish localization structure | VERIFIED | Vercel production build passed on 2026-11-30; project owner confirmed root redirect, both locale homepages, and desktop/mobile language switching work. |
 | 2.6 | Establish SEO metadata strategy | VERIFIED | Production `/id/`, `/sitemap.xml`, and `/robots.txt` endpoints confirmed by project owner; browser and Vercel checks passed. |
 | 2.7 | Establish error and not-found handling | VERIFIED | Desktop/mobile Playwright 26/26 passed; owner confirmed unknown Indonesian and English nested URLs both return HTTP/2 404 and serve `404.html` on Vercel. |
-| 2.8 | Establish client state strategy | IMPLEMENTED | State ownership, Runtime-to-React adapter, URL validation, lifecycle, cleanup, and testing strategy documented; CI/Vercel validation pending. |
+| 2.8 | Establish client state strategy | VERIFIED | Architecture documentation committed; Astro diagnostics, ESLint, Prettier, Vitest runner, Astro static build, and Vercel deployment passed for commit `162682e`. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -2003,3 +2003,31 @@ Complete the production 404 smoke test. If correct, mark Phase 2.7 VERIFIED and 
 **Next**
 
 Check the latest GitHub Actions and Vercel status for the Phase 2.8 documentation commits. If green, mark Phase 2.8 VERIFIED and continue to Phase 3.1 — Define brand tokens, colors, and typography. If red, fix the failing gate before proceeding.
+
+### 2026-12-01 — Phase 2.8 client state strategy verified
+
+**Phase:** 2 — Application Architecture  
+**Subphase:** 2.8 — Establish client state strategy  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- Vercel production build and deployment completed successfully for commit `162682e`.
+- Astro diagnostics: 0 errors, 0 warnings, 0 hints.
+- ESLint passed.
+- Prettier checked the entire repository and reported that all matched files use Prettier code style.
+- Vitest runner completed successfully; no test files exist yet, as expected before physics implementation.
+- Astro static production build completed successfully and generated the 404 page, Indonesian and English homepages, sitemap, and root route.
+- Vercel combined commit status for `162682e`: SUCCESS.
+- The one-time Prettier repair workflow was removed after it formatted the progress document. No temporary formatter workflow remains.
+- Repository remains on the sole `main` branch.
+
+**Phase 2.8 outcome**
+
+- Client state ownership and boundaries are documented in `docs/architecture/CLIENT_STATE_STRATEGY.md`.
+- The application architecture, DEC-020, roadmap, and progress tracking consistently reflect the agreed state strategy.
+- No global state library, persistence layer, account system, or backend was introduced.
+
+**Next**
+
+Proceed to Phase 3.1 — Define brand tokens, colors, and typography.
