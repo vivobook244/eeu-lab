@@ -6,14 +6,14 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 - Last updated: 2026-12-01
 - Active branch: `main`
-- Current phase: Phase 2 — Application Architecture (in progress)
-- Current subphase: 2.8 — Establish client state strategy (VERIFIED)
+- Current phase: Phase 3 — UI/UX Foundation (in progress)
+- Current subphase: 3.1 — Define brand tokens, colors, and typography (implemented; CI/Vercel validation pending)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `59efd1fd8ac9acb7b1d777e1ca54eec3a06f9907`
-- Latest documentation commit before this progress update: `d3b23d7471278990a2c5a7e2ae5f8685048ab810`
-- Next planned work: Phase 3.1 — Define brand tokens, colors, and typography.
+- Latest phase artifact commit: `bb37b972519565a1e269e04316608ea35e9a6d56`
+- Latest documentation commit before this progress update: `5c9db62cf072d52b8b5c0d3b7b19411bfe0600c1`
+- Next planned work: Validate Phase 3.1 through the repository quality gate and Vercel deployment.
 
 ## Status definitions
 
@@ -47,6 +47,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 2.6 | Establish SEO metadata strategy | VERIFIED | Production `/id/`, `/sitemap.xml`, and `/robots.txt` endpoints confirmed by project owner; browser and Vercel checks passed. |
 | 2.7 | Establish error and not-found handling | VERIFIED | Desktop/mobile Playwright 26/26 passed; owner confirmed unknown Indonesian and English nested URLs both return HTTP/2 404 and serve `404.html` on Vercel. |
 | 2.8 | Establish client state strategy | VERIFIED | Architecture documentation committed; Astro diagnostics, ESLint, Prettier, Vitest runner, Astro static build, and Vercel deployment passed for commit `162682e`. |
+| 3.1 | Define brand tokens, colors, and typography | IMPLEMENTED | Visual direction, color roles, semantic tokens, system-first typography, and homepage token adoption documented and implemented; CI/Vercel validation pending. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -2031,3 +2032,49 @@ Check the latest GitHub Actions and Vercel status for the Phase 2.8 documentatio
 **Next**
 
 Proceed to Phase 3.1 — Define brand tokens, colors, and typography.
+
+### 2026-12-01 — Phase 3.1 visual design tokens implemented
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.1 — Define brand tokens, colors, and typography  
+**Status:** IMPLEMENTED (CI/Vercel validation pending)
+
+**Objective**
+
+Establish a centralized visual identity and typography baseline for a clear, approachable, scientifically grounded physics-learning platform.
+
+**Work completed**
+
+- Defined blue as the primary brand palette, teal as a restrained secondary accent, cool slate-neutral ink colors, and semantic success/warning/danger roles.
+- Defined semantic page/card/muted surfaces, primary/secondary/muted text, subtle borders, and keyboard focus-ring variables.
+- Replaced the declared-but-not-loaded Inter font with a system-first sans-serif stack and added a monospace stack; no remote font request or dependency was introduced.
+- Added a responsive display typography token and documented the type hierarchy, readable line lengths, numerical typography, and accessibility rules.
+- Applied the centralized brand and ink tokens to the shared Indonesian/English homepage as a limited proof of use.
+- Kept the light theme and existing Astro/React architecture; no component library, dark mode, or design-system dependency was added.
+
+**Artifacts**
+
+- Added `docs/architecture/VISUAL_DESIGN_TOKENS.md`.
+- Updated `src/styles/global.css` with Tailwind v4 color/font/type tokens and semantic CSS variables.
+- Updated `src/components/astro/home/HomePage.astro` to use the shared brand and ink utilities.
+- Added DEC-021 to `docs/DECISIONS.md`.
+- Expanded Phase 3.1 tasks and acceptance criteria in `docs/DEVELOPMENT_ROADMAP.md`.
+
+**Commits**
+
+- `5ad34a83d755050868d9d0abea3e0f096e81a619` — docs: define visual design tokens
+- `54300607276bea34e40daaa0c35c9bbd2168af26` — style: add shared brand and typography tokens
+- `bb37b972519565a1e269e04316608ea35e9a6d56` — style: apply shared visual tokens to homepage
+- `3761a7d37423e312a9ad4bd646d114b2c0effd4c` — docs: record visual design token decision
+- `5c9db62cf072d52b8b5c0d3b7b19411bfe0600c1` — docs: detail visual foundation phase
+
+**Validation**
+
+- Pending repository quality gate and Vercel deployment for the final progress-log commit.
+- No automated browser or visual regression result is claimed yet.
+- Repository work remains on the sole `main` branch.
+
+**Next**
+
+Run the full production validation. If green, inspect the deployed Indonesian and English homepages and mark Phase 3.1 VERIFIED. If red, repair the failing gate before proceeding to Phase 3.2.
+
