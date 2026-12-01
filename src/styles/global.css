@@ -92,17 +92,17 @@ body {
 
 @layer components {
   .layout-container {
-    width: min(calc(100% - 2 * var(--layout-gutter)), var(--layout-container-max));
+    width: min(calc(100% - var(--layout-gutter) - var(--layout-gutter)), var(--layout-container-max));
     margin-inline: auto;
   }
 
   .layout-container-wide {
-    width: min(calc(100% - 2 * var(--layout-gutter)), var(--layout-container-wide-max));
+    width: min(calc(100% - var(--layout-gutter) - var(--layout-gutter)), var(--layout-container-wide-max));
     margin-inline: auto;
   }
 
   .layout-container-reading {
-    width: min(calc(100% - 2 * var(--layout-gutter)), var(--layout-container-reading-max));
+    width: min(calc(100% - var(--layout-gutter) - var(--layout-gutter)), var(--layout-container-reading-max));
     margin-inline: auto;
   }
 
