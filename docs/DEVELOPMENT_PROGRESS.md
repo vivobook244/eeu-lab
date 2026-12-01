@@ -7,13 +7,13 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-01
 - Active branch: `main`
 - Current phase: Phase 3 — UI/UX Foundation (in progress)
-- Current subphase: 3.1 — Define brand tokens, colors, and typography (VERIFIED)
+- Current subphase: 3.2 — Build responsive layout primitives (VERIFIED)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `0a77009fd1972d4f1b2474579b87b4f4bda65d94`
-- Latest documentation commit before this progress update: `808816118d21b7ee4bd043aaf299fc7b8e4b7e15`
-- Next planned work: Phase 3.2 — Build responsive layout primitives.
+- Latest phase artifact commit: `1f559adbac8b86dbc1ece95400ae13f5bf41b6e7`
+- Latest implementation validation commit: `5e5be43addf4c889fe1d917215a94ffba395f60b`
+- Next planned work: Phase 3.3 — Build navigation and site shell.
 
 ## Status definitions
 
@@ -48,6 +48,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 2.7 | Establish error and not-found handling | VERIFIED | Desktop/mobile Playwright 26/26 passed; owner confirmed unknown Indonesian and English nested URLs both return HTTP/2 404 and serve `404.html` on Vercel. |
 | 2.8 | Establish client state strategy | VERIFIED | Architecture documentation committed; Astro diagnostics, ESLint, Prettier, Vitest runner, Astro static build, and Vercel deployment passed for commit `162682e`. |
 | 3.1 | Define brand tokens, colors, and typography | VERIFIED | Astro diagnostics 0/0/0; ESLint and Prettier passed; Vitest runner exited 0 (no test files yet); Astro static build completed; Vercel deployment for cleanup commit `8088161` succeeded. |
+| 3.2 | Build responsive layout primitives | VERIFIED | GitHub Actions Playwright desktop/mobile job passed on `5e5be43`; Vercel deployment status SUCCESS; production build and browser smoke tests passed. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -2150,12 +2151,33 @@ Create a small mobile-first layout foundation with consistent responsive gutters
 
 **Validation**
 
-- Pending a fresh GitHub Actions and Vercel result after the formatting repair.
-- No claim is made yet for successful Astro diagnostics, ESLint, Prettier, or production build on this subphase.
+- GitHub Actions Browser E2E run `46579298424`, job `142409521730` (`Playwright smoke tests`), completed with conclusion SUCCESS on commit `5e5be43addf4c889fe1d917215a94ffba395f60b`.
+- The workflow completed dependency installation, production build, Chromium setup, and desktop/mobile browser tests successfully.
+- Vercel combined commit status for `5e5be43addf4c889fe1d917215a94ffba395f60b`: SUCCESS.
+- The production deployment therefore completed successfully for the repaired progress-log commit.
 - No browser viewport, screenshot, or visual regression test has been run.
 - Vitest currently has no test files; layout behavior is not covered by unit tests.
 - Manual narrow/mobile and desktop browser inspection remains pending.
 
 **Next**
 
-Check the final commit's GitHub/Vercel status. If green, mark Phase 3.2 VERIFIED and proceed to Phase 3.3 — Build navigation and site shell. If red, fix the failing gate before proceeding.
+Phase 3.3 — Build navigation and site shell. If red, fix the failing gate before proceeding.
+
+
+### 2026-12-01 — Phase 3.2 responsive layout primitives verified
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.2 — Build responsive layout primitives  
+**Status:** VERIFIED
+
+**Verification evidence**
+
+- GitHub Actions Browser E2E run `46579298424`, job `142409521730`, completed successfully on commit `5e5be43addf4c889fe1d917215a94ffba395f60b`.
+- The job completed dependency installation, production site build, Chromium/system dependency setup, and desktop/mobile Playwright smoke tests.
+- Vercel combined commit status for `5e5be43addf4c889fe1d917215a94ffba395f60b` reports SUCCESS.
+- The earlier Prettier failures were repaired; the one-time formatter workflow was removed from the repository.
+- No physics-domain tests exist yet, and no manual visual inspection or visual-regression result is claimed.
+
+**Outcome**
+
+Phase 3.2 acceptance criteria are met. Responsive CSS layout primitives are implemented and deployed, and automated desktop/mobile browser smoke tests pass. Proceed to Phase 3.3 — Build navigation and site shell.
