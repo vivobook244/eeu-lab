@@ -173,11 +173,7 @@ test("unknown English routes return the bilingual custom 404 page", async ({ pag
 test("the custom 404 page is excluded from search indexing", async ({ page }) => {
   await page.goto("/id/this-route-does-not-exist/");
 
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-    "content",
-    "noindex, follow",
-  );
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
 });
-
