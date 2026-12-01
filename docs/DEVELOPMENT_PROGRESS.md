@@ -2141,9 +2141,16 @@ Create a small mobile-first layout foundation with consistent responsive gutters
 - `9386b5ef22b18271a86cbdb864798afec6992b8d` — docs(architecture): record responsive layout decision
 - `14b67037b7cb0a526a302f017a0f814f0c18ec73` — docs(roadmap): define responsive layout phase criteria
 
+**Formatting failure and repair**
+
+- GitHub Actions job `142395767540` failed during `npm run format:check`, not during Astro diagnostics or ESLint.
+- The exact Prettier failures were `docs/architecture/RESPONSIVE_LAYOUT_SYSTEM.md` and `src/styles/global.css`.
+- Both files were formatted with the repository's installed Prettier version. Formatter workflow run `46579226042` completed successfully and produced commit `ecb06d7e1dad1613781240d883833f74ba7e89ee`.
+- The temporary formatter workflow was deleted in commit `edb96084902d7adf292234cc8ff396231aab4810`; it is not part of the permanent project workflow.
+
 **Validation**
 
-- Pending Vercel validation for the final progress-log commit.
+- Pending a fresh GitHub Actions and Vercel result after the formatting repair.
 - No claim is made yet for successful Astro diagnostics, ESLint, Prettier, or production build on this subphase.
 - No browser viewport, screenshot, or visual regression test has been run.
 - Vitest currently has no test files; layout behavior is not covered by unit tests.
