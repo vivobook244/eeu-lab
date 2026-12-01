@@ -44,7 +44,10 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 1.8 | Configure package scripts and environment handling | VERIFIED | Vercel status for commit `14670073` is `success`; GitHub Actions run `46227040576` passed the consolidated validation/build and all 6 desktop/mobile E2E tests. |
 | 1.9 | Configure Vercel deployment | VERIFIED | Vercel deployment and GitHub Actions run `46227218049` passed on commit `afe0b9e`; static Astro build, quality gates, and 6 browser tests passed. |
 | 2.5 | Establish localization structure | VERIFIED | Vercel production build passed on 2026-11-30; project owner confirmed root redirect, both locale homepages, and desktop/mobile language switching work. |
-| 2.6 | Establish SEO metadata strategy | IMPLEMENTED | Production origin configured as https://eeu-lab.vercel.app; canonical, reciprocal hreflang, Open Graph/Twitter metadata, sitemap, robots.txt, and Playwright assertions added. Awaiting CI and production verification. |\n| 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
+| 2.6 | Establish SEO metadata strategy | VERIFIED | Production `/id/`, `/sitemap.xml`, and `/robots.txt` endpoints confirmed by project owner; browser and Vercel checks passed. |
+| 2.7 | Establish error and not-found handling | VERIFIED | Desktop/mobile Playwright 26/26 passed; owner confirmed unknown Indonesian and English nested URLs both return HTTP/2 404 and serve `404.html` on Vercel. |
+| 2.8 | Establish client state strategy | IMPLEMENTED | State ownership, Runtime-to-React adapter, URL validation, lifecycle, cleanup, and testing strategy documented; CI/Vercel validation pending. |
+| 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
 
