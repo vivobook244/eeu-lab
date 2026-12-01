@@ -130,6 +130,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Do not rely on arbitrary sleeps or render-frame timing for numerical assertions; numerical tolerances require documented rationale.
 - Rationale: Make simulation behavior reproducible and protect consistency across solver, measurements, and graphs.
 
+### DEC-020 — Explicit client state ownership and no global store
+
+- Date: 2026-12-01
+- Decision: Keep Astro route/content state, React transient presentation state, validated experiment configuration, Simulation Runtime live state, and Physics Domain model values under distinct ownership boundaries.
+- Rule: Use built-in React state and explicit props for UI state; use a framework-agnostic Runtime controller with immutable snapshots/subscriptions for live simulation state; validate shareable URL parameters before use; do not add a global state library or persistence layer without a demonstrated requirement.
+- Rationale: Prevent duplicated authoritative state, keep numerical simulation deterministic and testable, and avoid unnecessary client-side complexity.
+
 ## Change history
 
 ### 2026-11-26
