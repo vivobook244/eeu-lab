@@ -7,13 +7,13 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-01
 - Active branch: `main`
 - Current phase: Phase 3 — UI/UX Foundation (in progress)
-- Current subphase: 3.2 — Build responsive layout primitives (VERIFIED)
+- Current subphase: 3.3 — Build navigation and site shell (IN PROGRESS)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `1f559adbac8b86dbc1ece95400ae13f5bf41b6e7`
 - Latest implementation validation commit: `5e5be43addf4c889fe1d917215a94ffba395f60b`
-- Next planned work: Phase 3.3 — Build navigation and site shell.
+- Next planned work: Complete Phase 3.3 validation, then proceed to Phase 3.4 — Build homepage.
 
 ## Status definitions
 
@@ -2181,3 +2181,61 @@ Phase 3.3 — Build navigation and site shell. If red, fix the failing gate befo
 **Outcome**
 
 Phase 3.2 acceptance criteria are met. Responsive CSS layout primitives are implemented and deployed, and automated desktop/mobile browser smoke tests pass. Proceed to Phase 3.3 — Build navigation and site shell.
+
+
+### 2026-12-01 — Phase 3.3 navigation and site shell implemented
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.3 — Build navigation and site shell  
+**Status:** IMPLEMENTED (validation pending)
+
+**Objective**
+
+Provide a consistent, localized, responsive site shell with accessible navigation while avoiding links to product routes that do not exist yet.
+
+**Work completed**
+
+- Added shared Astro `SiteHeader` and `SiteFooter` components with strict localized message props.
+- Added desktop primary navigation and a native HTML disclosure menu for mobile; navigation does not require React hydration or additional JavaScript.
+- Reused Astro i18n URL helpers for home and language-switch destinations.
+- Added localized navigation and footer copy for Indonesian and English.
+- Added real homepage section anchors for the learning-principles section and page top.
+- Preserved visible focus styles, semantic navigation landmarks, accessible labels, and current-page indication.
+- Replaced the homepage's inline header/footer with the shared components.
+- Added Playwright coverage for mobile menu disclosure, desktop navigation, and localized footer links.
+- Recorded DEC-023 and expanded the Phase 3.3 roadmap acceptance criteria.
+
+**Artifacts**
+
+- Added `src/components/astro/site/SiteHeader.astro`.
+- Added `src/components/astro/site/SiteFooter.astro`.
+- Updated `src/i18n/messages.ts`.
+- Updated `src/components/astro/home/HomePage.astro`.
+- Updated `tests/e2e/homepage.spec.ts`.
+- Added DEC-023 in `docs/DECISIONS.md`.
+- Added `docs/architecture/SITE_SHELL_AND_NAVIGATION.md`.
+- Updated `docs/DEVELOPMENT_ROADMAP.md`.
+
+**Implementation commits**
+
+- `9596c424b9210d59ab3759efd67a012fc211affc` — add responsive localized site header.
+- `fb4ac45cf49835fc676b9261d0b55cc1ff72efce` — add shared localized site footer.
+- `c0b8a396248bd663daf73c45bee42be04a653b12` — add localized navigation messages.
+- `5698611b06055a4dbb5e469312c1786fb2b35a7d` — compose homepage with shared site shell.
+- `4242f7519d2b330439728a2ea8b017917330484c` — add responsive navigation browser tests.
+- `9d6b14288822426612e27f62d5e9e6b06913ddf2` — preserve locale URL import and sticky header behavior.
+
+**Validation**
+
+- Pending GitHub Actions, Vercel, and formatting/type diagnostics for the final implementation commit.
+- Automated tests now include mobile menu disclosure, desktop navigation destinations, and localized footer destinations; their execution result is pending.
+- No manual visual inspection is claimed.
+
+**Known boundaries**
+
+- Navigation currently links to the home page and the existing learning-principles section only. Laboratory, lesson, and article destinations are intentionally omitted until those routes exist.
+- The mobile menu uses native `details/summary` behavior and has no client-side state or hydration.
+
+**Next**
+
+Run the repository quality gates and desktop/mobile Playwright workflow. Fix any failures before marking Phase 3.3 VERIFIED.
