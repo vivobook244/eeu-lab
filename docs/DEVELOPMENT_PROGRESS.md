@@ -12,7 +12,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `1f559adbac8b86dbc1ece95400ae13f5bf41b6e7`
-- Latest implementation validation commit: `60795b32eac6d10805a3a2f029f401ed94367a96`
+- Latest implementation validation commit: `8cad696319d42e796056ed2b1993484f939746a1`
 - Next planned work: Inspect Phase 3.4 scope and current homepage implementation, then begin the homepage build.
 
 ## Status definitions
@@ -2314,3 +2314,51 @@ Turn the temporary landing page into a bilingual, learning-led introduction to E
 **Next**
 
 Implement the homepage sections and localized copy, then run quality gates and desktop/mobile E2E tests.
+
+### 2026-12-02 — Phase 3.4 homepage implemented and automated checks passed
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.4 — Build homepage  
+**Status:** IMPLEMENTED — final manual review pending
+
+**Work completed**
+
+- Replaced the temporary integration-test homepage with a learning-led product introduction.
+- Added a bilingual hero, static linear-motion concept illustration, learning steps, planned capability cards, first-laboratory preview, and closing call to action.
+- Clearly labeled the linear-motion laboratory as in development; no unfinished route or live simulation is advertised.
+- Removed the React integration-test counter from the public homepage and kept the page Astro-rendered.
+- Preserved the shared site shell, locale switcher, design tokens, and responsive layout primitives.
+- Expanded typed Indonesian and English homepage messages.
+- Added browser assertions for localized content, in-page actions, planned capabilities, and accurate in-development status.
+
+**Artifacts**
+
+- `src/components/astro/home/HomePage.astro`
+- `src/i18n/messages.ts`
+- `tests/e2e/homepage.spec.ts`
+- `docs/architecture/HOMEPAGE_EXPERIENCE.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DECISIONS.md` — DEC-024
+
+**Implementation and validation evidence**
+
+- Implementation commit: `17f08f2cc2a355cd9addf9c9725c2b136adb01da`.
+- Final formatting commit: `21fffe2726485f1589e445d2912f7fc0305c695f`.
+- Final checked tree commit: `8cad696319d42e796056ed2b1993484f939746a1`.
+- GitHub Actions run [46846278579](https://github.com/vivobook244/eeu-lab/actions/runs/46846278579) passed.
+- Astro diagnostics: 0 errors, 0 warnings, 0 hints.
+- ESLint, Prettier, Vitest runner, and Astro production build: PASS.
+- Playwright: 32/32 passed across desktop Chromium and mobile Chromium.
+- An initial browser run exposed missing accessible whitespace between the two hero heading lines. The heading markup was corrected and the final 32-test run passed.
+- Vercel combined status for the checked tree: SUCCESS.
+
+**Limitations / pending verification**
+
+- Vitest currently reports no test files; the runner itself exits successfully. Physics-domain tests remain planned for Phase 4.
+- Project owner has not yet confirmed manual visual review of the new homepage on the production deployment.
+- Phase 3.4 remains IMPLEMENTED until that manual review is complete.
+
+**Next**
+
+Review `https://eeu-lab.vercel.app/id/` and `https://eeu-lab.vercel.app/en/` on desktop and mobile. Confirm the hero layout, illustration, section spacing, language copy, and in-development label before marking Phase 3.4 VERIFIED.
+
