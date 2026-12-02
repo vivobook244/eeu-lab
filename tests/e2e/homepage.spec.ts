@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("root URL redirects to the default Indonesian locale", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page).toHaveURL(/\\/id\\/$/);
+  await expect(page).toHaveURL(/\/id\/$/);
 });
 
 test("Indonesian homepage renders its learning-led content and language navigation", async ({ page }) => {
@@ -64,9 +64,9 @@ test("homepage explains planned capabilities without presenting them as live con
 test("language switcher navigates between localized homepages", async ({ page }) => {
   await page.goto("/id/");
   await page.getByRole("link", { name: "Ganti bahasa ke English" }).click();
-  await expect(page).toHaveURL(/\\/en\\/$/);
+  await expect(page).toHaveURL(/\/en\/$/);
   await page.getByRole("link", { name: "Switch language to Bahasa Indonesia" }).click();
-  await expect(page).toHaveURL(/\\/id\\/$/);
+  await expect(page).toHaveURL(/\/id\/$/);
 });
 
 test("localized homepages fit the configured viewport without horizontal overflow", async ({ page }) => {
@@ -129,7 +129,7 @@ test("localized homepages expose canonical, hreflang, and social metadata", asyn
 test("sitemap lists only the two published localized homepages", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.ok()).toBe(true);
-  expect(response.headers()["content-type"]).toMatch(/(?:application|text)\\/xml/);
+  expect(response.headers()["content-type"]).toMatch(/(?:application|text)\/xml/);
 
   const sitemap = await response.text();
   expect(sitemap).toContain("<loc>https://eeu-lab.vercel.app/id/</loc>");
