@@ -245,6 +245,16 @@ Exit criteria: application structure supports content pages and interactive simu
   - Add desktop/mobile Playwright coverage for navigation visibility, menu disclosure, locale destinations, and footer links
   - Document the site shell, navigation behavior, accessibility, and intentional route limitations
 - 3.4 Build homepage
+  - Define the homepage purpose, section hierarchy, audience, and explicit product-availability boundaries
+  - Present the product promise through a clear hero and meaningful in-page actions
+  - Explain the Explore → Experiment → Understand learning approach
+  - Explain the intended relationship between parameters, visual phenomena, measurements, and graphs without claiming unfinished functionality is live
+  - Introduce linear motion as the first laboratory theme with a clear in-development status
+  - Use the established design tokens, responsive layout primitives, and shared localized site shell
+  - Keep the page Astro-rendered and avoid unnecessary React hydration or new dependencies
+  - Localize all homepage copy in Indonesian and English
+  - Add desktop/mobile E2E coverage for page sections, localized content, anchor destinations, and overflow
+  - Document the page structure and acceptance criteria in `docs/architecture/HOMEPAGE_EXPERIENCE.md`
 - 3.5 Build laboratory directory
 - 3.6 Build topic detail page structure
 - 3.7 Build reusable UI components
