@@ -275,7 +275,6 @@ export const homeMessages: Record<Locale, HomeMessages> = {
   },
 };
 
-
 export interface LaboratoryDirectoryMessages {
   pageTitle: string;
   description: string;
