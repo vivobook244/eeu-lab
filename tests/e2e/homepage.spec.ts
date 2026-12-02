@@ -185,7 +185,7 @@ test("mobile navigation disclosure opens and exposes localized destinations", as
   const menu = page.locator("header details");
   await expect(menu).not.toHaveAttribute("open", "");
 
-  await page.getByRole("button", { name: "Buka menu navigasi" }).click();
+  await menu.locator("summary").click();
   await expect(page.getByRole("navigation", { name: "Navigasi mobile" })).toBeVisible();
   await expect(
     page.getByRole("navigation", { name: "Navigasi mobile" }).getByRole("link", {
