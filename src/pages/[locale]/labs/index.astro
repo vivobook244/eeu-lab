@@ -15,10 +15,13 @@ const locale = Astro.params.locale as Locale;
 const messages = laboratoryDirectoryMessages[locale];
 const navigationMessages = homeMessages[locale].navigation;
 const footerMessages = homeMessages[locale].footer;
-const labs = (await getCollection(
+const publishedLabs = await getCollection(
   "labs",
   ({ data }) => data.locale === locale && data.status === "published",
-)).sort((a, b) => a.data.order - b.data.order || a.data.slug.localeCompare(b.data.slug));
+);
+const labs = publishedLabs.sort(
+  (a, b) => a.data.order - b.data.order || a.data.slug.localeCompare(b.data.slug),
+);
 const alternateUrls = {
   id: new URL(getRelativeLocaleUrl("id", "labs"), Astro.site).toString(),
   en: new URL(getRelativeLocaleUrl("en", "labs"), Astro.site).toString(),
@@ -36,79 +39,189 @@ const canonicalUrl = alternateUrls[locale];
   <div id="top" class="relative isolate min-h-screen">
     <SiteHeader locale={locale} messages={navigationMessages} activePage="labs" />
     <main class="layout-container layout-section">
-      <header class="mx-auto max-w-3xl text-center">
-        <p class="text-xs font-bold tracking-[0.16em] text-brand-700">{messages.eyebrow}</p>
-        <h1 class="mt-3 text-3xl font-black tracking-tight text-ink-950 sm:text-4xl">
-          {messages.title}
-        </h1>
-        <p class="mt-5 text-base leading-8 text-ink-600">{messages.introduction}</p>
+      <header class="directory-intro">
+        <p class="directory-eyebrow">{messages.eyebrow}</p>
+        <h1>{messages.title}</h1>
+        <p class="directory-description">{messages.introduction}</p>
       </header>
 
-      {labs.length > 0 ? (
-        <ul
-          aria-label={messages.listLabel}
-          class="mt-12 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {labs.map((lab) => (
-            <li>
-              <article
-                class="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm"
-              >
-                <p class="text-xs font-bold tracking-[0.12em] text-accent-700">
-                  {lab.data.domains.join(" · ").toUpperCase()}
-                </p>
-                <h2 class="mt-4 text-xl font-bold tracking-tight text-ink-900">
-                  {lab.data.title}
-                </h2>
-                <p class="mt-3 text-sm leading-7 text-ink-600">{lab.data.description}</p>
-                <a
-                  href={getRelativeLocaleUrl(locale, `labs/${lab.data.slug}`)}
-                  class="mt-6 inline-flex items-center font-semibold text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
-                >
-                  {lab.data.title}
-                  <span aria-hidden="true" class="ml-2">→</span>
-                </a>
-              </article>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <section
-          aria-labelledby="laboratory-empty-title"
-          class="mx-auto mt-12 max-w-2xl rounded-3xl border border-ink-300 bg-white px-6 py-12 text-center sm:px-10"
-        >
-          <span
-            aria-hidden="true"
-            class="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-700"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              class="size-7"
+      {
+        labs.length > 0 ? (
+          <ul class="laboratory-list" aria-label={messages.listLabel}>
+            {labs.map((lab) => (
+              <li>
+                <article class="laboratory-card">
+                  <p class="laboratory-domain">{lab.data.domains.join(" · ").toUpperCase()}</p>
+                  <h2>{lab.data.title}</h2>
+                  <p class="laboratory-card-description">{lab.data.description}</p>
+                  <a
+                    href={getRelativeLocaleUrl(locale, `labs/${lab.data.slug}`)}
+                    class="laboratory-card-link"
+                  >
+                    {lab.data.title}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </article>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <section class="laboratory-empty-state" aria-labelledby="laboratory-empty-title">
+            <span class="laboratory-empty-icon" aria-hidden="true">✦</span>
+            <h2 id="laboratory-empty-title">{messages.emptyTitle}</h2>
+            <p>{messages.emptyDescription}</p>
+            <a
+              href={getRelativeLocaleUrl(locale) + "#principles"}
+              class="laboratory-empty-action"
             >
-              <path
-                d="M9 3h6M10 3v6.2L5.7 17a2.7 2.7 0 0 0 2.3 4h8a2.7 2.7 0 0 0 2.3-4L14 9.2V3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path d="M8 16h8" stroke-linecap="round" />
-            </svg>
-          </span>
-          <h2 id="laboratory-empty-title" class="mt-6 text-xl font-bold text-ink-900">
-            {messages.emptyTitle}
-          </h2>
-          <p class="mt-3 text-sm leading-7 text-ink-600">{messages.emptyDescription}</p>
-          <a
-            href={getRelativeLocaleUrl(locale) + "#principles"}
-            class="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
-          >
-            {messages.emptyAction}
-          </a>
-        </section>
-      )}
+              {messages.emptyAction}
+            </a>
+          </section>
+        )
+      }
     </main>
     <SiteFooter locale={locale} messages={footerMessages} />
   </div>
 </BaseLayout>
+
+<style>
+  .directory-intro {
+    max-width: 48rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .directory-eyebrow {
+    color: var(--color-brand-700);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  .directory-intro h1 {
+    margin-top: 0.75rem;
+    color: var(--color-ink-950);
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+
+  .directory-description {
+    margin-top: 1.25rem;
+    color: var(--color-ink-600);
+    font-size: 1rem;
+    line-height: 2;
+  }
+
+  .laboratory-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .laboratory-card {
+    height: 100%;
+    padding: 1.5rem;
+    border: 1px solid var(--color-ink-200);
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+  }
+
+  .laboratory-domain {
+    color: var(--color-accent-700);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .laboratory-card h2 {
+    margin-top: 1rem;
+    color: var(--color-ink-900);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .laboratory-card-description {
+    margin-top: 0.75rem;
+    color: var(--color-ink-600);
+    font-size: 0.875rem;
+    line-height: 1.75;
+  }
+
+  .laboratory-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    margin-top: 1.5rem;
+    color: var(--color-brand-700);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  .laboratory-empty-state {
+    max-width: 42rem;
+    margin: 3rem auto 0;
+    padding: 3rem 1.5rem;
+    border: 1px dashed var(--color-ink-300);
+    border-radius: 1.5rem;
+    background: white;
+    text-align: center;
+  }
+
+  .laboratory-empty-icon {
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-inline: auto;
+    place-items: center;
+    border-radius: 1rem;
+    background: var(--color-brand-50);
+    color: var(--color-brand-700);
+    font-size: 1.5rem;
+  }
+
+  .laboratory-empty-state h2 {
+    margin-top: 1.5rem;
+    color: var(--color-ink-900);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .laboratory-empty-state p {
+    margin-top: 0.75rem;
+    color: var(--color-ink-600);
+    font-size: 0.875rem;
+    line-height: 1.75;
+  }
+
+  .laboratory-empty-action {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--color-brand-700);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .laboratory-empty-action:hover {
+    background: var(--color-brand-800);
+  }
+
+  .laboratory-card-link:focus-visible,
+  .laboratory-empty-action:focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 4px;
+  }
+</style>
