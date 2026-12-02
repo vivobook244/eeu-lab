@@ -7,13 +7,13 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-02
 - Active branch: `main`
 - Current phase: Phase 3 — UI/UX Foundation (in progress)
-- Current subphase: 3.4 — Build homepage (NOT STARTED)
+- Current subphase: 3.5 — Build laboratory directory (IN PROGRESS); Phase 3.4 homepage remains IMPLEMENTED pending owner visual review
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `1f559adbac8b86dbc1ece95400ae13f5bf41b6e7`
+- Latest phase artifact commit: `b24423183becebdf12cdc22e698b7844b1b631bc`
 - Latest implementation validation commit: `8cad696319d42e796056ed2b1993484f939746a1`
-- Next planned work: Inspect Phase 3.4 scope and current homepage implementation, then begin the homepage build.
+- Next planned work: Implement the localized laboratory directory using published content only; retain Phase 3.4 manual visual review as a pending verification item.
 
 ## Status definitions
 
@@ -50,6 +50,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 3.1 | Define brand tokens, colors, and typography | VERIFIED | Astro diagnostics 0/0/0; ESLint and Prettier passed; Vitest runner exited 0 (no test files yet); Astro static build completed; Vercel deployment for cleanup commit `8088161` succeeded. |
 | 3.2 | Build responsive layout primitives | VERIFIED | GitHub Actions Playwright desktop/mobile job passed on `5e5be43`; Vercel deployment status SUCCESS; production build and browser smoke tests passed. |
 | 3.3 | Build navigation and site shell | VERIFIED | GitHub Actions run `46837014437`: production build passed and Playwright desktop/mobile passed 32/32; Vercel status SUCCESS for `60795b3`; project owner confirmed manual desktop/mobile, locale, and deployment checks. |
+| 3.4 | Build homepage | IMPLEMENTED | Automated checks passed; final owner desktop/mobile visual review remains pending. |
+| 3.5 | Build laboratory directory | IN PROGRESS | Scope defined; implement a localized directory that excludes draft content and presents a truthful empty state until a lab is published. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -2362,3 +2364,55 @@ Implement the homepage sections and localized copy, then run quality gates and d
 
 Review `https://eeu-lab.vercel.app/id/` and `https://eeu-lab.vercel.app/en/` on desktop and mobile. Confirm the hero layout, illustration, section spacing, language copy, and in-development label before marking Phase 3.4 VERIFIED.
 
+
+
+### 2026-12-02 — Phase 3.5 laboratory directory scope defined
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.5 — Build laboratory directory  
+**Status:** IN PROGRESS
+
+**Objective**
+
+Create a localized, statically generated laboratory directory that helps learners discover published physics laboratories without exposing draft content or implying unfinished experiments are available.
+
+**Preflight**
+
+- Confirmed the repository remains on the single `main` branch at `b24423183becebdf12cdc22e698b7844b1b631bc`.
+- Reviewed the Phase 3 roadmap, route architecture, content model, content collection schemas, existing localized homepage routes, and current lab/topic records.
+- Confirmed the Mechanics Lab has Indonesian and English draft records; the initial GLB topic is also draft.
+- Confirmed no laboratory directory route currently exists and the existing navigation intentionally avoids linking to unfinished destinations.
+- Confirmed Vercel reports failure for the latest documentation-only commit; this deployment status is not treated as successful.
+
+**Scope and artifacts**
+
+- Add `docs/architecture/LABORATORY_DIRECTORY.md` defining route behavior, published-content filtering, locale handling, empty state, accessibility, and acceptance criteria.
+- Expand Phase 3.5 roadmap tasks.
+- Record DEC-025 for a published-content-only laboratory directory.
+- Keep Phase 3.4 as IMPLEMENTED pending project-owner manual visual review; the user's instruction to continue is not treated as visual approval.
+
+**Implementation plan**
+
+- Add a locale-aware static route at `/[locale]/labs/`.
+- Query only laboratory entries whose locale matches the route and whose status is `published`.
+- Sort entries by explicit `order`, then stable title/slug tie-breaker.
+- Do not show draft Mechanics Lab or draft GLB topic cards.
+- Provide a clear localized empty state and a real link back to the existing learning approach/homepage.
+- Preserve the shared site shell, Astro-first rendering, existing design tokens, and responsive primitives.
+- Add desktop/mobile E2E coverage for both locales, published/draft filtering, empty state, and navigation.
+- Do not add dependencies, backend services, or placeholder laboratory detail routes.
+
+**Validation**
+
+- Repository and content-model preflight: PASS.
+- Directory implementation, automated checks, and deployment validation: pending.
+- No manual visual review or successful deployment is claimed for Phase 3.5.
+
+**Known limitations**
+
+- The current localized lab records are drafts, so the initial public directory is expected to show the empty state until a laboratory is formally published.
+- Phase 3.4 homepage visual review remains pending independently of this subphase.
+
+**Next**
+
+Implement the route and localized directory presentation, then run the full quality gate and desktop/mobile Playwright workflow.
