@@ -259,14 +259,10 @@ test("Indonesian laboratory directory excludes draft records", async ({ page }) 
     page.getByRole("heading", { name: "Laboratorium pertama sedang disiapkan" }),
   ).toBeVisible();
   await expect(page.getByText("Laboratorium Mekanika", { exact: true })).toHaveCount(0);
-
-  const emptyState = page.locator("#laboratory-empty-title").locator("..");
-  await expect(emptyState.getByRole("link")).toHaveAttribute("href", "/id/#principles");
   await expect(
-    page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", {
-      name: "Laboratorium",
-    }),
-  ).toHaveAttribute("aria-current", "page");
+    page.locator("section[aria-labelledby='laboratory-empty-title'] a"),
+  ).toHaveAttribute("href", "/id/#principles");
+  await expect(page.locator('a[aria-current="page"]')).toHaveText("Laboratorium");
 });
 
 test("English laboratory directory excludes draft records", async ({ page }) => {
@@ -278,9 +274,9 @@ test("English laboratory directory excludes draft records", async ({ page }) => 
     page.getByRole("heading", { name: "The first laboratory is being prepared" }),
   ).toBeVisible();
   await expect(page.getByText("Mechanics Lab", { exact: true })).toHaveCount(0);
-
-  const emptyState = page.locator("#laboratory-empty-title").locator("..");
-  await expect(emptyState.getByRole("link")).toHaveAttribute("href", "/en/#principles");
+  await expect(
+    page.locator("section[aria-labelledby='laboratory-empty-title'] a"),
+  ).toHaveAttribute("href", "/en/#principles");
 });
 
 test("mobile laboratory directory has no horizontal overflow", async ({ page }) => {
