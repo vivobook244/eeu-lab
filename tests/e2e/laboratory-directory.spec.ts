@@ -12,13 +12,13 @@ test("Indonesian laboratory directory excludes draft records", async ({ page }) 
   await expect(
     page.locator("section[aria-labelledby='laboratory-empty-title'] a"),
   ).toHaveAttribute("href", "/id/#principles");
-  await expect(page.locator('a[aria-current="page"]')).toHaveText("Laboratorium");
 
   const navigation = page.getByRole("navigation", { name: "Navigasi utama" });
   await expect(navigation.getByRole("link", { name: "Laboratorium" })).toHaveAttribute(
     "href",
     "/id/labs/",
   );
+  await expect(navigation.locator('a[aria-current="page"]')).toHaveText("Laboratorium");
 });
 
 test("English laboratory directory excludes draft records", async ({ page }) => {
