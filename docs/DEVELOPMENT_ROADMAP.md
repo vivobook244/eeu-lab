@@ -256,6 +256,14 @@ Exit criteria: application structure supports content pages and interactive simu
   - Add desktop/mobile E2E coverage for page sections, localized content, anchor destinations, and overflow
   - Document the page structure and acceptance criteria in `docs/architecture/HOMEPAGE_EXPERIENCE.md`
 - 3.5 Build laboratory directory
+  - Add the locale-aware static route at `/[locale]/labs/` using the existing Astro content collections
+  - Include only lab records with matching locale and `status: published`; never expose draft records in public directory output
+  - Sort published laboratories deterministically by their explicit `order` and stable tie-breakers
+  - Render a clear localized empty state when no laboratory is published; do not fabricate available labs or experiment cards
+  - Preserve the shared Astro site shell, design tokens, responsive layout primitives, and JavaScript-free static rendering
+  - Add Indonesian/English desktop/mobile E2E coverage for route rendering, published/draft filtering, empty state, navigation, and overflow
+  - Document route behavior, publication filtering, empty-state copy, and accessibility in `docs/architecture/LABORATORY_DIRECTORY.md`
+  - Record the durable content-publication rule in `docs/DECISIONS.md` and append implementation/validation evidence to the phase history
 - 3.6 Build topic detail page structure
 - 3.7 Build reusable UI components
 - 3.8 Validate mobile and desktop layouts
