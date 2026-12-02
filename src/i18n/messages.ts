@@ -21,12 +21,14 @@ export interface NavigationMessages {
   mobileMenuLabel: string;
   homeLabel: string;
   learningApproachLabel: string;
+  laboratoriesLabel: string;
   switchLanguageLabel: string;
   switchLanguageAriaLabel: string;
 }
 
 export interface FooterMessages {
   learningApproachLabel: string;
+  laboratoriesLabel: string;
   backToTopLabel: string;
   tagline: string;
 }
@@ -81,11 +83,13 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       mobileMenuLabel: "Buka menu navigasi",
       homeLabel: "Beranda",
       learningApproachLabel: "Cara belajar",
+      laboratoriesLabel: "Laboratorium",
       switchLanguageLabel: "English",
       switchLanguageAriaLabel: "Ganti bahasa ke English",
     },
     footer: {
       learningApproachLabel: "Cara belajar",
+      laboratoriesLabel: "Laboratorium",
       backToTopLabel: "Kembali ke atas",
       tagline: "Explore. Experiment. Understand.",
     },
@@ -180,11 +184,13 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       mobileMenuLabel: "Open navigation menu",
       homeLabel: "Home",
       learningApproachLabel: "Learning approach",
+      laboratoriesLabel: "Laboratories",
       switchLanguageLabel: "Bahasa Indonesia",
       switchLanguageAriaLabel: "Switch language to Bahasa Indonesia",
     },
     footer: {
       learningApproachLabel: "Learning approach",
+      laboratoriesLabel: "Laboratories",
       backToTopLabel: "Back to top",
       tagline: "Explore. Experiment. Understand.",
     },
@@ -266,5 +272,47 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     closingDescription:
       "Build your understanding of physics by asking, experimenting, observing, and explaining.",
     closingAction: "Explore how EEU LAB teaches",
+  },
+};
+
+
+export interface LaboratoryDirectoryMessages {
+  pageTitle: string;
+  description: string;
+  eyebrow: string;
+  title: string;
+  introduction: string;
+  emptyTitle: string;
+  emptyDescription: string;
+  emptyAction: string;
+  listLabel: string;
+}
+
+export const laboratoryDirectoryMessages: Record<Locale, LaboratoryDirectoryMessages> = {
+  id: {
+    pageTitle: "Laboratorium Fisika — EEU LAB",
+    description: "Temukan laboratorium fisika interaktif yang telah tersedia di EEU LAB.",
+    eyebrow: "JELAJAHI EEU LAB",
+    title: "Laboratorium fisika",
+    introduction:
+      "Pilih laboratorium untuk mempelajari konsep fisika melalui pengamatan dan eksperimen yang terarah.",
+    emptyTitle: "Laboratorium pertama sedang disiapkan",
+    emptyDescription:
+      "Kami sedang menyiapkan model fisika, pengukuran, dan materi pembelajaran agar setiap eksperimen dapat dipelajari dengan benar. Laboratorium akan muncul di sini setelah siap diterbitkan.",
+    emptyAction: "Pelajari cara belajar EEU LAB",
+    listLabel: "Daftar laboratorium yang tersedia",
+  },
+  en: {
+    pageTitle: "Physics Laboratories — EEU LAB",
+    description: "Discover interactive physics laboratories currently available in EEU LAB.",
+    eyebrow: "EXPLORE EEU LAB",
+    title: "Physics laboratories",
+    introduction:
+      "Choose a laboratory to explore physics concepts through observation and guided experiments.",
+    emptyTitle: "The first laboratory is being prepared",
+    emptyDescription:
+      "We are preparing the physical models, measurements, and learning materials so each experiment can be explored accurately. A laboratory will appear here once it is ready for publication.",
+    emptyAction: "Explore the EEU LAB learning approach",
+    listLabel: "Available physics laboratories",
   },
 };
