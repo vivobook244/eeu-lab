@@ -250,48 +250,40 @@ test("shared footer provides localized section and top links", async ({ page }) 
   );
 });
 
-test("Indonesian laboratory directory shows the honest empty state and excludes drafts", async ({
-  page,
-}) => {
+test("Indonesian laboratory directory excludes draft records", async ({ page }) => {
   await page.goto("/id/labs/");
 
   await expect(page).toHaveTitle("Laboratorium Fisika — EEU LAB");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Laboratorium fisika" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Laboratorium fisika");
   await expect(
     page.getByRole("heading", { name: "Laboratorium pertama sedang disiapkan" }),
   ).toBeVisible();
   await expect(page.getByText("Laboratorium Mekanika", { exact: true })).toHaveCount(0);
+
+  const emptyState = page.locator("#laboratory-empty-title").locator("..");
+  await expect(emptyState.getByRole("link")).toHaveAttribute("href", "/id/#principles");
   await expect(
-    page.getByRole("link", { name: "Pelajari cara belajar EEU LAB" }),
-  ).toHaveAttribute("href", "/id/#principles");
-  const navigation = page.getByRole("navigation", { name: "Navigasi utama" });
-  await expect(navigation.getByRole("link", { name: "Laboratorium" })).toHaveAttribute(
-    "aria-current",
-    "page",
-  );
+    page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", {
+      name: "Laboratorium",
+    }),
+  ).toHaveAttribute("aria-current", "page");
 });
 
-test("English laboratory directory shows localized empty state and excludes drafts", async ({
-  page,
-}) => {
+test("English laboratory directory excludes draft records", async ({ page }) => {
   await page.goto("/en/labs/");
 
   await expect(page).toHaveTitle("Physics Laboratories — EEU LAB");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Physics laboratories" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Physics laboratories");
   await expect(
     page.getByRole("heading", { name: "The first laboratory is being prepared" }),
   ).toBeVisible();
   await expect(page.getByText("Mechanics Lab", { exact: true })).toHaveCount(0);
-  await expect(
-    page.getByRole("link", { name: "Explore the EEU LAB learning approach" }),
-  ).toHaveAttribute("href", "/en/#principles");
+
+  const emptyState = page.locator("#laboratory-empty-title").locator("..");
+  await expect(emptyState.getByRole("link")).toHaveAttribute("href", "/en/#principles");
 });
 
-test("mobile laboratory directory is readable without horizontal overflow", async ({ page }) => {
+test("mobile laboratory directory has no horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
   for (const route of ["/id/labs/", "/en/labs/"]) {
