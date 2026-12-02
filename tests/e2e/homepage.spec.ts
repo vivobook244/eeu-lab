@@ -218,10 +218,7 @@ test("desktop navigation exposes the real homepage sections", async ({ page }) =
 
   const navigation = page.getByRole("navigation", { name: "Primary navigation" });
   await expect(navigation).toBeVisible();
-  await expect(navigation.getByRole("link", { name: "Home" })).toHaveAttribute(
-    "href",
-    "/en/",
-  );
+  await expect(navigation.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en/");
   await expect(navigation.getByRole("link", { name: "Learning approach" })).toHaveAttribute(
     "href",
     "/en/#principles",
