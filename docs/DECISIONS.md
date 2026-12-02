@@ -151,6 +151,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Do not present unfinished simulations, measurements, graphs, or laboratory routes as available. Keep the homepage Astro-rendered and use existing design tokens and layout primitives; add no new dependency or unnecessary hydration.
 - Rationale: Set accurate expectations while communicating the product's educational direction and preserving a lightweight public experience.
 
+### DEC-025 — Published-content-only laboratory directory
+
+- Date: 2026-12-02
+- Decision: The public laboratory directory lists only laboratory records with `status: published` for the active locale.
+- Rule: Draft lab/topic content must never appear in public directory cards, counts, or links. When no lab is published, render an honest localized empty state that explains the directory is being prepared and links only to an existing destination. Sort published records deterministically using their explicit order.
+- Rationale: Keep public discovery accurate, respect the content publication lifecycle, and avoid presenting unfinished experiments as available.
+
 ## Change history
 
 ### 2026-11-26
