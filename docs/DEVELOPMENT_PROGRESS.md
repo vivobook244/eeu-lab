@@ -2364,7 +2364,6 @@ Implement the homepage sections and localized copy, then run quality gates and d
 
 Review `https://eeu-lab.vercel.app/id/` and `https://eeu-lab.vercel.app/en/` on desktop and mobile. Confirm the hero layout, illustration, section spacing, language copy, and in-development label before marking Phase 3.4 VERIFIED.
 
-
 ### 2026-12-02 — Phase 3.5 laboratory directory scope defined
 
 **Phase:** 3 — UI/UX Foundation  
