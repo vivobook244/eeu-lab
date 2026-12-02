@@ -31,6 +31,12 @@ const homeUrl = getRelativeLocaleUrl(locale);
         {messages.learningApproachLabel}
       </a>
       <a
+        href={getRelativeLocaleUrl(locale, "labs")}
+        class="rounded-md transition hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+      >
+        {messages.laboratoriesLabel}
+      </a>
+      <a
         href={`${homeUrl}#top`}
         class="rounded-md transition hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
       >
