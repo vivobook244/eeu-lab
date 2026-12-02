@@ -144,6 +144,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Define color and typography tokens in `src/styles/global.css`; avoid scattered raw brand colors, remote font dependencies, and color-only status communication. Keep readable contrast, visible keyboard focus, and the existing Astro/React boundaries.
 - Rationale: Provide a consistent, accessible, performant visual identity for a welcoming digital physics laboratory without adding unnecessary dependencies or visual complexity.
 
+### DEC-024 — Honest, learning-led homepage experience
+
+- Date: 2026-12-02
+- Decision: The public homepage introduces EEU LAB through a localized learning-led narrative: product promise, Explore/Experiment/Understand learning process, intended experiment capabilities, and a clearly in-development first linear-motion laboratory.
+- Rule: Do not present unfinished simulations, measurements, graphs, or laboratory routes as available. Keep the homepage Astro-rendered and use existing design tokens and layout primitives; add no new dependency or unnecessary hydration.
+- Rationale: Set accurate expectations while communicating the product's educational direction and preserving a lightweight public experience.
+
 ## Change history
 
 ### 2026-11-26
