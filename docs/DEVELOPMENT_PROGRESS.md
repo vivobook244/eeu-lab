@@ -4,16 +4,16 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 ## Current snapshot
 
-- Last updated: 2026-12-01
+- Last updated: 2026-12-02
 - Active branch: `main`
 - Current phase: Phase 3 — UI/UX Foundation (in progress)
-- Current subphase: 3.3 — Build navigation and site shell (IN PROGRESS)
+- Current subphase: 3.4 — Build homepage (NOT STARTED)
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `1f559adbac8b86dbc1ece95400ae13f5bf41b6e7`
-- Latest implementation validation commit: `5e5be43addf4c889fe1d917215a94ffba395f60b`
-- Next planned work: Complete Phase 3.3 validation, then proceed to Phase 3.4 — Build homepage.
+- Latest implementation validation commit: `60795b32eac6d10805a3a2f029f401ed94367a96`
+- Next planned work: Inspect Phase 3.4 scope and current homepage implementation, then begin the homepage build.
 
 ## Status definitions
 
@@ -49,6 +49,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 2.8 | Establish client state strategy | VERIFIED | Architecture documentation committed; Astro diagnostics, ESLint, Prettier, Vitest runner, Astro static build, and Vercel deployment passed for commit `162682e`. |
 | 3.1 | Define brand tokens, colors, and typography | VERIFIED | Astro diagnostics 0/0/0; ESLint and Prettier passed; Vitest runner exited 0 (no test files yet); Astro static build completed; Vercel deployment for cleanup commit `8088161` succeeded. |
 | 3.2 | Build responsive layout primitives | VERIFIED | GitHub Actions Playwright desktop/mobile job passed on `5e5be43`; Vercel deployment status SUCCESS; production build and browser smoke tests passed. |
+| 3.3 | Build navigation and site shell | VERIFIED | GitHub Actions run `46837014437`: production build passed and Playwright desktop/mobile passed 32/32; Vercel status SUCCESS for `60795b3`; project owner confirmed manual desktop/mobile, locale, and deployment checks. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -2237,3 +2238,38 @@ Provide a consistent, localized, responsive site shell with accessible navigatio
 **Next**
 
 Run the repository quality gates and desktop/mobile Playwright workflow. Fix any failures before marking Phase 3.3 VERIFIED.
+
+### 2026-12-02 — Phase 3.3 navigation and site shell verified
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.3 — Build navigation and site shell  
+**Status:** VERIFIED
+
+**Objective**
+Complete and validate the shared localized site shell, accessible desktop/mobile navigation, language switching, and footer links without hydrating the navigation UI.
+
+**Final validation**
+
+- GitHub Actions workflow run [46837014437](https://github.com/vivobook244/eeu-lab/actions/runs/46837014437) completed successfully.
+- Production site build completed successfully in the workflow.
+- Playwright desktop Chromium: 16/16 tests passed.
+- Playwright mobile Chromium: 16/16 tests passed.
+- Total browser coverage: 32/32 passed.
+- The final mobile disclosure test targets the native `details/summary` control directly; this corrected the earlier test locator mismatch without changing the native menu implementation.
+- Vercel combined commit status for `60795b32eac6d10805a3a2f029f401ed94367a96` reported `success`.
+- Project owner confirmed manual desktop, mobile, language, and production deployment checks all succeeded.
+
+**Final implementation commit**
+
+- `60795b32eac6d10805a3a2f029f401ed94367a96` — `test(ui): target native mobile menu disclosure`.
+
+**Outcome**
+
+- Phase 3.3 acceptance criteria are satisfied and the subphase is marked VERIFIED.
+- No additional branch was created; all work remains on `main`.
+- Laboratory, lesson, and article links remain intentionally absent until their routes exist.
+
+**Next**
+
+Phase 3.4 — Build homepage. Inspect the roadmap's scope and current homepage implementation before defining the first bounded implementation step.
+
