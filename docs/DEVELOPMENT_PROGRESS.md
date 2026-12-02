@@ -2382,7 +2382,10 @@ Create a localized, statically generated laboratory directory that helps learner
 
 **Scope and artifacts**
 
-- Add `docs/architecture/LABORATORY_DIRECTORY.md` defining route behavior, published-content filtering, locale handling, empty state, accessibility, and acceptance criteria.
+- Added `src/pages/[locale]/labs/index.astro` and shared responsive directory styles in `src/styles/global.css`.
+- Added localized directory messages and active navigation links in `src/i18n/messages.ts`, `SiteHeader.astro`, and `SiteFooter.astro`.
+- Added `tests/e2e/laboratory-directory.spec.ts`.
+- Added `docs/architecture/LABORATORY_DIRECTORY.md` defining route behavior, published-content filtering, locale handling, empty state, accessibility, and acceptance criteria.
 - Expand Phase 3.5 roadmap tasks.
 - Record DEC-025 for a published-content-only laboratory directory.
 - Keep Phase 3.4 as IMPLEMENTED pending project-owner manual visual review; the user's instruction to continue is not treated as visual approval.
@@ -2401,8 +2404,10 @@ Create a localized, statically generated laboratory directory that helps learner
 **Validation**
 
 - Repository and content-model preflight: PASS.
-- Directory implementation, automated checks, and deployment validation: pending.
-- No manual visual review or successful deployment is claimed for Phase 3.5.
+- Added the locale-aware directory route, published-only collection filter, bilingual empty states, and navigation/footer links.
+- Astro diagnostics: 0 errors, 0 warnings, 0 hints; ESLint: PASS.
+- Prettier currently fails on `src/pages/[locale]/labs/index.astro`; production build and Playwright were skipped by the workflow after the formatting gate failed.
+- Vercel deployment validation remains pending; no successful deployment or manual visual review is claimed for Phase 3.5.
 
 **Known limitations**
 
