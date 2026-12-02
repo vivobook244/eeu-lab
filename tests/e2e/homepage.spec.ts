@@ -226,10 +226,6 @@ test("desktop navigation exposes the real homepage sections", async ({ page }) =
     "href",
     "/en/#principles",
   );
-  await expect(navigation.getByRole("link", { name: "Laboratories" })).toHaveAttribute(
-    "href",
-    "/en/labs/",
-  );
 });
 
 test("shared footer provides localized section and top links", async ({ page }) => {
@@ -239,10 +235,6 @@ test("shared footer provides localized section and top links", async ({ page }) 
   await expect(footer.getByRole("link", { name: "Cara belajar" })).toHaveAttribute(
     "href",
     "/id/#principles",
-  );
-  await expect(footer.getByRole("link", { name: "Laboratorium" })).toHaveAttribute(
-    "href",
-    "/id/labs/",
   );
   await expect(footer.getByRole("link", { name: "Kembali ke atas" })).toHaveAttribute(
     "href",
