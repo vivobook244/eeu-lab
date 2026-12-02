@@ -45,9 +45,8 @@ const canonicalUrl = alternateUrls[locale];
         <p class="directory-description">{messages.introduction}</p>
       </header>
 
-      {
-        labs.length > 0 ? (
-          <ul class="laboratory-list" aria-label={messages.listLabel}>
+      {labs.length > 0 ? (
+        <ul class="laboratory-list" aria-label={messages.listLabel}>
             {labs.map((lab) => (
               <li>
                 <article class="laboratory-card">
@@ -64,9 +63,9 @@ const canonicalUrl = alternateUrls[locale];
                 </article>
               </li>
             ))}
-          </ul>
-        ) : (
-          <section class="laboratory-empty-state" aria-labelledby="laboratory-empty-title">
+        </ul>
+      ) : (
+        <section class="laboratory-empty-state" aria-labelledby="laboratory-empty-title">
             <span class="laboratory-empty-icon" aria-hidden="true">✦</span>
             <h2 id="laboratory-empty-title">{messages.emptyTitle}</h2>
             <p>{messages.emptyDescription}</p>
@@ -76,9 +75,8 @@ const canonicalUrl = alternateUrls[locale];
             >
               {messages.emptyAction}
             </a>
-          </section>
-        )
-      }
+        </section>
+      )}
     </main>
     <SiteFooter locale={locale} messages={footerMessages} />
   </div>
