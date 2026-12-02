@@ -68,13 +68,12 @@ const canonicalUrl = alternateUrls[locale];
 
       {labs.length === 0 && (
         <section class="laboratory-empty-state" aria-labelledby="laboratory-empty-title">
-          <span class="laboratory-empty-icon" aria-hidden="true">✦</span>
+          <span class="laboratory-empty-icon" aria-hidden="true">
+            ✦
+          </span>
           <h2 id="laboratory-empty-title">{messages.emptyTitle}</h2>
           <p>{messages.emptyDescription}</p>
-          <a
-            href={getRelativeLocaleUrl(locale) + "#principles"}
-            class="laboratory-empty-action"
-          >
+          <a href={getRelativeLocaleUrl(locale) + "#principles"} class="laboratory-empty-action">
             {messages.emptyAction}
           </a>
         </section>
