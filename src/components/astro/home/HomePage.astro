@@ -1,6 +1,5 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import ReactIslandDemo from "@/components/react/simulation/ReactIslandDemo";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { Locale } from "@/i18n/config";
 import type { HomeMessages } from "@/i18n/messages";
@@ -27,69 +26,213 @@ const canonicalUrl = alternateUrls[locale];
   canonicalUrl={canonicalUrl}
   alternateUrls={alternateUrls}
 >
-  <div id="top" class="relative isolate min-h-screen">
+  <div id="top" class="relative isolate overflow-hidden">
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] bg-gradient-to-b from-brand-100/70 via-ink-50 to-ink-50"
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] bg-gradient-to-b from-brand-100/70 via-ink-50 to-ink-50"
     ></div>
 
     <SiteHeader locale={locale} messages={messages.navigation} />
 
-    <main class="layout-container flex flex-col pb-20 pt-14 sm:pt-20 lg:pt-24">
-      <section class="mx-auto max-w-4xl text-center">
-        <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white/80 px-4 py-2 text-xs font-semibold tracking-[0.12em] text-ink-600 shadow-sm">
-          <span class="size-2 rounded-full bg-success-700"></span>
-          {messages.heroEyebrow}
-        </p>
-        <h1 class="text-display font-black text-ink-950">
-          {messages.brand}
-          <span class="text-brand-600">.</span>
-        </h1>
-        <p class="mt-6 text-xl font-semibold tracking-tight text-ink-700 sm:text-2xl">
-          {messages.tagline}
-        </p>
-        <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-ink-600 sm:text-lg">
-          {messages.introduction}
-        </p>
-        <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <span class="rounded-xl bg-ink-950 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-ink-900/10">
-            {messages.developmentStatus}
-          </span>
-          <span class="rounded-xl border border-ink-200 bg-white px-5 py-3 text-sm font-semibold text-ink-600">
-            {messages.focusLabel}
-          </span>
+    <main>
+      <section class="layout-container grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-28">
+        <div class="max-w-2xl">
+          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/85 px-4 py-2 text-xs font-bold tracking-[0.12em] text-brand-800 shadow-sm">
+            <span aria-hidden="true" class="size-2 rounded-full bg-accent-600"></span>
+            {messages.heroEyebrow}
+          </p>
+          <h1 class="text-4xl leading-[1.08] font-black tracking-tight text-ink-950 sm:text-5xl lg:text-6xl">
+            {messages.heroTitle}
+            <span class="mt-2 block text-brand-700">{messages.heroAccent}</span>
+          </h1>
+          <p class="mt-7 max-w-xl text-base leading-8 text-ink-600 sm:text-lg">
+            {messages.introduction}
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#principles"
+              class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-900/15 transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+            >
+              {messages.heroPrimaryAction}
+              <span aria-hidden="true" class="ml-2">→</span>
+            </a>
+            <a
+              href="#first-lab"
+              class="inline-flex min-h-12 items-center justify-center rounded-xl border border-ink-300 bg-white/80 px-5 py-3 text-sm font-bold text-ink-700 transition hover:border-brand-300 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+            >
+              {messages.heroSecondaryAction}
+            </a>
+          </div>
+          <p class="mt-6 text-xs font-medium tracking-wide text-ink-500">
+            {messages.tagline}
+          </p>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-xl">
+          <div
+            aria-hidden="true"
+            class="absolute -inset-4 -z-10 rounded-[2rem] bg-brand-200/50 blur-2xl"
+          ></div>
+          <div class="overflow-hidden rounded-[1.75rem] border border-ink-200 bg-white shadow-2xl shadow-ink-900/10">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 px-5 py-4 sm:px-6">
+              <div>
+                <p class="text-[0.65rem] font-bold tracking-[0.16em] text-brand-700">
+                  {messages.visualEyebrow}
+                </p>
+                <h2 class="mt-1 text-sm font-bold text-ink-900 sm:text-base">
+                  {messages.visualTitle}
+                </h2>
+              </div>
+              <span class="rounded-full bg-accent-50 px-3 py-1 text-[0.65rem] font-bold tracking-wide text-accent-800">
+                1D
+              </span>
+            </div>
+            <div class="bg-gradient-to-br from-ink-50 to-white px-4 py-6 sm:px-6 sm:py-8">
+              <svg
+                viewBox="0 0 560 270"
+                role="img"
+                aria-label={messages.visualTitle}
+                class="h-auto w-full"
+              >
+                <defs>
+                  <linearGradient id="motion-track" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#bfdbfe" />
+                    <stop offset="100%" stop-color="#99f6e4" />
+                  </linearGradient>
+                </defs>
+                <rect x="18" y="16" width="524" height="238" rx="22" fill="#f8fafc" />
+                <g stroke="#e2e8f0" stroke-width="1">
+                  <path d="M52 48H508M52 88H508M52 128H508M52 168H508M52 208H508" />
+                  <path d="M92 36V222M172 36V222M252 36V222M332 36V222M412 36V222M492 36V222" />
+                </g>
+                <path d="M66 178H494" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+                <path d="M480 169L496 178L480 187" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M86 178H438" stroke="url(#motion-track)" stroke-width="8" stroke-linecap="round" />
+                <g fill="#64748b" font-size="12" font-weight="600">
+                  <text x="76" y="205">A</text>
+                  <text x="432" y="205">B</text>
+                </g>
+                <circle cx="190" cy="178" r="17" fill="#dbeafe" />
+                <circle cx="190" cy="178" r="9" fill="#2563eb" />
+                <path d="M190 142V112M190 112L181 122M190 112L199 122" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M220 112H346M346 112L335 103M346 112L335 121" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="214" y="73" width="148" height="27" rx="13.5" fill="#ccfbf1" />
+                <text x="288" y="91" fill="#115e59" text-anchor="middle" font-size="11" font-weight="700">MOTION →</text>
+                <path d="M190 196V224" stroke="#2563eb" stroke-dasharray="3 4" stroke-width="2" />
+                <path d="M438 196V224" stroke="#0d9488" stroke-dasharray="3 4" stroke-width="2" />
+                <path d="M190 226H438" stroke="#94a3b8" stroke-width="1.5" />
+                <path d="M190 221V231M438 221V231" stroke="#94a3b8" stroke-width="1.5" />
+              </svg>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-500">
+                <span>{messages.visualTrackLabel}</span>
+                <span>{messages.visualObjectLabel}</span>
+                <span>{messages.visualMotionLabel}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 divide-x divide-ink-100 border-t border-ink-100">
+              <div class="px-5 py-4 sm:px-6">
+                <p class="text-[0.65rem] font-semibold tracking-wide text-ink-500">{messages.visualSpeedLabel}</p>
+                <p class="mt-1 text-sm font-bold text-ink-800">v <span class="font-normal text-ink-500">[m/s]</span></p>
+              </div>
+              <div class="px-5 py-4 sm:px-6">
+                <p class="text-[0.65rem] font-semibold tracking-wide text-ink-500">{messages.visualTimeLabel}</p>
+                <p class="mt-1 text-sm font-bold text-ink-800">t <span class="font-normal text-ink-500">[s]</span></p>
+              </div>
+            </div>
+          </div>
+          <p class="mt-3 text-center text-xs text-ink-500">{messages.visualEyebrow}</p>
         </div>
       </section>
 
-      <section
-        id="principles"
-        class="scroll-mt-24 mx-auto mt-20 grid w-full max-w-5xl gap-4 sm:mt-24 sm:grid-cols-3"
-        aria-label={messages.principlesAriaLabel}
-      >
-        {messages.principles.map((principle) => (
-          <article class="rounded-2xl border border-ink-200/80 bg-white/80 p-6 shadow-sm shadow-ink-900/[0.03]">
-            <span class="text-xs font-bold tracking-[0.16em] text-brand-700">
-              {principle.number} / {principle.label}
-            </span>
-            <h2 class="mt-4 text-lg font-bold tracking-tight text-ink-900">{principle.title}</h2>
-            <p class="mt-2 text-sm leading-6 text-ink-600">{principle.description}</p>
-          </article>
-        ))}
+      <section id="principles" class="scroll-mt-24 border-y border-ink-200/80 bg-white py-16 sm:py-20">
+        <div class="layout-container">
+          <div class="mx-auto max-w-2xl text-center">
+            <p class="text-xs font-bold tracking-[0.16em] text-brand-700">{messages.approachEyebrow}</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight text-ink-950 sm:text-4xl">
+              {messages.approachTitle}
+            </h2>
+            <p class="mt-5 text-base leading-8 text-ink-600">{messages.approachDescription}</p>
+          </div>
+          <div class="mt-12 grid gap-4 md:grid-cols-3">
+            {messages.principles.map((principle) => (
+              <article class="rounded-2xl border border-ink-200 bg-ink-50/70 p-6 sm:p-7">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-black tracking-[0.16em] text-brand-700">
+                    {principle.label}
+                  </span>
+                  <span class="text-2xl font-black text-ink-200">{principle.number}</span>
+                </div>
+                <h3 class="mt-8 text-xl font-bold tracking-tight text-ink-900">{principle.title}</h3>
+                <p class="mt-3 text-sm leading-7 text-ink-600">{principle.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <section
-        id="interaction"
-        class="scroll-mt-24 mx-auto mt-16 w-full max-w-2xl sm:mt-20"
-        aria-label={messages.interactionAriaLabel}
-      >
-        <ReactIslandDemo
-          client:load
-          eyebrow={messages.interaction.eyebrow}
-          title={messages.interaction.title}
-          description={messages.interaction.description}
-          statusLabel={messages.interaction.statusLabel}
-          buttonLabel={messages.interaction.buttonLabel}
-        />
+      <section id="capabilities" class="layout-container layout-section">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold tracking-[0.16em] text-accent-700">{messages.capabilitiesEyebrow}</p>
+          <h2 class="mt-3 text-3xl font-black tracking-tight text-ink-950 sm:text-4xl">
+            {messages.capabilitiesTitle}
+          </h2>
+          <p class="mt-5 text-base leading-8 text-ink-600">{messages.capabilitiesDescription}</p>
+        </div>
+        <div class="mt-10 grid gap-4 md:grid-cols-3" aria-label={messages.capabilitiesAriaLabel}>
+          {messages.capabilities.map((capability) => (
+            <article class="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm shadow-ink-900/[0.03]">
+              <span class="grid size-10 place-items-center rounded-xl bg-brand-50 text-sm font-black text-brand-800">
+                {capability.number}
+              </span>
+              <h3 class="mt-6 text-lg font-bold text-ink-900">{capability.title}</h3>
+              <p class="mt-3 text-sm leading-7 text-ink-600">{capability.description}</p>
+              <p class="mt-6 border-t border-ink-100 pt-4 text-xs font-semibold tracking-wide text-accent-800">
+                {capability.detail}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="first-lab" class="scroll-mt-24 bg-ink-950 py-16 text-white sm:py-20">
+        <div class="layout-container grid items-center gap-10 lg:grid-cols-[1fr_0.8fr]">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold tracking-[0.16em] text-accent-300">{messages.firstLabEyebrow}</p>
+            <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{messages.firstLabTitle}</h2>
+            <p class="mt-5 text-base leading-8 text-ink-300">{messages.firstLabDescription}</p>
+          </div>
+          <div class="rounded-2xl border border-white/15 bg-white/[0.06] p-6 sm:p-7">
+            <span class="inline-flex rounded-full border border-warning-700/50 bg-warning-700/15 px-3 py-1 text-[0.65rem] font-bold tracking-[0.12em] text-amber-200">
+              {messages.firstLabStatus}
+            </span>
+            <div class="mt-6 grid gap-3">
+              {messages.firstLabTopics.map((topic, index) => (
+                <div class="flex items-center gap-3 rounded-xl bg-white/[0.06] px-4 py-4">
+                  <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-accent-500/15 text-xs font-bold text-accent-200">
+                    0{index + 1}
+                  </span>
+                  <span class="text-sm font-semibold text-white">{topic}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layout-container py-16 text-center sm:py-20">
+        <div class="mx-auto max-w-2xl">
+          <h2 class="text-3xl font-black tracking-tight text-ink-950 sm:text-4xl">
+            {messages.closingTitle}
+          </h2>
+          <p class="mt-5 text-base leading-8 text-ink-600">{messages.closingDescription}</p>
+          <a
+            href="#principles"
+            class="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+          >
+            {messages.closingAction}
+            <span aria-hidden="true" class="ml-2">→</span>
+          </a>
+        </div>
       </section>
     </main>
 
