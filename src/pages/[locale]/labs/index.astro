@@ -47,34 +47,34 @@ const canonicalUrl = alternateUrls[locale];
 
       {labs.length > 0 ? (
         <ul class="laboratory-list" aria-label={messages.listLabel}>
-            {labs.map((lab) => (
-              <li>
-                <article class="laboratory-card">
-                  <p class="laboratory-domain">{lab.data.domains.join(" · ").toUpperCase()}</p>
-                  <h2>{lab.data.title}</h2>
-                  <p class="laboratory-card-description">{lab.data.description}</p>
-                  <a
-                    href={getRelativeLocaleUrl(locale, `labs/${lab.data.slug}`)}
-                    class="laboratory-card-link"
-                  >
-                    {lab.data.title}
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </article>
-              </li>
-            ))}
+          {labs.map((lab) => (
+            <li>
+              <article class="laboratory-card">
+                <p class="laboratory-domain">{lab.data.domains.join(" · ").toUpperCase()}</p>
+                <h2>{lab.data.title}</h2>
+                <p class="laboratory-card-description">{lab.data.description}</p>
+                <a
+                  href={getRelativeLocaleUrl(locale, `labs/${lab.data.slug}`)}
+                  class="laboratory-card-link"
+                >
+                  {lab.data.title}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            </li>
+          ))}
         </ul>
       ) : (
         <section class="laboratory-empty-state" aria-labelledby="laboratory-empty-title">
-            <span class="laboratory-empty-icon" aria-hidden="true">✦</span>
-            <h2 id="laboratory-empty-title">{messages.emptyTitle}</h2>
-            <p>{messages.emptyDescription}</p>
-            <a
-              href={getRelativeLocaleUrl(locale) + "#principles"}
-              class="laboratory-empty-action"
-            >
-              {messages.emptyAction}
-            </a>
+          <span class="laboratory-empty-icon" aria-hidden="true">✦</span>
+          <h2 id="laboratory-empty-title">{messages.emptyTitle}</h2>
+          <p>{messages.emptyDescription}</p>
+          <a
+            href={getRelativeLocaleUrl(locale) + "#principles"}
+            class="laboratory-empty-action"
+          >
+            {messages.emptyAction}
+          </a>
         </section>
       )}
     </main>
