@@ -6,9 +6,10 @@ import type { NavigationMessages } from "@/i18n/messages";
 interface Props {
   locale: Locale;
   messages: NavigationMessages;
+  activePage?: "home" | "labs";
 }
 
-const { locale, messages } = Astro.props;
+const { locale, messages, activePage = "home" } = Astro.props;
 const homeUrl = getRelativeLocaleUrl(locale);
 const alternateLocale = getAlternateLocale(locale);
 const languageSwitchUrl = getRelativeLocaleUrl(alternateLocale);
@@ -30,8 +31,13 @@ const languageSwitchUrl = getRelativeLocaleUrl(alternateLocale);
     <nav class="hidden items-center gap-7 sm:flex" aria-label={messages.primaryNavigationLabel}>
       <a
         href={homeUrl}
-        aria-current="page"
-        class="rounded-lg py-2 text-sm font-semibold text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+        aria-current={activePage === "home" ? "page" : undefined}
+        class:list={[
+          "rounded-lg py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600",
+          activePage === "home"
+            ? "font-semibold text-brand-700"
+            : "font-medium text-ink-600 transition hover:text-brand-700",
+        ]}
       >
         {messages.homeLabel}
       </a>
@@ -40,6 +46,13 @@ const languageSwitchUrl = getRelativeLocaleUrl(alternateLocale);
         class="rounded-lg py-2 text-sm font-medium text-ink-600 transition hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
       >
         {messages.learningApproachLabel}
+      </a>
+      <a
+        href={getRelativeLocaleUrl(locale, "labs")}
+        aria-current={activePage === "labs" ? "page" : undefined}
+        class="rounded-lg py-2 text-sm font-medium text-ink-600 transition hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600"
+      >
+        {messages.laboratoriesLabel}
       </a>
     </nav>
 
@@ -97,6 +110,13 @@ const languageSwitchUrl = getRelativeLocaleUrl(alternateLocale);
             class="rounded-xl px-4 py-3 text-sm font-medium text-ink-700 hover:bg-ink-50 focus-visible:outline-2 focus-visible:outline-brand-600"
           >
             {messages.learningApproachLabel}
+          </a>
+          <a
+            href={getRelativeLocaleUrl(locale, "labs")}
+            aria-current={activePage === "labs" ? "page" : undefined}
+            class="rounded-xl px-4 py-3 text-sm font-medium text-ink-700 hover:bg-ink-50 focus-visible:outline-2 focus-visible:outline-brand-600"
+          >
+            {messages.laboratoriesLabel}
           </a>
         </nav>
       </details>
