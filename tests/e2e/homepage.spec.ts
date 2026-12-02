@@ -3,71 +3,73 @@ import { expect, test } from "@playwright/test";
 test("root URL redirects to the default Indonesian locale", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page).toHaveURL(/\/id\/$/);
+  await expect(page).toHaveURL(/\\/id\\/$/);
 });
 
-test("Indonesian homepage renders localized content and language navigation", async ({ page }) => {
+test("Indonesian homepage renders its learning-led content and language navigation", async ({ page }) => {
   await page.goto("/id/");
 
   await expect(page).toHaveTitle("EEU LAB — Laboratorium Fisika Interaktif");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("EEU LAB");
-  await expect(
-    page.getByText("Pelajari fisika dengan mengeksplorasi konsep", { exact: false }),
-  ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Jelajahi konsep" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Jangan hanya menghafal fisika. Jelajahi cara kerjanya.",
+  );
+  await expect(page.getByRole("heading", { name: "Dari rasa ingin tahu menuju pemahaman" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lebih dari sekadar melihat animasi" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Memahami gerak lurus" })).toBeVisible();
+  await expect(page.getByText("SEDANG DIKEMBANGKAN")).toBeVisible();
   await expect(page.getByRole("link", { name: "Ganti bahasa ke English" })).toHaveAttribute(
     "href",
     "/en/",
   );
 });
 
-test("English homepage renders localized content and language navigation", async ({ page }) => {
+test("English homepage renders its learning-led content and language navigation", async ({ page }) => {
   await page.goto("/en/");
 
   await expect(page).toHaveTitle("EEU LAB — Interactive Physics Laboratory");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("EEU LAB");
-  await expect(
-    page.getByText("Learn physics by exploring concepts", { exact: false }),
-  ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Explore concepts" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Don't just memorize physics. Explore how it works.",
+  );
+  await expect(page.getByRole("heading", { name: "From curiosity to understanding" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "More than watching an animation" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Understanding linear motion" })).toBeVisible();
+  await expect(page.getByText("IN DEVELOPMENT")).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Switch language to Bahasa Indonesia" }),
   ).toHaveAttribute("href", "/id/");
 });
 
+test("homepage calls to action navigate to real sections", async ({ page }) => {
+  await page.goto("/id/");
+
+  await page.getByRole("link", { name: "Mulai dari cara belajar" }).click();
+  await expect(page).toHaveURL(/#principles$/);
+  await expect(page.locator("#principles")).toBeVisible();
+
+  await page.getByRole("link", { name: "Lihat laboratorium pertama" }).click();
+  await expect(page).toHaveURL(/#first-lab$/);
+  await expect(page.locator("#first-lab")).toBeVisible();
+});
+
+test("homepage explains planned capabilities without presenting them as live controls", async ({ page }) => {
+  await page.goto("/en/");
+
+  const capabilities = page.locator("#capabilities");
+  await expect(capabilities.getByRole("article")).toHaveCount(3);
+  await expect(capabilities.getByText("Variables and initial conditions")).toBeVisible();
+  await expect(page.locator("#first-lab")).toContainText("IN DEVELOPMENT");
+  await expect(page.getByRole("button")).toHaveCount(0);
+});
+
 test("language switcher navigates between localized homepages", async ({ page }) => {
   await page.goto("/id/");
   await page.getByRole("link", { name: "Ganti bahasa ke English" }).click();
-  await expect(page).toHaveURL(/\/en\/$/);
+  await expect(page).toHaveURL(/\\/en\\/$/);
   await page.getByRole("link", { name: "Switch language to Bahasa Indonesia" }).click();
-  await expect(page).toHaveURL(/\/id\/$/);
+  await expect(page).toHaveURL(/\\/id\\/$/);
 });
 
-test("Indonesian React interaction responds to user input", async ({ page }) => {
-  await page.goto("/id/");
-
-  const interactionStatus = page.locator('[aria-live="polite"]');
-  const interactionButton = page.getByRole("button", { name: "Uji interaksi React" });
-
-  await expect(interactionStatus).toContainText("Interaksi berhasil: 0");
-  await interactionButton.click();
-  await expect(interactionStatus).toContainText("Interaksi berhasil: 1");
-});
-
-test("English React interaction responds to user input", async ({ page }) => {
-  await page.goto("/en/");
-
-  const interactionStatus = page.locator('[aria-live="polite"]');
-  const interactionButton = page.getByRole("button", { name: "Test React interaction" });
-
-  await expect(interactionStatus).toContainText("Interactions completed: 0");
-  await interactionButton.click();
-  await expect(interactionStatus).toContainText("Interactions completed: 1");
-});
-
-test("localized homepages fit the configured viewport without horizontal overflow", async ({
-  page,
-}) => {
+test("localized homepages fit the configured viewport without horizontal overflow", async ({ page }) => {
   for (const route of ["/id/", "/en/"]) {
     await page.goto(route);
 
@@ -127,7 +129,7 @@ test("localized homepages expose canonical, hreflang, and social metadata", asyn
 test("sitemap lists only the two published localized homepages", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.ok()).toBe(true);
-  expect(response.headers()["content-type"]).toMatch(/(?:application|text)\/xml/);
+  expect(response.headers()["content-type"]).toMatch(/(?:application|text)\\/xml/);
 
   const sitemap = await response.text();
   expect(sitemap).toContain("<loc>https://eeu-lab.vercel.app/id/</loc>");
