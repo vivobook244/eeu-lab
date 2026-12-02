@@ -265,10 +265,7 @@ test("Indonesian laboratory directory shows the honest empty state and excludes 
   await expect(page.getByText("Laboratorium Mekanika", { exact: true })).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "Pelajari cara belajar EEU LAB" }),
-  ).toHaveAttribute(
-    "href",
-    "/id/#principles",
-  );
+  ).toHaveAttribute("href", "/id/#principles");
   const navigation = page.getByRole("navigation", { name: "Navigasi utama" });
   await expect(navigation.getByRole("link", { name: "Laboratorium" })).toHaveAttribute(
     "aria-current",
@@ -291,10 +288,7 @@ test("English laboratory directory shows localized empty state and excludes draf
   await expect(page.getByText("Mechanics Lab", { exact: true })).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "Explore the EEU LAB learning approach" }),
-  ).toHaveAttribute(
-    "href",
-    "/en/#principles",
-  );
+  ).toHaveAttribute("href", "/en/#principles");
 });
 
 test("mobile laboratory directory is readable without horizontal overflow", async ({ page }) => {
