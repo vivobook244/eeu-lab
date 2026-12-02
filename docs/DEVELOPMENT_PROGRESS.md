@@ -50,8 +50,6 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 3.1 | Define brand tokens, colors, and typography | VERIFIED | Astro diagnostics 0/0/0; ESLint and Prettier passed; Vitest runner exited 0 (no test files yet); Astro static build completed; Vercel deployment for cleanup commit `8088161` succeeded. |
 | 3.2 | Build responsive layout primitives | VERIFIED | GitHub Actions Playwright desktop/mobile job passed on `5e5be43`; Vercel deployment status SUCCESS; production build and browser smoke tests passed. |
 | 3.3 | Build navigation and site shell | VERIFIED | GitHub Actions run `46837014437`: production build passed and Playwright desktop/mobile passed 32/32; Vercel status SUCCESS for `60795b3`; project owner confirmed manual desktop/mobile, locale, and deployment checks. |
-| 3.4 | Build homepage | IMPLEMENTED | Manual review pending. |
-| 3.5 | Laboratory directory | IN PROGRESS | Scope defined; implementation underway. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
