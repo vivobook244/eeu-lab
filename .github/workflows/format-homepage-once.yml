@@ -1,0 +1,39 @@
+name: One-time homepage formatting
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  format:
+    if: contains(github.event.head_commit.message, '[format-homepage]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Format homepage files
+        run: npx prettier --write docs/DEVELOPMENT_PROGRESS.md src/components/astro/home/HomePage.astro src/i18n/messages.ts tests/e2e/homepage.spec.ts
+      - name: Commit formatted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/DEVELOPMENT_PROGRESS.md src/components/astro/home/HomePage.astro src/i18n/messages.ts tests/e2e/homepage.spec.ts
+          if git diff --cached --quiet; then
+            echo "No formatting changes."
+            exit 0
+          fi
+          git commit -m "style: format homepage implementation [skip ci]"
+          git push origin main
