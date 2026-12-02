@@ -218,7 +218,10 @@ test("desktop navigation exposes the real homepage sections", async ({ page }) =
 
   const navigation = page.getByRole("navigation", { name: "Primary navigation" });
   await expect(navigation).toBeVisible();
-  await expect(navigation.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/en/");
+  await expect(navigation.getByRole("link", { name: "Home" })).toHaveAttribute(
+    "href",
+    "/en/",
+  );
   await expect(navigation.getByRole("link", { name: "Learning approach" })).toHaveAttribute(
     "href",
     "/en/#principles",
@@ -247,25 +250,30 @@ test("shared footer provides localized section and top links", async ({ page }) 
   );
 });
 
-
 test("Indonesian laboratory directory shows the honest empty state and excludes drafts", async ({
   page,
 }) => {
   await page.goto("/id/labs/");
 
   await expect(page).toHaveTitle("Laboratorium Fisika — EEU LAB");
-  await expect(page.getByRole("heading", { level: 1, name: "Laboratorium fisika" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Laboratorium fisika" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Laboratorium pertama sedang disiapkan" }),
   ).toBeVisible();
   await expect(page.getByText("Laboratorium Mekanika", { exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Pelajari cara belajar EEU LAB" })).toHaveAttribute(
+  await expect(
+    page.getByRole("link", { name: "Pelajari cara belajar EEU LAB" }),
+  ).toHaveAttribute(
     "href",
     "/id/#principles",
   );
-  await expect(page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", {
-    name: "Laboratorium",
-  })).toHaveAttribute("aria-current", "page");
+  const navigation = page.getByRole("navigation", { name: "Navigasi utama" });
+  await expect(navigation.getByRole("link", { name: "Laboratorium" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
 });
 
 test("English laboratory directory shows localized empty state and excludes drafts", async ({
@@ -274,12 +282,16 @@ test("English laboratory directory shows localized empty state and excludes draf
   await page.goto("/en/labs/");
 
   await expect(page).toHaveTitle("Physics Laboratories — EEU LAB");
-  await expect(page.getByRole("heading", { level: 1, name: "Physics laboratories" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Physics laboratories" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "The first laboratory is being prepared" }),
   ).toBeVisible();
   await expect(page.getByText("Mechanics Lab", { exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Explore the EEU LAB learning approach" })).toHaveAttribute(
+  await expect(
+    page.getByRole("link", { name: "Explore the EEU LAB learning approach" }),
+  ).toHaveAttribute(
     "href",
     "/en/#principles",
   );
