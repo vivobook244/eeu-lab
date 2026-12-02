@@ -2273,3 +2273,45 @@ Complete and validate the shared localized site shell, accessible desktop/mobile
 
 Phase 3.4 — Build homepage. Inspect the roadmap's scope and current homepage implementation before defining the first bounded implementation step.
 
+### 2026-12-02 — Phase 3.4 homepage scope defined
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.4 — Build homepage  
+**Status:** IN PROGRESS
+
+**Objective**
+Turn the temporary landing page into a bilingual, learning-led introduction to EEU LAB while keeping product availability claims accurate.
+
+**Preflight**
+
+- Confirmed the only repository branch is `main`.
+- Reviewed the current homepage component, localized message dictionary, shared header/footer, BaseLayout, design tokens, responsive layout primitives, navigation specification, and roadmap.
+- Confirmed the existing homepage still contains the React integration-test counter and that the Phase 3.4 roadmap item had no detailed acceptance criteria.
+- Confirmed no laboratory/lesson/article destinations are currently published; homepage actions must remain in-page.
+
+**Scope and artifacts**
+
+- Added `docs/architecture/HOMEPAGE_EXPERIENCE.md` to define audience, page sections, visual/interaction direction, explicit exclusions, and acceptance criteria.
+- Expanded Phase 3.4 tasks in `docs/DEVELOPMENT_ROADMAP.md`.
+- Recorded DEC-024 in `docs/DECISIONS.md` to keep homepage messaging honest about unfinished product capabilities.
+- Set Phase 3.4 to IN PROGRESS.
+
+**Implementation plan**
+
+- Build a localized hero with a static motion illustration and real in-page actions.
+- Explain the Explore → Experiment → Understand learning process.
+- Describe planned parameter, visualization, measurement, and graph capabilities as product direction, not live features.
+- Introduce linear motion as the first laboratory theme with an explicit in-development label.
+- Remove the integration-test counter from the public homepage and preserve Astro-first rendering.
+- Add bilingual desktop/mobile browser assertions and validate the complete production build.
+
+**Validation**
+
+- Repository preflight and documentation consistency review: PASS.
+- Application implementation and automated validation: pending.
+- No manual visual inspection is claimed at this stage.
+
+**Next**
+
+Implement the homepage sections and localized copy, then run quality gates and desktop/mobile E2E tests.
+
