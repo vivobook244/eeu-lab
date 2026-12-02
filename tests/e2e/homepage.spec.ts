@@ -6,15 +6,21 @@ test("root URL redirects to the default Indonesian locale", async ({ page }) => 
   await expect(page).toHaveURL(/\/id\/$/);
 });
 
-test("Indonesian homepage renders its learning-led content and language navigation", async ({ page }) => {
+test("Indonesian homepage renders its learning-led content and language navigation", async ({
+  page,
+}) => {
   await page.goto("/id/");
 
   await expect(page).toHaveTitle("EEU LAB — Laboratorium Fisika Interaktif");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Jangan hanya menghafal fisika. Jelajahi cara kerjanya.",
   );
-  await expect(page.getByRole("heading", { name: "Dari rasa ingin tahu menuju pemahaman" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Lebih dari sekadar melihat animasi" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Dari rasa ingin tahu menuju pemahaman" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Lebih dari sekadar melihat animasi" }),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Memahami gerak lurus" })).toBeVisible();
   await expect(page.getByText("SEDANG DIKEMBANGKAN")).toBeVisible();
   await expect(page.getByRole("link", { name: "Ganti bahasa ke English" })).toHaveAttribute(
@@ -23,15 +29,21 @@ test("Indonesian homepage renders its learning-led content and language navigati
   );
 });
 
-test("English homepage renders its learning-led content and language navigation", async ({ page }) => {
+test("English homepage renders its learning-led content and language navigation", async ({
+  page,
+}) => {
   await page.goto("/en/");
 
   await expect(page).toHaveTitle("EEU LAB — Interactive Physics Laboratory");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Don't just memorize physics. Explore how it works.",
   );
-  await expect(page.getByRole("heading", { name: "From curiosity to understanding" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "More than watching an animation" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "From curiosity to understanding" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "More than watching an animation" }),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Understanding linear motion" })).toBeVisible();
   await expect(page.getByText("IN DEVELOPMENT")).toBeVisible();
   await expect(
@@ -51,7 +63,9 @@ test("homepage calls to action navigate to real sections", async ({ page }) => {
   await expect(page.locator("#first-lab")).toBeVisible();
 });
 
-test("homepage explains planned capabilities without presenting them as live controls", async ({ page }) => {
+test("homepage explains planned capabilities without presenting them as live controls", async ({
+  page,
+}) => {
   await page.goto("/en/");
 
   const capabilities = page.locator("#capabilities");
@@ -69,7 +83,9 @@ test("language switcher navigates between localized homepages", async ({ page })
   await expect(page).toHaveURL(/\/id\/$/);
 });
 
-test("localized homepages fit the configured viewport without horizontal overflow", async ({ page }) => {
+test("localized homepages fit the configured viewport without horizontal overflow", async ({
+  page,
+}) => {
   for (const route of ["/id/", "/en/"]) {
     await page.goto(route);
 

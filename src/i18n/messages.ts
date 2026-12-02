@@ -127,8 +127,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
         number: "03",
         label: "UNDERSTAND",
         title: "Bangun pemahaman",
-        description:
-          "Hubungkan pengamatan dengan persamaan, besaran terukur, satuan, dan grafik.",
+        description: "Hubungkan pengamatan dengan persamaan, besaran terukur, satuan, dan grafik.",
       },
     ],
     capabilitiesEyebrow: "BELAJAR SECARA AKTIF",
@@ -164,10 +163,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     firstLabTitle: "Memahami gerak lurus",
     firstLabDescription:
       "Perjalanan awal EEU LAB dimulai dari mekanika. Kamu akan mempelajari bagaimana posisi, kecepatan, dan waktu saling berhubungan melalui gerak lurus.",
-    firstLabTopics: [
-      "Gerak Lurus Beraturan (GLB)",
-      "Gerak Lurus Berubah Beraturan (GLBB)",
-    ],
+    firstLabTopics: ["Gerak Lurus Beraturan (GLB)", "Gerak Lurus Berubah Beraturan (GLBB)"],
     closingTitle: "Mulai dengan rasa ingin tahu.",
     closingDescription:
       "Bangun pemahaman fisika dengan bertanya, mencoba, mengamati, dan menjelaskan.",
@@ -216,8 +212,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
         number: "01",
         label: "EXPLORE",
         title: "Explore concepts",
-        description:
-          "Start with a phenomenon and observe how a physical event can be explained.",
+        description: "Start with a phenomenon and observe how a physical event can be explained.",
       },
       {
         number: "02",
@@ -230,8 +225,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
         number: "03",
         label: "UNDERSTAND",
         title: "Build understanding",
-        description:
-          "Connect observations with equations, measured quantities, units, and graphs.",
+        description: "Connect observations with equations, measured quantities, units, and graphs.",
       },
     ],
     capabilitiesEyebrow: "ACTIVE LEARNING",
@@ -267,10 +261,7 @@ export const homeMessages: Record<Locale, HomeMessages> = {
     firstLabTitle: "Understanding linear motion",
     firstLabDescription:
       "EEU LAB begins with mechanics. Explore how position, velocity, and time relate to one another through linear motion.",
-    firstLabTopics: [
-      "Uniform Linear Motion",
-      "Uniformly Accelerated Linear Motion",
-    ],
+    firstLabTopics: ["Uniform Linear Motion", "Uniformly Accelerated Linear Motion"],
     closingTitle: "Start with curiosity.",
     closingDescription:
       "Build your understanding of physics by asking, experimenting, observing, and explaining.",

@@ -2313,4 +2313,4 @@ Turn the temporary landing page into a bilingual, learning-led introduction to E
 
 **Next**
 
-Implement the homepage sections and localized copy, then run quality gates and desktop/mobile E2E tests.  
+Implement the homepage sections and localized copy, then run quality gates and desktop/mobile E2E tests.
