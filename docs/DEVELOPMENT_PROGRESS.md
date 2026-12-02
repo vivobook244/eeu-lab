@@ -50,8 +50,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 3.1 | Define brand tokens, colors, and typography | VERIFIED | Astro diagnostics 0/0/0; ESLint and Prettier passed; Vitest runner exited 0 (no test files yet); Astro static build completed; Vercel deployment for cleanup commit `8088161` succeeded. |
 | 3.2 | Build responsive layout primitives | VERIFIED | GitHub Actions Playwright desktop/mobile job passed on `5e5be43`; Vercel deployment status SUCCESS; production build and browser smoke tests passed. |
 | 3.3 | Build navigation and site shell | VERIFIED | GitHub Actions run `46837014437`: production build passed and Playwright desktop/mobile passed 32/32; Vercel status SUCCESS for `60795b3`; project owner confirmed manual desktop/mobile, locale, and deployment checks. |
-| 3.4 | Build homepage | IMPLEMENTED | Automated checks passed; final owner desktop/mobile visual review remains pending. |
-| 3.5 | Build laboratory directory | IN PROGRESS | Scope defined; implement a localized directory that excludes draft content and presents a truthful empty state until a lab is published. |
+| 3.4 | Build homepage | IMPLEMENTED | Manual review pending. |
+| 3.5 | Laboratory directory | IN PROGRESS | Scope defined; implementation underway. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -2363,7 +2363,6 @@ Implement the homepage sections and localized copy, then run quality gates and d
 **Next**
 
 Review `https://eeu-lab.vercel.app/id/` and `https://eeu-lab.vercel.app/en/` on desktop and mobile. Confirm the hero layout, illustration, section spacing, language copy, and in-development label before marking Phase 3.4 VERIFIED.
-
 
 
 ### 2026-12-02 — Phase 3.5 laboratory directory scope defined
