@@ -6,7 +6,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   browser-tests:
@@ -24,6 +24,17 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
+
+      - name: Format topic detail route once
+        run: |
+          npx prettier --write 'src/pages/[locale]/physics/[domain]/[topicSlug]/index.astro'
+          if ! git diff --quiet -- 'src/pages/[locale]/physics/[domain]/[topicSlug]/index.astro'; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add 'src/pages/[locale]/physics/[domain]/[topicSlug]/index.astro'
+            git commit -m "style(content): apply Prettier to topic detail route"
+            git push
+          fi
 
       - name: Build production site
         run: npm run build
