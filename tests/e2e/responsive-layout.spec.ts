@@ -42,9 +42,10 @@ test("localized public pages remain within the viewport across responsive widths
       expect(layout.regions.length, `${route.path} is missing a page landmark`).toBe(3);
 
       for (const region of layout.regions) {
-        expect(region.left, `${route.path} has a landmark outside the left edge`).toBeGreaterThanOrEqual(
-          -1,
-        );
+        expect(
+          region.left,
+          `${route.path} has a landmark outside the left edge`,
+        ).toBeGreaterThanOrEqual(-1);
         expect(
           region.right,
           `${route.path} has a landmark outside the right edge`,
