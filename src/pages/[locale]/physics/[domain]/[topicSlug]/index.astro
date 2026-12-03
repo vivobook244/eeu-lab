@@ -9,7 +9,6 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteFooter from "@/components/astro/site/SiteFooter.astro";
 import SiteHeader from "@/components/astro/site/SiteHeader.astro";
-import type { Locale } from "@/i18n/config";
 import { homeMessages, topicDetailMessages } from "@/i18n/messages";
 
 export async function getStaticPaths() {
@@ -56,7 +55,7 @@ interface Props {
 }
 
 const { topic, alternateSlug, alternateDomain } = Astro.props as Props;
-const locale = topic.data.locale as Locale;
+const locale = topic.data.locale;
 const messages = topicDetailMessages[locale];
 const navigationMessages = homeMessages[locale].navigation;
 const footerMessages = homeMessages[locale].footer;
@@ -85,9 +84,7 @@ const alternateUrls =
   description={topic.data.description}
   lang={locale}
   canonicalUrl={canonicalUrl}
-  {...(alternateUrls
-    ? { alternateUrls: alternateUrls as Record<"id" | "en", string> }
-    : {})}
+  alternateUrls={alternateUrls}
 >
   <div id="top" class="relative isolate min-h-screen">
     <SiteHeader locale={locale} messages={navigationMessages} />
