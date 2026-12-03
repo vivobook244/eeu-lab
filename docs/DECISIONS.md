@@ -249,6 +249,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Render through a fixed logical viewBox, preserve aspect ratio with `xMidYMid meet`, and require an accessible title and description. Keep the viewport component independent of solver/runtime state; coordinate mapping and rendering primitives remain separate. Add Canvas only when measured rendering performance or workload complexity justifies it.
 - Rationale: SVG provides inspectable, resolution-independent geometry and accessible structure for the initial 2D physics experiments without prematurely adding a second rendering backend.
 
+### DEC-040 — Screen-space SVG scene primitives
+
+- Date: 2026-12-03
+- Decision: Keep reusable SVG scene primitives presentational and expressed exclusively in screen-space pixels.
+- Rule: Grids, axes, particle markers, vector arrows, and trajectory paths consume validated pixel geometry. World-to-screen conversion remains in the coordinate mapper. Give meaningful objects accessible labels, generate unique marker/pattern IDs, and reject invalid geometry rather than silently coercing it. Primitives must not read solver/runtime state or schedule animation.
+- Rationale: Preserve a clean separation between physics, coordinate conversion, scene geometry, and the SVG viewport so the same primitives can be reused across experiments.
+
 ## Change history
 
 ### 2026-11-26

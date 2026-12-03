@@ -386,6 +386,12 @@ Exit criteria: physics calculations are deterministic, independently testable, a
   - Add server-rendered component tests for viewBox, accessibility metadata, child content, and invalid dimensions
   - Defer Canvas until profiling demonstrates a rendering workload that needs it
 - 5.5 Implement object and vector rendering primitives
+  - Add reusable SVG primitives for grids, axes, particle markers, vector arrows, and trajectories
+  - Accept screen-space pixel geometry only; keep world-to-screen conversion in the coordinate mapper
+  - Validate finite coordinates, positive radii/stroke widths, and non-degenerate paths/vectors
+  - Provide unique SVG marker/pattern identifiers and accessible labels for meaningful scene objects
+  - Keep primitives presentational with no solver, runtime, scheduler, or browser-state ownership
+  - Add server-rendered tests for geometry, accessibility, invalid inputs, and multiple instances
 - 5.6 Synchronize runtime state with rendering
 - 5.7 Handle resize, visibility, and cleanup
 - 5.8 Validate runtime behavior and performance
