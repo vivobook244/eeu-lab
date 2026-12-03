@@ -10,15 +10,15 @@ Physics-domain calculations use the International System of Units (SI) internall
 
 The seven SI base units are represented in `src/physics/units/si-units.ts`:
 
-| Base quantity | Unit name | Symbol |
-| --- | --- | --- |
-| Length | metre | m |
-| Mass | kilogram | kg |
-| Time | second | s |
-| Electric current | ampere | A |
-| Thermodynamic temperature | kelvin | K |
-| Amount of substance | mole | mol |
-| Luminous intensity | candela | cd |
+| Base quantity             | Unit name | Symbol |
+| ------------------------- | --------- | ------ |
+| Length                    | metre     | m      |
+| Mass                      | kilogram  | kg     |
+| Time                      | second    | s      |
+| Electric current          | ampere    | A      |
+| Thermodynamic temperature | kelvin    | K      |
+| Amount of substance       | mole      | mol    |
+| Luminous intensity        | candela   | cd     |
 
 The names and symbols follow the BIPM SI base-unit reference.
 
@@ -26,10 +26,10 @@ The names and symbols follow the BIPM SI base-unit reference.
 
 The initial mechanics scope uses these coherent derived units:
 
-| Quantity | Unit name | Display symbol | Base-unit expression |
-| --- | --- | --- | --- |
-| Velocity | metre per second | m/s | m·s⁻¹ |
-| Acceleration | metre per second squared | m/s² | m·s⁻² |
+| Quantity     | Unit name                | Display symbol | Base-unit expression |
+| ------------ | ------------------------ | -------------- | -------------------- |
+| Velocity     | metre per second         | m/s            | m·s⁻¹                |
+| Acceleration | metre per second squared | m/s²           | m·s⁻²                |
 
 Position/displacement uses metres (m), and elapsed time uses seconds (s). Internal calculations must not round values for display convenience; rounding belongs at the presentation boundary.
 
