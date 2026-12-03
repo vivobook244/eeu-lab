@@ -22,10 +22,7 @@ export interface KinematicsMeasurementSeries {
 }
 
 export type KinematicsMeasurementField =
-  | "timeS"
-  | "positionM"
-  | "velocityMPerS"
-  | "accelerationMPerS2";
+  "timeS" | "positionM" | "velocityMPerS" | "accelerationMPerS2";
 
 export type KinematicsMeasurementIssueCode = "not-finite" | "time-mismatch";
 

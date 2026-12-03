@@ -8,13 +8,13 @@
 
 A `KinematicsMeasurementSample` is an immutable record of one constant-acceleration model state at one deterministic simulation step.
 
-| Field | Meaning | Unit |
-| --- | --- | --- |
-| `stepIndex` | Simulation step index | — |
-| `timeS` | Elapsed simulation time | s |
-| `positionM` | Position at the sampled time | m |
-| `velocityMPerS` | Velocity at the sampled time | m/s |
-| `accelerationMPerS2` | Model acceleration | m/s² |
+| Field                | Meaning                      | Unit |
+| -------------------- | ---------------------------- | ---- |
+| `stepIndex`          | Simulation step index        | —    |
+| `timeS`              | Elapsed simulation time      | s    |
+| `positionM`          | Position at the sampled time | m    |
+| `velocityMPerS`      | Velocity at the sampled time | m/s  |
+| `accelerationMPerS2` | Model acceleration           | m/s² |
 
 The sample carries both `stepIndex` and `timeS` so it can be traced to the exact fixed-step snapshot. Time is simulation time, not a wall-clock timestamp.
 
