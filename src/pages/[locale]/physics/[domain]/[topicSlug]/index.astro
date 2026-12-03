@@ -84,7 +84,7 @@ const alternateUrls =
   description={topic.data.description}
   lang={locale}
   canonicalUrl={canonicalUrl}
-  alternateUrls={alternateUrls as Record<"id" | "en", string> | undefined}
+  {...(alternateUrls ? { alternateUrls: alternateUrls as Record<"id" | "en", string> } : {})}
 >
   <div id="top" class="relative isolate min-h-screen">
     <SiteHeader locale={locale} messages={navigationMessages} />
