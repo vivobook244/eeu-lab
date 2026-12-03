@@ -172,6 +172,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Represent the seven SI base units using their standard names and symbols; use coherent SI expressions for derived kinematics units. Treat standard acceleration of gravity (`g_n = 9.80665 m/s²`) as a conventional reference value, not a location-specific measurement. Do not introduce a generic conversion or dimensional-analysis framework before a concrete requirement exists.
 - Rationale: Preserve dimensional clarity and scientific traceability while keeping the initial physics domain small, deterministic, and independently testable.
 
+### DEC-029 — Explicit unit-bearing quantity aliases and kinematics parameters
+
+- Date: 2026-12-03
+- Decision: Define semantic scalar aliases for the SI quantities used by the initial mechanics models and expose model parameters through readonly interfaces whose field names include their units.
+- Rule: Keep these aliases as plain `number` types for now; they document unit expectations but do not provide nominal type safety. Preserve signed position, velocity, and acceleration. Add branded quantities only if a concrete, demonstrated unit-mixing risk justifies the added complexity. Keep solver interfaces and runtime validation in their dedicated phases.
+- Rationale: Make units explicit at model boundaries while avoiding a premature generic quantity framework.
+
 ## Change history
 
 ### 2026-11-26

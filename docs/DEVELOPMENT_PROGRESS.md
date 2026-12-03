@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 4 — Physics Domain Core (in progress)
-- Current subphase: 4.1 — Define physical constants and SI units (IMPLEMENTED; automated validation pending)
+- Current subphase: 4.2 — Define typed quantities and parameter contracts (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -102,9 +102,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
   GitHub Actions run `47072025517` passed 48/48 desktop/mobile tests. The runtime header correction
   was deployed successfully with commit `a7012de`; later validation-only commits were rate-limited
   by Vercel build quota.
-- **4.1 — Define physical constants and SI units** — IMPLEMENTED: SI base-unit vocabulary,
-  introductory kinematics units, and conventional standard gravity reference added; tests and
-  validation pending.
+- **4.1 — Define physical constants and SI units** — VERIFIED: Seven SI base units, coherent
+  kinematics units, and conventional standard gravity reference documented; GitHub Actions run
+  `47072798344` passed Astro diagnostics, ESLint, Prettier, 4/4 Vitest tests, production build,
+  and 48/48 desktop/mobile Playwright tests. Vercel deployment was blocked by account build-rate-limit.
+- **4.2 — Define typed quantities and parameter contracts** — IMPLEMENTED: Unit-bearing scalar aliases
+  and a readonly constant-acceleration parameter contract added; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -2754,3 +2757,64 @@ Proceed to Phase 4.1 — define physical constants and SI units.
 **Next**
 
 Run the complete quality gate. Fix all failures before marking Phase 4.1 VERIFIED or proceeding to Phase 4.2.
+
+### 2026-12-03 — Phase 4.1 physical constants and SI units verified
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.1 — Define physical constants and SI units  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47072798344](https://github.com/vivobook244/eeu-lab/actions/runs/47072798344): SUCCESS for validation commit `d7526aa05b201065e32ea040454d716cdeb6c042`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 2 test files, 4/4 unit tests passed. The temporary `passWithNoTests` allowance has been removed.
+- Astro production build: PASS; 6 pages generated.
+- Desktop/mobile Playwright: 48/48 passed.
+- The temporary physics-documentation formatter workflow was removed from `main`.
+- Vercel reported `build-rate-limit` for the validation commit. The same production build completed successfully in GitHub Actions; this deployment limitation is not a source/build failure.
+
+**Artifacts verified**
+
+- `src/physics/constants/physical-constants.ts`
+- `src/physics/units/si-units.ts`
+- `tests/unit/physics/physical-constants.test.ts`
+- `tests/unit/physics/si-units.test.ts`
+- `docs/physics/PHYSICAL_CONSTANTS_AND_SI_UNITS.md`
+
+**Next**
+
+Proceed to Phase 4.2 — define typed quantities and parameter contracts.
+
+### 2026-12-03 — Phase 4.2 typed quantities and parameter contracts implemented
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.2 — Define typed quantities and parameter contracts  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added semantic SI scalar aliases for length, mass, time, velocity, and acceleration.
+- Added a readonly `ConstantAccelerationParameters` interface with explicit SI units in every field name.
+- Kept position, velocity, and acceleration signed so the model can represent either one-dimensional direction.
+- Kept aliases as plain numeric types in accordance with the coding standard; no branded or generic quantity framework was introduced.
+- Kept solver interfaces, numerical stepping, and runtime validation outside this subphase.
+- Recorded DEC-029 and expanded the Phase 4.2 roadmap.
+
+**Artifacts**
+
+- `src/physics/units/quantities.ts`
+- `src/physics/models/mechanics/constant-acceleration-parameters.ts`
+- `docs/physics/QUANTITY_AND_PARAMETER_CONTRACTS.md`
+- `docs/DECISIONS.md` — DEC-029
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and deployment status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 4.2 VERIFIED or proceeding to Phase 4.3.

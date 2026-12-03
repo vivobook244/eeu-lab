@@ -304,6 +304,11 @@ Exit criteria: core public-facing pages are navigable, responsive, and consisten
   - Add isolated unit tests for the constant and unit definitions
   - Remove the temporary Vitest empty-suite allowance now that the first domain tests exist
 - 4.2 Define typed quantities and parameter contracts
+  - Add semantic scalar aliases for the SI quantities used by introductory mechanics
+  - Define a readonly constant-acceleration parameter interface with unit-bearing field names
+  - Preserve signed position, velocity, and acceleration values for one-dimensional direction conventions
+  - Keep aliases as plain numbers; do not add branded types or a generic dimensional-analysis framework without a demonstrated need
+  - Keep solver lifecycle, numerical stepping, and runtime validation in their later dedicated phases
 - 4.3 Implement mathematical utilities
 - 4.4 Define solver interfaces and model boundaries
 - 4.5 Define deterministic simulation time-step behavior
