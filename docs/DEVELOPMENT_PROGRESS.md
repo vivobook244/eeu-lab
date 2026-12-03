@@ -2579,3 +2579,52 @@ Proceed to Phase 3.7 — Build reusable UI components. Keep Phase 3.6 IMPLEMENTE
 
 Run the full production quality gate and desktop/mobile browser workflow. Fix any failure before
 marking Phase 3.7 VERIFIED.
+
+### 2026-12-03 — Phase 3.7 shared Astro site frame verified
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.7 — Build reusable UI components  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- Validation commit: `bbf97d653d43d7e8f339caf2e200f03cee6de6e4`.
+- GitHub Actions Browser E2E run [47068241434](https://github.com/vivobook244/eeu-lab/actions/runs/47068241434): SUCCESS.
+- Astro diagnostics: 0 errors and 0 warnings; ESLint: PASS; Prettier: PASS.
+- Vitest runner: PASS; no unit-test files exist yet, which remains an explicitly temporary tooling-bootstrap allowance before Phase 4 domain tests.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 46/46 passed.
+- Vercel combined status for the exact validation commit: SUCCESS.
+- The temporary documentation-formatting workflow was removed; no temporary formatter workflow remains on `main`.
+
+**Remaining independent acceptance items**
+
+- Phase 3.4 homepage owner visual review remains pending.
+- Phase 3.6 positive topic rendering remains unverified until a topic and its parent laboratory are editorially published.
+
+**Next**
+
+Proceed to Phase 3.8 — validate mobile and desktop layouts with a wider responsive viewport matrix. Automated browser validation does not replace project-owner visual acceptance.
+
+### 2026-12-03 — Phase 3.8 responsive layout validation implemented
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.8 — Validate mobile and desktop layouts  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added `tests/e2e/responsive-layout.spec.ts` to exercise Indonesian and English homepages, laboratory directories, and not-found pages.
+- Added a viewport matrix at 320, 390, 640, 768, 1024, and 1440 CSS pixels.
+- Added checks for document horizontal overflow and header/main/footer bounds.
+- Added explicit assertions for the mobile-menu and desktop-navigation breakpoint at 640px.
+- Kept positive topic-page validation deferred because all current topic records and their parent laboratory remain drafts.
+
+**Validation**
+
+- Pending production quality gate, desktop/mobile Playwright, and Vercel status for the implementation commit.
+- Manual project-owner visual review remains separate from automated checks.
+
+**Next**
+
+Run the complete production and browser validation workflow; fix any regression before marking Phase 3.8 VERIFIED.
