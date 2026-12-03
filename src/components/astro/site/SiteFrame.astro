@@ -1,0 +1,28 @@
+---
+import type { Locale } from "@/i18n/config";
+import type { FooterMessages, NavigationMessages } from "@/i18n/messages";
+import SiteFooter from "@/components/astro/site/SiteFooter.astro";
+import SiteHeader from "@/components/astro/site/SiteHeader.astro";
+
+interface Props {
+  locale: Locale;
+  navigation: NavigationMessages;
+  footer: FooterMessages;
+  activePage?: "home" | "labs";
+  pageClass?: string;
+}
+
+const {
+  locale,
+  navigation,
+  footer,
+  activePage = "home",
+  pageClass = "relative isolate min-h-screen",
+} = Astro.props;
+---
+
+<div id="top" class={pageClass}>
+  <SiteHeader locale={locale} messages={navigation} activePage={activePage} />
+  <slot />
+  <SiteFooter locale={locale} messages={footer} />
+</div>
