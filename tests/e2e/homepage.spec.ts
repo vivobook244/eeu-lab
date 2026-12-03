@@ -12,6 +12,8 @@ test("Indonesian homepage renders its learning-led content and language navigati
   await page.goto("/id/");
 
   await expect(page).toHaveTitle("EEU LAB — Laboratorium Fisika Interaktif");
+  await expect(page.locator("#top > header")).toBeVisible();
+  await expect(page.locator("#top > footer")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Jangan hanya menghafal fisika. Jelajahi cara kerjanya.",
   );
@@ -35,6 +37,8 @@ test("English homepage renders its learning-led content and language navigation"
   await page.goto("/en/");
 
   await expect(page).toHaveTitle("EEU LAB — Interactive Physics Laboratory");
+  await expect(page.locator("#top > header")).toBeVisible();
+  await expect(page.locator("#top > footer")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Don't just memorize physics. Explore how it works.",
   );
