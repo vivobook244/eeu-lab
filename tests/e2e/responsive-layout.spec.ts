@@ -55,15 +55,17 @@ test("localized public pages remain within the viewport across responsive widths
         ).toBeLessThanOrEqual(layout.viewportWidth + 1);
       }
 
-      const desktopNavigation = page.locator("header > div > nav");
-      const mobileMenu = page.locator("header details");
+      if (route.status === 200) {
+        const desktopNavigation = page.locator("header > div > nav");
+        const mobileMenu = page.locator("header details");
 
-      if (width < 640) {
-        await expect(desktopNavigation).toBeHidden();
-        await expect(mobileMenu).toBeVisible();
-      } else {
-        await expect(desktopNavigation).toBeVisible();
-        await expect(mobileMenu).toBeHidden();
+        if (width < 640) {
+          await expect(desktopNavigation).toBeHidden();
+          await expect(mobileMenu).toBeVisible();
+        } else {
+          await expect(desktopNavigation).toBeVisible();
+          await expect(mobileMenu).toBeHidden();
+        }
       }
     }
   }

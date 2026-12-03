@@ -2666,3 +2666,21 @@ Run the complete production and browser validation workflow; fix any regression 
 **Validation**
 
 - Pending complete production and desktop/mobile browser validation for the next commit.
+
+### 2026-12-03 — Phase 3.8 responsive navigation assertion correction
+
+**Status:** TEST FIX APPLIED — automated validation pending
+
+**Finding**
+
+- The standalone bilingual 404 page intentionally does not render the shared site header or navigation.
+- The responsive navigation assertion was incorrectly applied to 404 routes and waited for a mobile menu that should not exist.
+
+**Correction**
+
+- Apply desktop/mobile navigation breakpoint assertions only to successful localized content pages.
+- Continue checking viewport overflow and the expected main landmark on 404 routes.
+
+**Validation**
+
+- Pending complete production and desktop/mobile browser validation for the next commit.
