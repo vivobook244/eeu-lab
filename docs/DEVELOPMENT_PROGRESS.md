@@ -27,7 +27,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 ## Phase and subphase status
 
-| ID       | Work item | Status | Notes |
+| ID | Work item | Status | Notes |
+| -- | --------- | ------ | ----- |
 | -------- | -------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 0.1      | Inspect repository, default branch, and initial state | VERIFIED | Repository metadata and branch state inspected on 2026-11-26. |
 | 0.2      | Define application architecture and technical boundaries | VERIFIED | Architecture boundaries, rendering strategy, localization, simulation state ownership, and 2D-first visualization documented. |
