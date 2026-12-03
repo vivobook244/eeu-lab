@@ -22,12 +22,12 @@ test("localized public pages remain within the viewport across responsive widths
       expect(response?.status(), `${route.path} at ${width}px`).toBe(route.status);
 
       const layout = await page.evaluate(() => {
-        const regions = Array.from(document.querySelectorAll("#top > header, #top > main, #top > footer, body > main")).map(
-          (element) => {
-            const rect = element.getBoundingClientRect();
-            return { left: rect.left, right: rect.right };
-          },
-        );
+        const regions = Array.from(
+          document.querySelectorAll("#top > header, #top > main, #top > footer, body > main"),
+        ).map((element) => {
+          const rect = element.getBoundingClientRect();
+          return { left: rect.left, right: rect.right };
+        });
 
         return {
           viewportWidth: document.documentElement.clientWidth,
@@ -39,7 +39,10 @@ test("localized public pages remain within the viewport across responsive widths
       expect(layout.documentWidth, `${route.path} overflows at ${width}px`).toBeLessThanOrEqual(
         layout.viewportWidth,
       );
-      expect(layout.regions.length, `${route.path} has an unexpected top-level landmark count`).toBe(route.landmarks);
+      expect(
+        layout.regions.length,
+        `${route.path} has an unexpected top-level landmark count`,
+      ).toBe(route.landmarks);
 
       for (const region of layout.regions) {
         expect(
