@@ -64,18 +64,23 @@ const canonicalUrl = new URL(
   getRelativeLocaleUrl(locale, `physics/${topic.data.domain}/${topic.data.slug}`),
   Astro.site,
 ).toString();
-const alternateUrls =
+const alternateUrls: Record<"id" | "en", string> | undefined =
   alternateSlug && alternateDomain
-    ? {
-        [locale]: canonicalUrl,
-        [locale === "id" ? "en" : "id"]: new URL(
-          getRelativeLocaleUrl(
-            locale === "id" ? "en" : "id",
-            `physics/${alternateDomain}/${alternateSlug}`,
-          ),
-          Astro.site,
-        ).toString(),
-      }
+    ? locale === "id"
+      ? {
+          id: canonicalUrl,
+          en: new URL(
+            getRelativeLocaleUrl("en", `physics/${alternateDomain}/${alternateSlug}`),
+            Astro.site,
+          ).toString(),
+        }
+      : {
+          id: new URL(
+            getRelativeLocaleUrl("id", `physics/${alternateDomain}/${alternateSlug}`),
+            Astro.site,
+          ).toString(),
+          en: canonicalUrl,
+        }
     : undefined;
 ---
 
