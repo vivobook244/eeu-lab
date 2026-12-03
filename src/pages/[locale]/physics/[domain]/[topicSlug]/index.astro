@@ -91,35 +91,37 @@ const alternateUrls: Record<"id" | "en", string> | undefined =
   footer={footerMessages}
   activePage="labs"
   >
-  <main class="layout-container layout-section">
-    <nav class="topic-breadcrumb" aria-label={messages.breadcrumbLabel}>
-      <a href={getRelativeLocaleUrl(locale)}>{messages.homeLabel}</a>
-      <span aria-hidden="true">/</span>
-      <a href={getRelativeLocaleUrl(locale, "labs")}>{messages.laboratoriesLabel}</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{topic.data.title}</span>
-    </nav>
 
-    <article class="topic-article">
-      <header class="topic-header">
-        <p class="topic-eyebrow">{messages.topicEyebrow}</p>
-        <h1>{topic.data.title}</h1>
-        <p class="topic-description">{topic.data.description}</p>
-      </header>
+    <main class="layout-container layout-section">
+      <nav class="topic-breadcrumb" aria-label={messages.breadcrumbLabel}>
+        <a href={getRelativeLocaleUrl(locale)}>{messages.homeLabel}</a>
+        <span aria-hidden="true">/</span>
+        <a href={getRelativeLocaleUrl(locale, "labs")}>{messages.laboratoriesLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{topic.data.title}</span>
+      </nav>
 
-      <section class="topic-objectives" aria-labelledby="topic-objectives-title">
-        <h2 id="topic-objectives-title">{messages.objectivesTitle}</h2>
-        <ul>
-          {topic.data.learningObjectives.map((objective) => (
-            <li>{objective}</li>
-          ))}
-        </ul>
-      </section>
+      <article class="topic-article">
+        <header class="topic-header">
+          <p class="topic-eyebrow">{messages.topicEyebrow}</p>
+          <h1>{topic.data.title}</h1>
+          <p class="topic-description">{topic.data.description}</p>
+        </header>
 
-      <div class="topic-content">
-        <Content />
-      </div>
-    </article>
-  </main>
-</SiteFrame>
+        <section class="topic-objectives" aria-labelledby="topic-objectives-title">
+          <h2 id="topic-objectives-title">{messages.objectivesTitle}</h2>
+          <ul>
+            {topic.data.learningObjectives.map((objective) => (
+              <li>{objective}</li>
+            ))}
+          </ul>
+        </section>
+
+        <div class="topic-content">
+          <Content />
+        </div>
+      </article>
+    </main>
+
+  </SiteFrame>
 </BaseLayout>
