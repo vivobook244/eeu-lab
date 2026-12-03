@@ -2,8 +2,7 @@
 import { getCollection, getEntry, render, type CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import SiteFooter from "@/components/astro/site/SiteFooter.astro";
-import SiteHeader from "@/components/astro/site/SiteHeader.astro";
+import SiteFrame from "@/components/astro/site/SiteFrame.astro";
 import { homeMessages, topicDetailMessages } from "@/i18n/messages";
 
 export async function getStaticPaths() {
@@ -86,8 +85,12 @@ const alternateUrls: Record<"id" | "en", string> | undefined =
   canonicalUrl={canonicalUrl}
   alternateUrls={alternateUrls}
 >
-  <div id="top" class="relative isolate min-h-screen">
-    <SiteHeader locale={locale} messages={navigationMessages} />
+  <SiteFrame
+    locale={locale}
+    navigation={navigationMessages}
+    footer={footerMessages}
+    activePage="labs"
+  >
     <main class="layout-container layout-section">
       <nav class="topic-breadcrumb" aria-label={messages.breadcrumbLabel}>
         <a href={getRelativeLocaleUrl(locale)}>{messages.homeLabel}</a>
@@ -118,6 +121,5 @@ const alternateUrls: Record<"id" | "en", string> | undefined =
         </div>
       </article>
     </main>
-    <SiteFooter locale={locale} messages={footerMessages} />
-  </div>
+</SiteFrame>
 </BaseLayout>
