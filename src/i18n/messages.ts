@@ -315,3 +315,28 @@ export const laboratoryDirectoryMessages: Record<Locale, LaboratoryDirectoryMess
     listLabel: "Available physics laboratories",
   },
 };
+
+export interface TopicDetailMessages {
+  homeLabel: string;
+  laboratoriesLabel: string;
+  breadcrumbLabel: string;
+  topicEyebrow: string;
+  objectivesTitle: string;
+}
+
+export const topicDetailMessages: Record<Locale, TopicDetailMessages> = {
+  id: {
+    homeLabel: "Beranda",
+    laboratoriesLabel: "Laboratorium",
+    breadcrumbLabel: "Lokasi halaman",
+    topicEyebrow: "MATERI FISIKA",
+    objectivesTitle: "Tujuan pembelajaran",
+  },
+  en: {
+    homeLabel: "Home",
+    laboratoriesLabel: "Laboratories",
+    breadcrumbLabel: "Breadcrumb",
+    topicEyebrow: "PHYSICS TOPIC",
+    objectivesTitle: "Learning objectives",
+  },
+};
