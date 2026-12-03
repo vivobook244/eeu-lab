@@ -276,6 +276,14 @@ Exit criteria: application structure supports content pages and interactive simu
   - Document publication filtering, content rendering, route structure, and experiment boundaries in `docs/architecture/TOPIC_DETAIL_PAGE.md`
   - Record the durable publication/experiment boundary decision and append implementation/validation evidence to the phase history
 - 3.7 Build reusable UI components
+  - Audit repeated public-page composition and extract only stable, genuinely shared contracts
+  - Add a typed Astro SiteFrame that composes the localized header, page slot, and footer
+  - Adopt the shared frame on the localized homepage, laboratory directory, and topic detail route
+  - Preserve page-specific metadata, content selection, publication boundaries, and responsive markup
+  - Keep the frame static and dependency-free; do not introduce a generic component library or React hydration
+  - Add desktop/mobile E2E assertions for the shared frame on both localized homepages and laboratory directories
+  - Document the component contract and exclusions in `docs/architecture/SITE_FRAME.md`
+  - Record the reuse decision and append implementation/validation evidence to the phase history
 - 3.8 Validate mobile and desktop layouts
 
 Exit criteria: core public-facing pages are navigable, responsive, and consistent. Phase 3.2 specifically requires centralized fluid gutters and container widths, reusable section/stack/cluster/grid primitives, mobile-first natural-flow behavior, limited adoption in the existing homepage, and documented responsive/accessibility rules. Phase 3.3 requires a shared localized Astro site shell, desktop and native mobile navigation, a locale switcher, valid destinations only, accessible semantics/focus behavior, and automated desktop/mobile browser coverage without hydrating navigation. Phase 3.1 specifically requires documented brand and semantic color roles, a centralized Tailwind v4 token implementation, a system-first type stack and scale, accessible usage rules, and at least one existing page using the new tokens. Do not add remote fonts, a component library, dark mode, or a design-system dependency in this subphase.
