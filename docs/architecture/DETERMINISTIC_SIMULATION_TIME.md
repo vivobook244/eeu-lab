@@ -10,11 +10,11 @@ A simulation run uses one fixed, positive time delta expressed in seconds (`fixe
 
 A `FixedStepSnapshot` contains:
 
-| Field | Meaning | Unit |
-| --- | --- | --- |
-| `stepIndex` | Non-negative safe-integer simulation step index | — |
-| `fixedDeltaTimeS` | Fixed elapsed time represented by one step | s |
-| `elapsedTimeS` | Total elapsed simulation time at this step | s |
+| Field             | Meaning                                         | Unit |
+| ----------------- | ----------------------------------------------- | ---- |
+| `stepIndex`       | Non-negative safe-integer simulation step index | —    |
+| `fixedDeltaTimeS` | Fixed elapsed time represented by one step      | s    |
+| `elapsedTimeS`    | Total elapsed simulation time at this step      | s    |
 
 Step index zero represents the initial state at simulation time zero.
 

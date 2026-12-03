@@ -9,12 +9,7 @@ export interface FixedStepSnapshot {
 export type FixedStepInputField = "stepIndex" | "fixedDeltaTimeS" | "elapsedTimeS";
 
 export type FixedStepIssueCode =
-  | "not-number"
-  | "not-finite"
-  | "not-safe-integer"
-  | "negative"
-  | "not-positive"
-  | "overflow";
+  "not-number" | "not-finite" | "not-safe-integer" | "negative" | "not-positive" | "overflow";
 
 export interface FixedStepIssue {
   readonly field: FixedStepInputField;
