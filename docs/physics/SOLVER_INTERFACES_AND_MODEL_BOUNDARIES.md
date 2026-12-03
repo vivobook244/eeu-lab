@@ -14,21 +14,21 @@ The contract is intentionally model-specific. Do not introduce a generic solver 
 
 `ConstantAccelerationInput` contains:
 
-| Field | Meaning | Unit |
-| --- | --- | --- |
-| `parameters.initialPositionM` | Initial position | m |
-| `parameters.initialVelocityMPerS` | Initial velocity | m/s |
-| `parameters.accelerationMPerS2` | Constant acceleration | m/s² |
-| `timeS` | Elapsed time from the initial state | s |
+| Field                             | Meaning                             | Unit |
+| --------------------------------- | ----------------------------------- | ---- |
+| `parameters.initialPositionM`     | Initial position                    | m    |
+| `parameters.initialVelocityMPerS` | Initial velocity                    | m/s  |
+| `parameters.accelerationMPerS2`   | Constant acceleration               | m/s² |
+| `timeS`                           | Elapsed time from the initial state | s    |
 
 `ConstantAccelerationState` returns:
 
-| Field | Meaning | Unit |
-| --- | --- | --- |
-| `timeS` | Evaluated elapsed time | s |
-| `positionM` | Position at that time | m |
-| `velocityMPerS` | Velocity at that time | m/s |
-| `accelerationMPerS2` | Model acceleration | m/s² |
+| Field                | Meaning                | Unit |
+| -------------------- | ---------------------- | ---- |
+| `timeS`              | Evaluated elapsed time | s    |
+| `positionM`          | Position at that time  | m    |
+| `velocityMPerS`      | Velocity at that time  | m/s  |
+| `accelerationMPerS2` | Model acceleration     | m/s² |
 
 Position, velocity, and acceleration are signed according to the model's one-dimensional coordinate convention. Elapsed time is measured from the initial state at (t=0).
 

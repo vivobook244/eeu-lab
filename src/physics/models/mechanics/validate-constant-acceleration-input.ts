@@ -2,16 +2,10 @@ import type { ConstantAccelerationInput } from "./constant-acceleration-contract
 import type { ConstantAccelerationParameters } from "./constant-acceleration-parameters";
 
 export type ConstantAccelerationInputField =
-  | "input"
-  | "parameters"
-  | keyof ConstantAccelerationParameters
-  | "timeS";
+  "input" | "parameters" | keyof ConstantAccelerationParameters | "timeS";
 
 export type ConstantAccelerationInputIssueCode =
-  | "invalid-shape"
-  | "not-number"
-  | "not-finite"
-  | "negative-time";
+  "invalid-shape" | "not-number" | "not-finite" | "negative-time";
 
 export interface ConstantAccelerationInputIssue {
   readonly field: ConstantAccelerationInputField;
