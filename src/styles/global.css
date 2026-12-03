@@ -278,3 +278,142 @@ body {
   outline: 2px solid var(--color-brand-600);
   outline-offset: 4px;
 }
+
+.topic-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-ink-500);
+  font-size: 0.8125rem;
+}
+
+.topic-breadcrumb a {
+  color: var(--color-brand-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.topic-breadcrumb [aria-current="page"] {
+  color: var(--color-ink-700);
+  font-weight: 600;
+}
+
+.topic-article {
+  max-width: 52rem;
+  margin: 3rem auto 0;
+}
+
+.topic-header {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--color-ink-200);
+}
+
+.topic-eyebrow {
+  color: var(--color-brand-700);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.topic-header h1 {
+  margin-top: 0.85rem;
+  color: var(--color-ink-950);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.topic-description {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  color: var(--color-ink-600);
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.topic-objectives {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-ink-200);
+  border-radius: 1rem;
+  background: white;
+}
+
+.topic-objectives h2 {
+  color: var(--color-ink-900);
+  font-size: 1.125rem;
+  font-weight: 750;
+}
+
+.topic-objectives ul {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  color: var(--color-ink-700);
+  line-height: 1.7;
+}
+
+.topic-objectives li::marker {
+  color: var(--color-accent-700);
+}
+
+.topic-content {
+  max-width: 48rem;
+  margin-top: 3rem;
+  color: var(--color-ink-700);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.topic-content h1,
+.topic-content h2,
+.topic-content h3 {
+  margin-top: 2rem;
+  color: var(--color-ink-950);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.topic-content h1 {
+  font-size: 1.75rem;
+}
+
+.topic-content h2 {
+  font-size: 1.5rem;
+}
+
+.topic-content h3 {
+  font-size: 1.2rem;
+}
+
+.topic-content p,
+.topic-content ul,
+.topic-content ol {
+  margin-top: 1rem;
+}
+
+.topic-content ul,
+.topic-content ol {
+  padding-left: 1.5rem;
+}
+
+.topic-content li + li {
+  margin-top: 0.5rem;
+}
+
+.topic-content a {
+  color: var(--color-brand-700);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.topic-breadcrumb a:focus-visible,
+.topic-content a:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 4px;
+}
