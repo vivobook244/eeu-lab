@@ -265,6 +265,16 @@ Exit criteria: application structure supports content pages and interactive simu
   - Document route behavior, publication filtering, empty-state copy, and accessibility in `docs/architecture/LABORATORY_DIRECTORY.md`
   - Record the durable content-publication rule in `docs/DECISIONS.md` and append implementation/validation evidence to the phase history
 - 3.6 Build topic detail page structure
+  - Add the localized static route at `/[locale]/physics/[domain]/[topicSlug]/` using the existing `topics` collection
+  - Generate pages only for published topics whose referenced parent laboratory also exists, is published, and matches the topic locale
+  - Use stable domain/slug metadata and translation identity; add alternate-language SEO links only for an available published translation
+  - Render the localized topic title, description, learning objectives, and authored Markdown body
+  - Add semantic breadcrumbs to the localized homepage and laboratory directory
+  - Keep the page Astro-rendered and useful without a simulation; do not imply that an experiment is interactive until a real implementation exists
+  - Preserve shared layout, site shell, design tokens, responsive primitives, and accessible focus behavior
+  - Add desktop/mobile E2E coverage proving draft topics and topics under unpublished labs are not publicly generated
+  - Document publication filtering, content rendering, route structure, and experiment boundaries in `docs/architecture/TOPIC_DETAIL_PAGE.md`
+  - Record the durable publication/experiment boundary decision and append implementation/validation evidence to the phase history
 - 3.7 Build reusable UI components
 - 3.8 Validate mobile and desktop layouts
 
