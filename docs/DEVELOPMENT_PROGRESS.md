@@ -2427,6 +2427,7 @@ Implement the route and localized directory presentation, then run the full qual
 **Status:** VERIFIED
 
 **Implementation**
+
 - Added localized static laboratory directory routes at `/id/labs/` and `/en/labs/`.
 - Directory output is sourced from the Astro `labs` collection and includes only published records matching the active locale.
 - Added localized empty states; no draft laboratory is presented as available.
@@ -2434,6 +2435,7 @@ Implement the route and localized directory presentation, then run the full qual
 - Added architecture documentation and recorded the publication rule in the decision log.
 
 **Validation evidence**
+
 - Final implementation/test commit: `d502e3f15a6f1c76f9497694b1de5ed370125121`.
 - GitHub Actions Browser E2E run `47050282287`: SUCCESS.
 - Production validation/build step: SUCCESS; Astro diagnostics, ESLint, Prettier, Vitest runner, and static Astro build completed.
@@ -2441,6 +2443,7 @@ Implement the route and localized directory presentation, then run the full qual
 - Vercel combined status for the exact commit: SUCCESS.
 
 **Known limitation**
+
 - Vitest currently reports no unit-test files. This is expected before the Physics Domain implementation in Phase 4 and does not represent physics-model validation.
 - Phase 3.4 homepage remains IMPLEMENTED pending project-owner visual review on desktop and mobile.
 
