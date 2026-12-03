@@ -297,6 +297,12 @@ Exit criteria: core public-facing pages are navigable, responsive, and consisten
 ### Phase 4 — Physics Domain Core
 
 - 4.1 Define physical constants and SI units
+  - Define the seven SI base units and their official names/symbols
+  - Define coherent SI units for introductory kinematics (velocity and acceleration)
+  - Add the conventional standard acceleration of gravity with an explicit distinction from local gravitational acceleration
+  - Record authoritative BIPM/NIST references, units, precision, and limitations
+  - Add isolated unit tests for the constant and unit definitions
+  - Remove the temporary Vitest empty-suite allowance now that the first domain tests exist
 - 4.2 Define typed quantities and parameter contracts
 - 4.3 Implement mathematical utilities
 - 4.4 Define solver interfaces and model boundaries

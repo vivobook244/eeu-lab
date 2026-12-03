@@ -6,16 +6,15 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 - Last updated: 2026-12-03
 - Active branch: `main`
-- Current phase: Phase 3 — UI/UX Foundation (in progress)
-- Current subphase: 3.7 — Build reusable UI components (IMPLEMENTED; automated validation pending); Phase 3.4
-  homepage remains IMPLEMENTED pending owner visual review; Phase 3.6 positive-page visual review awaits
-  published content
+- Current phase: Phase 4 — Physics Domain Core (in progress)
+- Current subphase: 4.1 — Define physical constants and SI units (IMPLEMENTED; automated validation pending)
+- Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `e079f42c70d2e29de12b61611b2c16e81267c08e`
 - Latest implementation commit: `c4fdf7ce5b7af32002fc4ca61930a663478dbaeb`
-- Next planned work: Validate Phase 3.7; retain Phase 3.4 manual homepage visual review and Phase 3.6 positive-page visual review as pending verification items.
+- Next planned work: Validate Phase 4.1, then proceed to Phase 4.2 typed quantities and parameter contracts. Retain Phase 3.4 and Phase 3.6 visual/content acceptance items as pending.
 
 ## Status definitions
 
@@ -95,8 +94,16 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - **3.6 — Build topic detail page structure** — IMPLEMENTED: Localized static topic route,
   parent-lab publication gate, Markdown rendering, localized metadata, and responsive article
   layout; Actions run 47054643036 passed 46/46 and Vercel SUCCESS for validation commit c31e98b.
-- **3.7 — Build reusable UI components** — IMPLEMENTED: Added shared Astro SiteFrame for localized
-  header, page slot, and footer; homepage, directory, and topic routes now reuse it. Automated
+- **3.7 — Build reusable UI components** — VERIFIED: Shared Astro SiteFrame is used by the homepage,
+  directory, and topic routes; commit `bbf97d6`; production gate, 46/46 desktop/mobile Playwright,
+  and Vercel deployment passed.
+- **3.8 — Validate mobile and desktop layouts** — VERIFIED: Responsive matrix covered 320, 360, 390,
+  420, 640, 768, 1024, and 1440px across localized homepages, directories, and 404 pages;
+  GitHub Actions run `47072025517` passed 48/48 desktop/mobile tests. The runtime header correction
+  was deployed successfully with commit `a7012de`; later validation-only commits were rate-limited
+  by Vercel build quota.
+- **4.1 — Define physical constants and SI units** — IMPLEMENTED: SI base-unit vocabulary,
+  introductory kinematics units, and conventional standard gravity reference added; tests and
   validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
@@ -2684,3 +2691,66 @@ Run the complete production and browser validation workflow; fix any regression 
 **Validation**
 
 - Pending complete production and desktop/mobile browser validation for the next commit.
+
+### 2026-12-03 — Phase 3.8 responsive layout validation verified
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.8 — Validate mobile and desktop layouts  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47072025517](https://github.com/vivobook244/eeu-lab/actions/runs/47072025517): SUCCESS.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS; Vitest runner: PASS.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 48/48 passed.
+- Responsive matrix: 320, 360, 390, 420, 640, 768, 1024, and 1440 CSS pixels.
+- Covered localized Indonesian/English homepages, laboratory directories, standalone 404 pages, horizontal overflow, top-level page bounds, and navigation breakpoint behavior.
+- The English mobile-header correction was included in commit `a7012def4d64ea1d39871859b3fc8b8477fb0d20`, whose Vercel deployment status is SUCCESS.
+- The final validation-only commit was not separately deployed because Vercel reported `build-rate-limit`; no runtime source changes were made after the successful deployment commit.
+
+**Remaining independent acceptance items**
+
+- Phase 3.4 homepage owner visual review remains pending.
+- Phase 3.6 positive topic rendering remains pending until a topic and its parent laboratory are published.
+
+**Next**
+
+Proceed to Phase 4.1 — define physical constants and SI units.
+
+### 2026-12-03 — Phase 4.1 physical constants and SI units implemented
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.1 — Define physical constants and SI units  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added the seven SI base-unit names and symbols in a framework-independent domain module.
+- Added coherent SI units and base-unit expressions for velocity and acceleration.
+- Added the conventional standard acceleration of gravity, `9.80665 m/s²`, with explicit documentation that it is not a location-specific measurement.
+- Added a physics specification referencing BIPM and NIST primary metrology sources.
+- Added unit tests for the standard gravity reference, seven SI base units, and kinematics units.
+- Removed the temporary Vitest empty-suite allowance now that real domain tests exist.
+- Recorded DEC-028 and expanded the Phase 4.1 roadmap.
+
+**Artifacts**
+
+- `src/physics/constants/physical-constants.ts`
+- `src/physics/units/si-units.ts`
+- `tests/unit/physics/physical-constants.test.ts`
+- `tests/unit/physics/si-units.test.ts`
+- `docs/physics/PHYSICAL_CONSTANTS_AND_SI_UNITS.md`
+- `vitest.config.ts`
+- `docs/DECISIONS.md` — DEC-028
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest unit tests, production build, desktop/mobile browser workflow, and deployment status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix all failures before marking Phase 4.1 VERIFIED or proceeding to Phase 4.2.

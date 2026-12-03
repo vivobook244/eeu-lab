@@ -165,6 +165,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Render authored topic Markdown, metadata, and learning objectives as a static Astro page. Do not expose drafts, infer availability from file existence, or imply an interactive experiment exists unless a real experiment implementation is registered.
 - Rationale: Keep public learning paths coherent and ensure educational content is reviewed before publication while allowing topic explanations to remain independent of future simulation UI.
 
+### DEC-028 — SI-first physics values and conventional gravity reference
+
+- Date: 2026-12-03
+- Decision: Use SI units for all internal physics-domain calculations and document physical constants with explicit units and provenance.
+- Rule: Represent the seven SI base units using their standard names and symbols; use coherent SI expressions for derived kinematics units. Treat standard acceleration of gravity (`g_n = 9.80665 m/s²`) as a conventional reference value, not a location-specific measurement. Do not introduce a generic conversion or dimensional-analysis framework before a concrete requirement exists.
+- Rationale: Preserve dimensional clarity and scientific traceability while keeping the initial physics domain small, deterministic, and independently testable.
+
 ## Change history
 
 ### 2026-11-26
