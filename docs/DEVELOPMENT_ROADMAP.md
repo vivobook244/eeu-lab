@@ -323,6 +323,11 @@ Exit criteria: core public-facing pages are navigable, responsive, and consisten
   - Keep solver evaluation pure and independent of wall-clock time, UI, and rendering
   - Defer stepping/lifecycle semantics to Phase 4.5 and solver equations/reference tests to Phase 4.8
 - 4.5 Define deterministic simulation time-step behavior
+  - Define an immutable fixed-step snapshot contract with step index, fixed delta, and elapsed simulation time
+  - Derive elapsed time from step index multiplied by the fixed delta, never by repeated wall-clock accumulation
+  - Require a non-negative safe-integer step index and a positive finite fixed delta
+  - Reject invalid or overflowing step inputs through a discriminated result; do not clamp or coerce
+  - Keep render cadence, wall-clock scheduling, pause/resume, and catch-up policy in the later Runtime implementation phase
 - 4.6 Define measurement data contracts
 - 4.7 Define graph data contracts
 - 4.8 Add unit tests for domain calculations

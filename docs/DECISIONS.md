@@ -193,6 +193,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: The model input, state, and solver interface use explicit SI field names. Untrusted input is accepted as `unknown` at the validation boundary and returns a discriminated success/error result. Reject malformed, non-numeric, non-finite, and negative elapsed-time input; preserve signed position, velocity, and acceleration. Keep evaluation deterministic and separate from runtime stepping.
 - Rationale: Make the scientific model boundary enforceable and testable before the solver is integrated into the Simulation Runtime.
 
+### DEC-032 — Deterministic fixed-step time snapshots
+
+- Date: 2026-12-03
+- Decision: Represent simulation time using an integer step index and a fixed, positive SI time delta; derive elapsed simulation time directly from those values.
+- Rule: Step index starts at zero and must remain a non-negative safe integer. Fixed delta must be finite and positive. Compute elapsed time as `stepIndex * fixedDeltaTimeS`; reject invalid or overflowing inputs without coercion, clamping, or rounding. Wall-clock scheduling, rendering cadence, speed controls, pause/resume, and catch-up remain Runtime responsibilities.
+- Rationale: Make simulation time reproducible and independent of browser frame timing while keeping the numerical time contract small and testable.
+
 ## Change history
 
 ### 2026-11-26

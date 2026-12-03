@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 4 — Physics Domain Core (in progress)
-- Current subphase: 4.4 — Define solver interfaces and model boundaries (IMPLEMENTED; automated validation pending)
+- Current subphase: 4.5 — Define deterministic simulation time-step behavior (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -112,8 +112,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - **4.3 — Implement mathematical utilities** — VERIFIED: Pure scalar-square and degree/radian
   conversion helpers; GitHub Actions run `47074120377` passed Astro diagnostics, ESLint, Prettier,
   9/9 Vitest tests, production build, and 48/48 desktop/mobile Playwright tests.
-- **4.4 — Define solver interfaces and model boundaries** — IMPLEMENTED: Model-specific constant-
-  acceleration input/state/solver contracts and explicit unknown-input validation added; validation pending.
+- **4.4 — Define solver interfaces and model boundaries** — VERIFIED: Model-specific constant-
+  acceleration input/state/solver contracts and unknown-input validation; GitHub Actions run
+  `47074872249` passed Astro diagnostics, ESLint, Prettier, 13/13 Vitest tests, production build,
+  and 48/48 desktop/mobile Playwright tests.
+- **4.5 — Define deterministic simulation time-step behavior** — IMPLEMENTED: Immutable fixed-step
+  snapshots derive elapsed simulation time from a validated step index and fixed SI delta; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -2946,3 +2950,63 @@ Proceed to Phase 4.4 — define solver interfaces and model boundaries.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 4.4 VERIFIED or proceeding to Phase 4.5.
+
+### 2026-12-03 — Phase 4.4 solver interfaces and model boundaries verified
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.4 — Define solver interfaces and model boundaries  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47074872249](https://github.com/vivobook244/eeu-lab/actions/runs/47074872249): SUCCESS for validation commit `b2c4b227fd0941f10ba1e5ae97a40521a52bb369`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 5 test files, 13/13 unit tests passed.
+- Astro production build: PASS; 6 pages generated.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel reported `build-rate-limit`; the production build completed successfully in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/physics/models/mechanics/constant-acceleration-contract.ts`
+- `src/physics/models/mechanics/validate-constant-acceleration-input.ts`
+- `tests/unit/physics/constant-acceleration-validation.test.ts`
+- `docs/physics/SOLVER_INTERFACES_AND_MODEL_BOUNDARIES.md`
+
+**Next**
+
+Proceed to Phase 4.5 — define deterministic simulation time-step behavior.
+
+### 2026-12-03 — Phase 4.5 deterministic time-step contract implemented
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.5 — Define deterministic simulation time-step behavior  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added an immutable fixed-step snapshot contract with a step index, fixed SI delta, and elapsed simulation time.
+- Derived elapsed simulation time from `stepIndex * fixedDeltaTimeS`, avoiding repeated wall-clock accumulation.
+- Validated unknown step inputs through a discriminated result.
+- Rejected non-number, non-finite, non-integer/unsafe, negative step indices, non-positive deltas, and elapsed-time overflow.
+- Kept wall-clock scheduling, render cadence, pause/resume, speed multiplier, and catch-up policy outside the Physics Domain contract.
+- Added deterministic unit tests for initial time, fixed-step calculation, repeatability, invalid inputs, and overflow.
+- Recorded DEC-032 and expanded the Phase 4.5 roadmap.
+
+**Artifacts**
+
+- `src/simulation/runtime/fixed-step-snapshot.ts`
+- `tests/unit/simulation/fixed-step-snapshot.test.ts`
+- `docs/architecture/DETERMINISTIC_SIMULATION_TIME.md`
+- `docs/DECISIONS.md` — DEC-032
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and deployment status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 4.5 VERIFIED or proceeding to Phase 4.6.

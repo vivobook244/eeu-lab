@@ -172,6 +172,7 @@ Responsibilities:
 Runtime rules:
 
 - Browser animation scheduling must not determine the numerical integration step.
+- Fixed-step snapshots and elapsed simulation-time derivation are specified in [DETERMINISTIC_SIMULATION_TIME.md](./DETERMINISTIC_SIMULATION_TIME.md).
 - Use a fixed simulation step for deterministic stepping where appropriate; render frames may occur at variable refresh rates.
 - Handle tab visibility changes deliberately (pause or controlled catch-up; never silently advance a large unstable delta).
 - Reset must restore the exact initial state and clear derived measurements/graph history.
