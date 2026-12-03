@@ -52,7 +52,9 @@ describe("SvgSimulationViewport", () => {
       </SvgSimulationViewport>,
     );
 
-    expect(markup).toContain('<circle cx="160" cy="120" r="6" data-scene-object="particle"></circle>');
+    expect(markup).toContain(
+      '<circle cx="160" cy="120" r="6" data-scene-object="particle"></circle>',
+    );
   });
 
   it("rejects non-finite or non-positive logical dimensions", () => {
