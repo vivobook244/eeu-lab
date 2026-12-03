@@ -190,6 +190,10 @@ This document records durable project decisions. Add dated entries for changes; 
 ### DEC-027 — One shared Astro frame for public pages
 
 - Date: 2026-12-03
-- Decision: Use a small typed Astro SiteFrame to compose the repeated localized site header, page slot, and footer on public pages.
-- Rule: Keep page metadata and page-specific content in their owning layouts/routes. Promote only stable repeated composition; do not add a generic UI library, unnecessary primitives, React hydration, or new dependencies.
-- Rationale: Remove duplicated page-shell wiring while preserving Astro-first rendering, consistent navigation/footer behavior, and clear page ownership.
+- Decision: Use a small typed Astro SiteFrame to compose the repeated localized site header, page
+  slot, and footer on public pages.
+- Rule: Keep page metadata and page-specific content in their owning layouts/routes. Promote only
+  stable repeated composition; do not add a generic UI library, unnecessary primitives, React
+  hydration, or new dependencies.
+- Rationale: Remove duplicated page-shell wiring while preserving Astro-first rendering, consistent
+  navigation/footer behavior, and clear page ownership.
