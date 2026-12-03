@@ -1,5 +1,10 @@
 ---
-import { getCollection, getEntry, render, type CollectionEntry } from "astro:content";
+import {
+  getCollection,
+  getEntry,
+  render,
+  type CollectionEntry,
+} from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteFooter from "@/components/astro/site/SiteFooter.astro";
@@ -14,11 +19,7 @@ export async function getStaticPaths() {
   for (const topic of topics) {
     const lab = await getEntry(topic.data.lab);
 
-    if (
-      !lab ||
-      lab.data.status !== "published" ||
-      lab.data.locale !== topic.data.locale
-    ) {
+    if (!lab || lab.data.status !== "published" || lab.data.locale !== topic.data.locale) {
       continue;
     }
 
@@ -84,7 +85,9 @@ const alternateUrls =
   description={topic.data.description}
   lang={locale}
   canonicalUrl={canonicalUrl}
-  {...(alternateUrls ? { alternateUrls: alternateUrls as Record<"id" | "en", string> } : {})}
+  {...(alternateUrls
+    ? { alternateUrls: alternateUrls as Record<"id" | "en", string> }
+    : {})}
 >
   <div id="top" class="relative isolate min-h-screen">
     <SiteHeader locale={locale} messages={navigationMessages} />
@@ -107,7 +110,9 @@ const alternateUrls =
         <section class="topic-objectives" aria-labelledby="topic-objectives-title">
           <h2 id="topic-objectives-title">{messages.objectivesTitle}</h2>
           <ul>
-            {topic.data.learningObjectives.map((objective) => <li>{objective}</li>)}
+            {topic.data.learningObjectives.map((objective) => (
+              <li>{objective}</li>
+            ))}
           </ul>
         </section>
 
