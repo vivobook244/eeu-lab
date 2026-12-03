@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFixedStepSnapshot } from "../../..//src/simulation/runtime/fixed-step-snapshot";
+import { createFixedStepSnapshot } from "../../../src/simulation/runtime/fixed-step-snapshot";
 
 describe("createFixedStepSnapshot", () => {
   it("starts at simulation time zero", () => {
