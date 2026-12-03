@@ -3,8 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import type { Locale } from "@/i18n/config";
 import type { HomeMessages } from "@/i18n/messages";
-import SiteFooter from "@/components/astro/site/SiteFooter.astro";
-import SiteHeader from "@/components/astro/site/SiteHeader.astro";
+import SiteFrame from "@/components/astro/site/SiteFrame.astro";
 
 interface Props {
   locale: Locale;
@@ -26,13 +25,11 @@ const canonicalUrl = alternateUrls[locale];
   canonicalUrl={canonicalUrl}
   alternateUrls={alternateUrls}
 >
-  <div id="top" class="relative isolate">
+  <SiteFrame locale={locale} navigation={messages.navigation} footer={messages.footer} pageClass="relative isolate">
     <div
       aria-hidden="true"
       class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] bg-gradient-to-b from-brand-100/70 via-ink-50 to-ink-50"
     ></div>
-
-    <SiteHeader locale={locale} messages={messages.navigation} />
 
     <main>
       <section class="layout-container grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-28">
@@ -297,6 +294,5 @@ const canonicalUrl = alternateUrls[locale];
       </section>
     </main>
 
-    <SiteFooter locale={locale} messages={messages.footer} />
-  </div>
+</SiteFrame>
 </BaseLayout>
