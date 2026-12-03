@@ -93,13 +93,14 @@ describe("createConstantAccelerationRuntimeController", () => {
 
     controller.start();
 
+    const runningSnapshot = controller.getSnapshot();
     const partial = controller.advanceFrame(0.25);
     expect(partial).toEqual({
       valid: true,
       stepsAdvanced: 0,
-      snapshot: initialSnapshot,
+      snapshot: runningSnapshot,
     });
-    expect(controller.getSnapshot()).toBe(initialSnapshot);
+    expect(controller.getSnapshot()).toBe(runningSnapshot);
 
     const completed = controller.advanceFrame(0.25);
 
