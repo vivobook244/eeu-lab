@@ -22,13 +22,13 @@ test("English laboratory directory shows the empty state", async ({ page }) => {
 
 test("laboratory directory is available from localized navigation", async ({ page }) => {
   await page.goto("/id/");
-  await expect(page.getByRole("link", { name: "Laboratorium", exact: true })).toHaveAttribute(
+  await expect(page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Laboratorium", exact: true })).toHaveAttribute(
     "href",
     "/id/labs/",
   );
 
   await page.goto("/en/");
-  await expect(page.getByRole("link", { name: "Laboratories", exact: true })).toHaveAttribute(
+  await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Laboratories", exact: true })).toHaveAttribute(
     "href",
     "/en/labs/",
   );
