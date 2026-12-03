@@ -1,8 +1,4 @@
-import type {
-  AccelerationMPerS2,
-  LengthM,
-  VelocityMPerS,
-} from "../../units/quantities";
+import type { AccelerationMPerS2, LengthM, VelocityMPerS } from "../../units/quantities";
 
 /**
  * Initial values for one-dimensional motion under constant acceleration.
