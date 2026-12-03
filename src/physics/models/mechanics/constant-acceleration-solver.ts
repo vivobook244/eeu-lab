@@ -1,7 +1,7 @@
 import { square } from "../../math/scalar";
 import type {
+  ConstantAccelerationOutputIssue,
   ConstantAccelerationSolver,
-  ConstantAccelerationSolverResult,
 } from "./constant-acceleration-contract";
 
 /**
@@ -23,11 +23,7 @@ export const constantAccelerationSolver: ConstantAccelerationSolver = {
       accelerationMPerS2,
     };
 
-    const issues: ConstantAccelerationSolverResult extends { valid: false; issues: infer T }
-      ? T extends readonly (infer I)[]
-        ? I[]
-        : never
-      : never = [];
+    const issues: ConstantAccelerationOutputIssue[] = [];
 
     if (!Number.isFinite(state.timeS)) {
       issues.push({ field: "timeS", code: "non-finite-result" });
