@@ -6,8 +6,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 - Last updated: 2026-12-03
 - Active branch: `main`
-- Current phase: Phase 4 — Physics Domain Core (in progress)
-- Current subphase: 4.8 — Add unit tests for domain calculations (IMPLEMENTED; automated validation pending)
+- Current phase: Phase 5 — Simulation Runtime and Rendering (in progress)
+- Current subphase: 5.1 — Implement simulation lifecycle (start, pause, reset) (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -126,6 +126,11 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - **4.7 — Define graph data contracts** — VERIFIED: Unit-aware position/velocity/acceleration
   series and measurement-to-graph adapter; GitHub Actions run `47076688275` passed Astro
   diagnostics, ESLint, Prettier, 24/24 Vitest tests, production build, 48/48 Playwright, and Vercel.
+- **4.8 — Add unit tests for domain calculations** — VERIFIED: Analytical constant-acceleration
+  solver and reference tests; GitHub Actions run `47077563904` passed Astro diagnostics, ESLint,
+  Prettier, 31/31 Vitest tests, production build, and 48/48 Playwright. Vercel build was rate-limited.
+- **5.1 — Implement simulation lifecycle** — IMPLEMENTED: Framework-agnostic lifecycle reducer and
+  observable controller with idempotent start/pause/reset/dispose transitions; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3194,3 +3199,64 @@ Proceed to Phase 4.8 — add unit tests for domain calculations.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 4.8 VERIFIED or proceeding to Phase 5.
+
+### 2026-12-03 — Phase 4.8 constant-acceleration solver and reference tests verified
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.8 — Add unit tests for domain calculations  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47077563904](https://github.com/vivobook244/eeu-lab/actions/runs/47077563904): SUCCESS for validation commit `0afb2c07d858a21ddef217b73ace65a6cd577030`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 9 test files, 31/31 unit tests passed.
+- Astro production build: PASS; 6 pages generated.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel reported `build-rate-limit`; the production build completed successfully in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/physics/models/mechanics/constant-acceleration-solver.ts`
+- `tests/unit/physics/constant-acceleration-solver.test.ts`
+- `docs/physics/CONSTANT_ACCELERATION_MODEL.md`
+
+**Next**
+
+Proceed to Phase 5.1 — implement simulation lifecycle.
+
+### 2026-12-03 — Phase 5.1 simulation lifecycle implemented
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.1 — Implement simulation lifecycle (start, pause, reset)  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a framework-agnostic lifecycle state machine with idle, running, paused, and disposed states.
+- Defined start/resume, pause, reset, and terminal dispose transitions.
+- Made repeated commands idempotent; no-op transitions preserve the current snapshot identity.
+- Added a small controller exposing immutable snapshots and subscribe/unsubscribe notifications.
+- Kept the controller independent of clocks, scheduling, React, and rendering.
+- Added unit tests for transitions, idempotency, subscriptions, and terminal disposal.
+- Recorded DEC-036 and expanded the Phase 5.1 roadmap.
+
+**Artifacts**
+
+- `src/simulation/runtime/lifecycle.ts`
+- `tests/unit/simulation/lifecycle.test.ts`
+- `docs/architecture/SIMULATION_LIFECYCLE.md`
+- `docs/DECISIONS.md` — DEC-036
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+- `docs/architecture/CLIENT_STATE_STRATEGY.md`
+- `docs/architecture/APPLICATION_ARCHITECTURE.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and deployment status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 5.1 VERIFIED or proceeding to Phase 5.2.

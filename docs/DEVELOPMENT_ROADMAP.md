@@ -354,6 +354,12 @@ Exit criteria: physics calculations are deterministic, independently testable, a
 ### Phase 5 — Simulation Runtime and Rendering
 
 - 5.1 Implement simulation lifecycle (start, pause, reset)
+  - Implement a framework-agnostic lifecycle state machine with idle, running, paused, and disposed states
+  - Define start/resume, pause, reset, and terminal dispose transitions
+  - Make repeated commands idempotent and preserve snapshot identity when no transition occurs
+  - Add a small controller with immutable snapshots and subscribe/unsubscribe notifications
+  - Keep lifecycle control independent of clocks, scheduling, React, and rendering
+  - Add unit tests for transitions, idempotency, subscriptions, and disposal
 - 5.2 Implement fixed-step update loop where appropriate
 - 5.3 Implement 2D coordinate and scale mapping
 - 5.4 Implement Canvas/SVG rendering foundation
