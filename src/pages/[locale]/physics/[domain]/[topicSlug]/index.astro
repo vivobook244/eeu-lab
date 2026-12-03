@@ -1,10 +1,5 @@
 ---
-import {
-  getCollection,
-  getEntry,
-  render,
-  type CollectionEntry,
-} from "astro:content";
+import { getCollection, getEntry, render, type CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteFooter from "@/components/astro/site/SiteFooter.astro";
@@ -112,9 +107,7 @@ const alternateUrls: Record<"id" | "en", string> | undefined =
         <section class="topic-objectives" aria-labelledby="topic-objectives-title">
           <h2 id="topic-objectives-title">{messages.objectivesTitle}</h2>
           <ul>
-            {topic.data.learningObjectives.map((objective) => (
-              <li>{objective}</li>
-            ))}
+            {topic.data.learningObjectives.map((objective) => <li>{objective}</li>)}
           </ul>
         </section>
 
