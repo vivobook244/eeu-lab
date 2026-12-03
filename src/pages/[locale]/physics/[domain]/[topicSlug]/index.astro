@@ -107,7 +107,9 @@ const alternateUrls: Record<"id" | "en", string> | undefined =
         <section class="topic-objectives" aria-labelledby="topic-objectives-title">
           <h2 id="topic-objectives-title">{messages.objectivesTitle}</h2>
           <ul>
-            {topic.data.learningObjectives.map((objective) => <li>{objective}</li>)}
+            {topic.data.learningObjectives.map((objective) => (
+              <li>{objective}</li>
+            ))}
           </ul>
         </section>
 
