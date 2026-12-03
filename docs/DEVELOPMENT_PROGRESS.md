@@ -697,8 +697,7 @@ Make TypeScript diagnostics an explicit deployment quality gate before the Astro
 - Phase remains IMPLEMENTED until Vercel logs show a clean diagnostics run and successful production build.
 
 **Limitations / deferred work**
-- TypeScript 6.0.3 is pinned intentionally for compatibility with `@astrojs/check 0.9.12`; revisit the toolchain when Astro's checker supports TypeScript 7.
-- Phase 1.1 remains IMPLEMENTED because `package-lock.json` is still not committed. Local development-server testing is waived under the agreed Vercel-based workflow.
+- TypeScript 6.0.3 is pinned intentionally for compatibility with `@astrojs/check 0.9.12`; revisit the toolchain when Astro's checker supports TypeScript 7.- Phase 1.1 remains IMPLEMENTED because `package-lock.json` is still not committed. Local development-server testing is waived under the agreed Vercel-based workflow.
 
 **Next**
 Deploy the latest `main` commit to Vercel and inspect logs for `astro check` with zero errors and warnings, followed by a successful Astro production build.
@@ -1397,8 +1396,7 @@ Proceed to Phase 2 — Application Architecture, beginning with 2.1 Establish ap
 - Kept the layout server-rendered; no additional React hydration or client-side state was introduced.
 
 **Files updated or created**
-- `src/layouts/BaseLayout.astro` (new)
-- `src/pages/index.astro`
+- `src/layouts/BaseLayout.astro` (new)- `src/pages/index.astro`
 - `docs/DEVELOPMENT_ROADMAP.md`
 - `docs/DEVELOPMENT_PROGRESS.md`
 
@@ -2097,8 +2095,7 @@ Check the latest GitHub Actions and Vercel status for the Phase 2.8 documentatio
 - Vercel production build and deployment completed successfully for commit `162682e`.
 - Astro diagnostics: 0 errors, 0 warnings, 0 hints.- ESLint passed.
 - Prettier checked the entire repository and reported that all matched files use Prettier code style.
-- Vitest runner completed successfully; no test files exist yet, as expected before physics implementation.
-- Astro static production build completed successfully and generated the 404 page, Indonesian and English homepages, sitemap, and root route.
+- Vitest runner completed successfully; no test files exist yet, as expected before physics implementation.- Astro static production build completed successfully and generated the 404 page, Indonesian and English homepages, sitemap, and root route.
 - Vercel combined commit status for `162682e`: SUCCESS.
 - The one-time Prettier repair workflow was removed after it formatted the progress document. No temporary formatter workflow remains.
 - Repository remains on the sole `main` branch.
@@ -2797,8 +2794,7 @@ Run the complete quality gate. Fix all failures before marking Phase 4.1 VERIFIE
 **Artifacts verified**
 
 - `src/physics/constants/physical-constants.ts`
-- `src/physics/units/si-units.ts`
-- `tests/unit/physics/physical-constants.test.ts`
+- `src/physics/units/si-units.ts`- `tests/unit/physics/physical-constants.test.ts`
 - `tests/unit/physics/si-units.test.ts`
 - `docs/physics/PHYSICAL_CONSTANTS_AND_SI_UNITS.md`
 
@@ -3321,3 +3317,24 @@ Proceed to Phase 5.1 — implement the Simulation Runtime lifecycle.
 
 Run the complete quality gate. Fix any failure before marking Phase 5.1 VERIFIED or proceeding
 to Phase 5.2.
+
+
+### 2026-12-03 — Phase 5.1 type-import correction
+
+**Status:** FIX APPLIED — automated validation pending
+
+**Finding**
+
+- The first CI run stopped at Astro diagnostics because the runtime controller imported
+  `ConstantAccelerationInputIssue` from the solver contract module, although the type is owned
+  by the input-validator module.
+
+**Correction**
+
+- Updated the type-only import to reference
+  `validate-constant-acceleration-input.ts`.
+- No runtime behavior or public controller contract changed.
+
+**Validation**
+
+- Pending a fresh Astro diagnostics, lint, format, unit-test, production-build, and browser run.

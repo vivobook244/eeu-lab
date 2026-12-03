@@ -1,8 +1,8 @@
 import type {
-  ConstantAccelerationInputIssue,
   ConstantAccelerationOutputIssue,
   ConstantAccelerationState,
 } from "../../physics/models/mechanics/constant-acceleration-contract";
+import type { ConstantAccelerationInputIssue } from "../../physics/models/mechanics/validate-constant-acceleration-input";
 import { constantAccelerationSolver } from "../../physics/models/mechanics/constant-acceleration-solver";
 import { validateConstantAccelerationInput } from "../../physics/models/mechanics/validate-constant-acceleration-input";
 import { createFixedStepSnapshot } from "./fixed-step-snapshot";
