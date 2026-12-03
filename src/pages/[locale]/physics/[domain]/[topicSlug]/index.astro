@@ -1,0 +1,121 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteFooter from "@/components/astro/site/SiteFooter.astro";
+import SiteHeader from "@/components/astro/site/SiteHeader.astro";
+import { locales, type Locale } from "@/i18n/config";
+import { homeMessages, topicDetailMessages } from "@/i18n/messages";
+
+export async function getStaticPaths() {
+  const topics = await getCollection("topics", ({ data }) => data.status === "published");
+  const eligibleTopics = [];
+
+  for (const topic of topics) {
+    const lab = await getEntry(topic.data.lab);
+
+    if (
+      !lab ||
+      lab.data.status !== "published" ||
+      lab.data.locale !== topic.data.locale
+    ) {
+      continue;
+    }
+
+    eligibleTopics.push(topic);
+  }
+
+  return eligibleTopics.map((topic) => {
+    const locale = topic.data.locale;
+    const translation = eligibleTopics.find(
+      (candidate) =>
+        candidate.data.translationKey === topic.data.translationKey &&
+        candidate.data.locale !== locale,
+    );
+
+    return {
+      params: {
+        locale,
+        domain: topic.data.domain,
+        topicSlug: topic.data.slug,
+      },
+      props: {
+        topic,
+        alternateSlug: translation?.data.slug,
+        alternateDomain: translation?.data.domain,
+      },
+    };
+  });
+}
+
+interface Props {
+  topic: Awaited<ReturnType<typeof getCollection<"topics">>>[number];
+  alternateSlug?: string;
+  alternateDomain?: string;
+}
+
+const { topic, alternateSlug, alternateDomain } = Astro.props as Props;
+const locale = topic.data.locale as Locale;
+const messages = topicDetailMessages[locale];
+const navigationMessages = homeMessages[locale].navigation;
+const footerMessages = homeMessages[locale].footer;
+const { Content } = await render(topic);
+const canonicalUrl = new URL(
+  getRelativeLocaleUrl(locale, `physics/${topic.data.domain}/${topic.data.slug}`),
+  Astro.site,
+).toString();
+const alternateUrls =
+  alternateSlug && alternateDomain
+    ? {
+        [locale]: canonicalUrl,
+        [locale === "id" ? "en" : "id"]: new URL(
+          getRelativeLocaleUrl(
+            locale === "id" ? "en" : "id",
+            `physics/${alternateDomain}/${alternateSlug}`,
+          ),
+          Astro.site,
+        ).toString(),
+      }
+    : undefined;
+---
+
+<BaseLayout
+  title={`${topic.data.title} — EEU LAB`}
+  description={topic.data.description}
+  lang={locale}
+  canonicalUrl={canonicalUrl}
+  alternateUrls={alternateUrls as Record<"id" | "en", string> | undefined}
+>
+  <div id="top" class="relative isolate min-h-screen">
+    <SiteHeader locale={locale} messages={navigationMessages} />
+    <main class="layout-container layout-section">
+      <nav class="topic-breadcrumb" aria-label={messages.breadcrumbLabel}>
+        <a href={getRelativeLocaleUrl(locale)}>{messages.homeLabel}</a>
+        <span aria-hidden="true">/</span>
+        <a href={getRelativeLocaleUrl(locale, "labs")}>{messages.laboratoriesLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{topic.data.title}</span>
+      </nav>
+
+      <article class="topic-article">
+        <header class="topic-header">
+          <p class="topic-eyebrow">{messages.topicEyebrow}</p>
+          <h1>{topic.data.title}</h1>
+          <p class="topic-description">{topic.data.description}</p>
+        </header>
+
+        <section class="topic-objectives" aria-labelledby="topic-objectives-title">
+          <h2 id="topic-objectives-title">{messages.objectivesTitle}</h2>
+          <ul>
+            {topic.data.learningObjectives.map((objective) => <li>{objective}</li>)}
+          </ul>
+        </section>
+
+        <div class="topic-content">
+          <Content />
+        </div>
+      </article>
+    </main>
+    <SiteFooter locale={locale} messages={footerMessages} />
+  </div>
+</BaseLayout>
