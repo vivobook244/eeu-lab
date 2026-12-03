@@ -50,7 +50,7 @@ Rules:
 - Component responsibilities and permitted UI dependency directions are detailed in [COMPONENT_BOUNDARIES.md](./COMPONENT_BOUNDARIES.md).
 - Physics Domain must not import Astro, React, DOM, Canvas, SVG, chart libraries, or browser APIs.
 - Simulation Runtime may call Physics Domain and publish serializable snapshots for the UI.
-- Runtime lifecycle transitions and controller semantics are defined in [SIMULATION_LIFECYCLE.md](./SIMULATION_LIFECYCLE.md).
+- Runtime lifecycle transitions and controller semantics are defined in [SIMULATION_RUNTIME_LIFECYCLE.md](./SIMULATION_RUNTIME_LIFECYCLE.md).
 - Visualization reads simulation snapshots; it must not calculate the scientific model.
 - React components own user interaction and presentation state, not the underlying physics equations.
 - Client state ownership, URL configuration validation, and Runtime-to-React subscription rules are specified in [CLIENT_STATE_STRATEGY.md](./CLIENT_STATE_STRATEGY.md).

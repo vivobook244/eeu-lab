@@ -68,7 +68,7 @@ Only state that is useful to share, bookmark, or restore through navigation belo
 - A simulation island creates or receives its Runtime controller at a clear ownership boundary and disposes it when the island is removed.
 - Subscribe/unsubscribe operations and browser scheduling resources must be paired and cleaned up.
 - Starting twice must not create duplicate loops; pausing and disposal must be idempotent.
-- The lifecycle state machine and controller transitions are defined in [SIMULATION_LIFECYCLE.md](./SIMULATION_LIFECYCLE.md).
+- The lifecycle state machine and controller transitions are defined in [SIMULATION_RUNTIME_LIFECYCLE.md](./SIMULATION_RUNTIME_LIFECYCLE.md).
 - Reset restores the exact initial model state and clears derived measurements and graph history.
 - React effects must not become the numerical clock. Effects may connect/disconnect the adapter and synchronize external resources, with cleanup.
 - Runtime behavior must remain testable with injected or controlled schedulers/clocks; tests must not depend on arbitrary sleeps.

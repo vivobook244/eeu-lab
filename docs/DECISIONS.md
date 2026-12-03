@@ -221,14 +221,7 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Use (x(t)=x_0+v_0t+\frac{1}{2}at^2), (v(t)=v_0+at), and constant (a). Require validated SI inputs, preserve signed values, avoid internal rounding, and return explicit issues when any output becomes non-finite. Uniform linear motion is the special case (a=0). Do not inject standard gravity automatically.
 - Rationale: Establish a scientifically documented and independently testable baseline solver before runtime integration.
 
-### DEC-036 — Framework-agnostic simulation lifecycle controller
-
-- Date: 2026-12-03
-- Decision: Implement lifecycle as a small state machine and observable controller in the Simulation Runtime.
-- Rule: Lifecycle states are `idle`, `running`, `paused`, and terminal `disposed`. `start` starts or resumes, `pause` pauses, `reset` returns to idle, and `dispose` is terminal. Repeated commands are idempotent. The controller owns no clock, solver, scheduler, React state, or rendering resources.
-- Rationale: Give the Simulation Runtime one authoritative lifecycle owner before adding fixed-step scheduling and model state.
-
-### DEC-036 — Framework-independent simulation lifecycle controller
+### DEC-036 — Model-specific simulation runtime lifecycle controller
 
 - Date: 2026-12-03
 - Decision: Implement the first Simulation Runtime controller as a model-specific, framework-independent state machine.

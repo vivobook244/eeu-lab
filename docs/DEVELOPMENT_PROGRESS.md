@@ -7,14 +7,14 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 5 — Simulation Runtime and Rendering (in progress)
-- Current subphase: 5.1 — Implement simulation lifecycle (start, pause, reset) (IMPLEMENTED; automated validation pending)
+- Current subphase: 5.2 — Implement fixed-step update loop where appropriate (NOT STARTED)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `e079f42c70d2e29de12b61611b2c16e81267c08e`
-- Latest implementation commit: `c4fdf7ce5b7af32002fc4ca61930a663478dbaeb`
-- Next planned work: Validate Phase 4.1, then proceed to Phase 4.2 typed quantities and parameter contracts. Retain Phase 3.4 and Phase 3.6 visual/content acceptance items as pending.
+- Latest phase artifact commit: `4e65a37eac6235ce1e8fc01388702e4e3d7547be`
+- Latest implementation commit: `5856be4449ed3ad4030f42da701ac5ed257e00cd`
+- Next planned work: Implement Phase 5.2 fixed-step update loop. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 
 ## Status definitions
 
@@ -129,8 +129,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - **4.8 — Add unit tests for domain calculations** — VERIFIED: Analytical constant-acceleration
   solver and reference tests; GitHub Actions run `47077563904` passed Astro diagnostics, ESLint,
   Prettier, 31/31 Vitest tests, production build, and 48/48 Playwright. Vercel build was rate-limited.
-- **5.1 — Implement simulation lifecycle** — IMPLEMENTED: Framework-agnostic lifecycle reducer and
-  observable controller with idempotent start/pause/reset/dispose transitions; validation pending.
+- **5.1 — Implement simulation lifecycle** — VERIFIED: Model-specific constant-acceleration runtime
+  controller validates initial parameters and fixed delta, initializes the solver at t=0, and
+  publishes frozen snapshots; GitHub Actions run `47078814444` passed Astro diagnostics, ESLint,
+  Prettier, 42/42 Vitest tests, production build, and 48/48 desktop/mobile Playwright tests.
+  Vercel build was rate-limited.
+- **5.2 — Implement fixed-step update loop** — NOT STARTED.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3338,3 +3342,36 @@ to Phase 5.2.
 **Validation**
 
 - Pending a fresh Astro diagnostics, lint, format, unit-test, production-build, and browser run.
+
+### 2026-12-03 — Phase 5.1 runtime controller consolidation and verification
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.1 — Implement simulation lifecycle  
+**Status:** VERIFIED
+
+**Consolidation**
+
+- The initial generic lifecycle reducer/controller was superseded by the model-specific constant-acceleration runtime controller.
+- Removed the duplicate generic controller, its tests, and its duplicate architecture document so one controller owns the authoritative lifecycle and solver snapshot.
+- The model-specific controller validates initial SI parameters and fixed delta, evaluates the initial solver state at (t=0), and publishes frozen snapshots.
+- No browser scheduler or fixed-step advancement is introduced in this subphase; those remain Phase 5.2 responsibilities.
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47078814444](https://github.com/vivobook244/eeu-lab/actions/runs/47078814444): SUCCESS for validation commit `5856be4449ed3ad4030f42da701ac5ed257e00cd`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 11 test files, 42/42 unit tests passed.
+- Astro production build: PASS; 6 pages generated.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel reported `build-rate-limit`; the production build completed successfully in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/simulation/runtime/constant-acceleration-runtime.ts`
+- `tests/unit/simulation/constant-acceleration-runtime.test.ts`
+- `docs/architecture/SIMULATION_RUNTIME_LIFECYCLE.md`
+
+**Next**
+
+Proceed to Phase 5.2 — implement the fixed-step update loop.
