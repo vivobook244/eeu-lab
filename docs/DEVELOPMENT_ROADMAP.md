@@ -342,6 +342,12 @@ Exit criteria: core public-facing pages are navigable, responsive, and consisten
   - Expose stable quantity identifiers, not localized labels, chart colors, or renderer-specific options
   - Add a pure measurement-to-graph adapter and unit tests for values, units, ordering, and empty series
 - 4.8 Add unit tests for domain calculations
+  - Implement the analytical one-dimensional constant-acceleration evaluator using the documented kinematics equations
+  - Verify GLB as the zero-acceleration special case and GLBB with positive/negative acceleration
+  - Cover the initial-time state, signed direction, deterministic repeated evaluation, and invalid input boundary
+  - Detect non-finite solver outputs caused by numeric overflow and return explicit issues
+  - Record equations, SI units, assumptions, limitations, and analytical reference cases in a model specification
+  - Keep solver calculations pure and independent of simulation runtime, measurement, graph, and rendering
 
 Exit criteria: physics calculations are deterministic, independently testable, and separated from UI/rendering.
 

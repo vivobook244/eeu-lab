@@ -19,9 +19,31 @@ export interface ConstantAccelerationState {
   readonly accelerationMPerS2: AccelerationMPerS2;
 }
 
+export type ConstantAccelerationOutputField =
+  | "timeS"
+  | "positionM"
+  | "velocityMPerS"
+  | "accelerationMPerS2";
+
+export interface ConstantAccelerationOutputIssue {
+  readonly field: ConstantAccelerationOutputField;
+  readonly code: "non-finite-result";
+}
+
+export type ConstantAccelerationSolverResult =
+  | {
+      readonly valid: true;
+      readonly value: ConstantAccelerationState;
+    }
+  | {
+      readonly valid: false;
+      readonly issues: readonly ConstantAccelerationOutputIssue[];
+    };
+
 /**
  * Pure model contract. Implementations must not read wall-clock time or UI state.
+ * Callers must validate untrusted input before passing it to the solver.
  */
 export interface ConstantAccelerationSolver {
-  evaluateAt(input: ConstantAccelerationInput): ConstantAccelerationState;
+  evaluateAt(input: ConstantAccelerationInput): ConstantAccelerationSolverResult;
 }

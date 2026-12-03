@@ -214,6 +214,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Use simulation time in seconds as the shared x-axis basis. Position, velocity, and acceleration remain separate series with explicit unit symbols and unit-bearing point fields. Keep localized labels, colors, axis formatting, scales, and chart-library options in the Visualization/UI layers.
 - Rationale: Prevent incompatible physical quantities from being mixed on one unlabeled value axis and keep graph data independent of rendering technology.
 
+### DEC-035 — Analytical constant-acceleration solver
+
+- Date: 2026-12-03
+- Decision: Implement the first mechanics model as a pure analytical one-dimensional constant-acceleration evaluator.
+- Rule: Use (x(t)=x_0+v_0t+\frac{1}{2}at^2), (v(t)=v_0+at), and constant (a). Require validated SI inputs, preserve signed values, avoid internal rounding, and return explicit issues when any output becomes non-finite. Uniform linear motion is the special case (a=0). Do not inject standard gravity automatically.
+- Rationale: Establish a scientifically documented and independently testable baseline solver before runtime integration.
+
 ## Change history
 
 ### 2026-11-26

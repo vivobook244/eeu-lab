@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 4 — Physics Domain Core (in progress)
-- Current subphase: 4.7 — Define graph data contracts (IMPLEMENTED; automated validation pending)
+- Current subphase: 4.8 — Add unit tests for domain calculations (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -123,8 +123,9 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - **4.6 — Define measurement data contracts** — VERIFIED: Kinematics measurement sample/series
   contracts and state/time consistency factory; GitHub Actions run `47076256566` passed Astro
   diagnostics, ESLint, Prettier, 21/21 Vitest tests, production build, and 48/48 Playwright tests.
-- **4.7 — Define graph data contracts** — IMPLEMENTED: Unit-aware position/velocity/acceleration
-  series and a measurement-to-graph adapter added; validation pending.
+- **4.7 — Define graph data contracts** — VERIFIED: Unit-aware position/velocity/acceleration
+  series and measurement-to-graph adapter; GitHub Actions run `47076688275` passed Astro
+  diagnostics, ESLint, Prettier, 24/24 Vitest tests, production build, 48/48 Playwright, and Vercel.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3133,3 +3134,63 @@ Proceed to Phase 4.7 — define graph data contracts.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 4.7 VERIFIED or proceeding to Phase 4.8.
+
+### 2026-12-03 — Phase 4.7 graph data contracts verified
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.7 — Define graph data contracts  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47076688275](https://github.com/vivobook244/eeu-lab/actions/runs/47076688275): SUCCESS for validation commit `2e98913b17d57da2b28553a1087d420fb0e47a89`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 8 test files, 24/24 unit tests passed.
+- Astro production build: PASS; 6 pages generated.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel deployment status: SUCCESS for the same commit.
+
+**Artifacts verified**
+
+- `src/simulation/graph/kinematics-graph-data.ts`
+- `tests/unit/simulation/kinematics-graph-data.test.ts`
+- `docs/architecture/GRAPH_DATA_CONTRACTS.md`
+
+**Next**
+
+Proceed to Phase 4.8 — add unit tests for domain calculations.
+
+### 2026-12-03 — Phase 4.8 constant-acceleration solver and reference tests implemented
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.8 — Add unit tests for domain calculations  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Implemented the pure analytical one-dimensional constant-acceleration solver using the documented position and velocity equations.
+- Covered GLB as the zero-acceleration special case and GLBB with positive/negative acceleration.
+- Added reference cases for initial time, signed direction, deterministic evaluation, invalid-input rejection, and numeric overflow.
+- Updated the solver contract to return an explicit success/error result when computed state values are non-finite.
+- Added a scientific model specification with equations, SI units, assumptions, limitations, and analytical reference values.
+- Recorded DEC-035 and expanded the Phase 4.8 roadmap.
+
+**Artifacts**
+
+- `src/physics/models/mechanics/constant-acceleration-contract.ts`
+- `src/physics/models/mechanics/constant-acceleration-solver.ts`
+- `tests/unit/physics/constant-acceleration-solver.test.ts`
+- `docs/physics/CONSTANT_ACCELERATION_MODEL.md`
+- `docs/physics/SOLVER_INTERFACES_AND_MODEL_BOUNDARIES.md`
+- `docs/DECISIONS.md` — DEC-035
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and deployment status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 4.8 VERIFIED or proceeding to Phase 5.
