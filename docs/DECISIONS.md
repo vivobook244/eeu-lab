@@ -200,6 +200,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Step index starts at zero and must remain a non-negative safe integer. Fixed delta must be finite and positive. Compute elapsed time as `stepIndex * fixedDeltaTimeS`; reject invalid or overflowing inputs without coercion, clamping, or rounding. Wall-clock scheduling, rendering cadence, speed controls, pause/resume, and catch-up remain Runtime responsibilities.
 - Rationale: Make simulation time reproducible and independent of browser frame timing while keeping the numerical time contract small and testable.
 
+### DEC-033 — Simulation-time measurement samples
+
+- Date: 2026-12-03
+- Decision: Represent kinematics measurements as immutable, model-specific samples tied to the deterministic fixed-step time basis.
+- Rule: Each sample records the step index, elapsed simulation time, position, velocity, and acceleration with explicit SI units. Measurement series identify their source model and fixed delta. Reject non-finite state values and mismatched solver/snapshot time; preserve signed physical values. Do not attach wall-clock timestamps, localized labels, or graph-rendering details to measurement-domain data.
+- Rationale: Keep recorded measurements reproducible and traceable to the exact simulation state from which they were sampled.
+
 ## Change history
 
 ### 2026-11-26

@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 4 — Physics Domain Core (in progress)
-- Current subphase: 4.5 — Define deterministic simulation time-step behavior (IMPLEMENTED; automated validation pending)
+- Current subphase: 4.6 — Define measurement data contracts (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -116,8 +116,12 @@ This file is append-only in practice: add new dated entries and preserve earlier
   acceleration input/state/solver contracts and unknown-input validation; GitHub Actions run
   `47074872249` passed Astro diagnostics, ESLint, Prettier, 13/13 Vitest tests, production build,
   and 48/48 desktop/mobile Playwright tests.
-- **4.5 — Define deterministic simulation time-step behavior** — IMPLEMENTED: Immutable fixed-step
-  snapshots derive elapsed simulation time from a validated step index and fixed SI delta; validation pending.
+- **4.5 — Define deterministic simulation time-step behavior** — VERIFIED: Immutable fixed-step
+  snapshots derive elapsed time from a validated step index and fixed SI delta; GitHub Actions run
+  `47075585216` passed Astro diagnostics, ESLint, Prettier, 18/18 Vitest tests, production build,
+  and 48/48 desktop/mobile Playwright tests.
+- **4.6 — Define measurement data contracts** — IMPLEMENTED: Kinematics measurement sample/series
+  contracts and a state/time consistency factory added; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3010,3 +3014,61 @@ Proceed to Phase 4.5 — define deterministic simulation time-step behavior.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 4.5 VERIFIED or proceeding to Phase 4.6.
+
+### 2026-12-03 — Phase 4.5 deterministic simulation time-step behavior verified
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.5 — Define deterministic simulation time-step behavior  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47075585216](https://github.com/vivobook244/eeu-lab/actions/runs/47075585216): SUCCESS for validation commit `2726285bb67883501cd8445ba7908e5547a898bf`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 6 test files, 18/18 unit tests passed.
+- Astro production build: PASS; 6 pages generated.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel reported `build-rate-limit`; the production build completed successfully in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/simulation/runtime/fixed-step-snapshot.ts`
+- `tests/unit/simulation/fixed-step-snapshot.test.ts`
+- `docs/architecture/DETERMINISTIC_SIMULATION_TIME.md`
+
+**Next**
+
+Proceed to Phase 4.6 — define measurement data contracts.
+
+### 2026-12-03 — Phase 4.6 measurement data contracts implemented
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.6 — Define measurement data contracts  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Defined an immutable kinematics measurement sample with step index, simulation time, position, velocity, and acceleration.
+- Defined a model-specific measurement-series contract with source model and fixed SI time basis.
+- Added a pure sample factory that rejects non-finite state values and solver/snapshot time mismatches.
+- Preserved signed physical values and kept wall-clock timestamps, localization, and graph rendering outside measurement data.
+- Added unit tests for valid samples, signed values, time mismatch, and non-finite state output.
+- Recorded DEC-033 and expanded the Phase 4.6 roadmap.
+
+**Artifacts**
+
+- `src/simulation/measurement/kinematics-measurement.ts`
+- `tests/unit/simulation/kinematics-measurement.test.ts`
+- `docs/architecture/MEASUREMENT_DATA_CONTRACTS.md`
+- `docs/DECISIONS.md` — DEC-033
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and deployment status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 4.6 VERIFIED or proceeding to Phase 4.7.

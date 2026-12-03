@@ -329,6 +329,12 @@ Exit criteria: core public-facing pages are navigable, responsive, and consisten
   - Reject invalid or overflowing step inputs through a discriminated result; do not clamp or coerce
   - Keep render cadence, wall-clock scheduling, pause/resume, and catch-up policy in the later Runtime implementation phase
 - 4.6 Define measurement data contracts
+  - Define a model-specific kinematics measurement sample with explicit SI values and simulation step index
+  - Define a readonly measurement-series contract with source model and fixed time basis
+  - Add a pure sample factory that checks solver-state time alignment with the fixed-step snapshot
+  - Reject non-finite measurement values; preserve signed position, velocity, and acceleration
+  - Keep measurement time independent from wall-clock timestamps and keep localized labels out of domain data
+  - Add unit tests for sample consistency and invalid solver output
 - 4.7 Define graph data contracts
 - 4.8 Add unit tests for domain calculations
 
