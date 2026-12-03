@@ -4,6 +4,8 @@ test("Indonesian laboratory directory shows the empty state", async ({ page }) =
   await page.goto("/id/labs/");
 
   await expect(page).toHaveTitle("Laboratorium Fisika — EEU LAB");
+  await expect(page.locator("#top > header")).toBeVisible();
+  await expect(page.locator("#top > footer")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Laboratorium fisika");
   await expect(page.getByText("Laboratorium pertama sedang disiapkan")).toBeVisible();
   await expect(page.getByText("Laboratorium Mekanika", { exact: true })).toHaveCount(0);
@@ -14,6 +16,8 @@ test("English laboratory directory shows the empty state", async ({ page }) => {
   await page.goto("/en/labs/");
 
   await expect(page).toHaveTitle("Physics Laboratories — EEU LAB");
+  await expect(page.locator("#top > header")).toBeVisible();
+  await expect(page.locator("#top > footer")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Physics laboratories");
   await expect(page.getByText("The first laboratory is being prepared")).toBeVisible();
   await expect(page.getByText("Mechanics Lab", { exact: true })).toHaveCount(0);
