@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 4 — Physics Domain Core (in progress)
-- Current subphase: 4.3 — Implement mathematical utilities (IMPLEMENTED; automated validation pending)
+- Current subphase: 4.4 — Define solver interfaces and model boundaries (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -109,8 +109,11 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - **4.2 — Define typed quantities and parameter contracts** — VERIFIED: Semantic SI aliases and
   readonly constant-acceleration parameter contract added; GitHub Actions run `47073575260` passed
   Astro diagnostics, ESLint, Prettier, production build, and 48/48 desktop/mobile Playwright tests.
-- **4.3 — Implement mathematical utilities** — IMPLEMENTED: Pure scalar-square and degree/radian
-  conversion helpers added with deterministic unit tests; validation pending.
+- **4.3 — Implement mathematical utilities** — VERIFIED: Pure scalar-square and degree/radian
+  conversion helpers; GitHub Actions run `47074120377` passed Astro diagnostics, ESLint, Prettier,
+  9/9 Vitest tests, production build, and 48/48 desktop/mobile Playwright tests.
+- **4.4 — Define solver interfaces and model boundaries** — IMPLEMENTED: Model-specific constant-
+  acceleration input/state/solver contracts and explicit unknown-input validation added; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -2881,3 +2884,65 @@ Proceed to Phase 4.3 — implement mathematical utilities.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 4.3 VERIFIED or proceeding to Phase 4.4.
+
+### 2026-12-03 — Phase 4.3 mathematical utilities verified
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.3 — Implement mathematical utilities  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47074120377](https://github.com/vivobook244/eeu-lab/actions/runs/47074120377): SUCCESS for validation commit `78baf0bb5e1cb8eae1622e54c17115a2cba8e878`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 4 test files, 9/9 unit tests passed.
+- Astro production build: PASS; 6 pages generated.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel reported `build-rate-limit`; the same production build passed in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/physics/math/scalar.ts`
+- `src/physics/math/angles.ts`
+- `tests/unit/physics/scalar-math.test.ts`
+- `tests/unit/physics/angle-conversion.test.ts`
+- `docs/physics/MATHEMATICAL_UTILITIES.md`
+
+**Next**
+
+Proceed to Phase 4.4 — define solver interfaces and model boundaries.
+
+### 2026-12-03 — Phase 4.4 solver interfaces and model boundaries implemented
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.4 — Define solver interfaces and model boundaries  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Defined the constant-acceleration model input and output-state contracts using explicit SI field names.
+- Defined a model-specific `ConstantAccelerationSolver` interface with deterministic `evaluateAt` semantics; no wall-clock or renderer dependency.
+- Added a runtime validation boundary accepting `unknown` and returning a discriminated success/error result.
+- Rejected malformed objects, non-numeric values, non-finite values, and negative elapsed time without clamping or coercion.
+- Preserved signed position, velocity, and acceleration; no arbitrary upper/lower magnitude limits were introduced.
+- Deferred time-step/lifecycle semantics to Phase 4.5 and solver equations/reference tests to Phase 4.8.
+- Recorded DEC-031 and expanded the Phase 4.4 roadmap.
+
+**Artifacts**
+
+- `src/physics/models/mechanics/constant-acceleration-contract.ts`
+- `src/physics/models/mechanics/validate-constant-acceleration-input.ts`
+- `tests/unit/physics/constant-acceleration-validation.test.ts`
+- `docs/physics/SOLVER_INTERFACES_AND_MODEL_BOUNDARIES.md`
+- `docs/DECISIONS.md` — DEC-031
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and deployment status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 4.4 VERIFIED or proceeding to Phase 4.5.

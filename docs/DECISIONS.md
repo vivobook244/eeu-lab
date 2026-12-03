@@ -186,6 +186,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Provide scalar squaring and explicit degree/radian conversion only when useful to the mechanics domain. Angle conversion must preserve sign and full rotations; do not silently normalize, clamp, or round values. Keep UI interpolation, formatting, and runtime scheduling outside Physics Domain.
 - Rationale: Reuse simple mathematical operations without creating a premature general-purpose math framework.
 
+### DEC-031 — Model-specific solver contracts and explicit input validation
+
+- Date: 2026-12-03
+- Decision: Define the first solver boundary around the concrete one-dimensional constant-acceleration model instead of introducing a generic solver framework.
+- Rule: The model input, state, and solver interface use explicit SI field names. Untrusted input is accepted as `unknown` at the validation boundary and returns a discriminated success/error result. Reject malformed, non-numeric, non-finite, and negative elapsed-time input; preserve signed position, velocity, and acceleration. Keep evaluation deterministic and separate from runtime stepping.
+- Rationale: Make the scientific model boundary enforceable and testable before the solver is integrated into the Simulation Runtime.
+
 ## Change history
 
 ### 2026-11-26

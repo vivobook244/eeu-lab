@@ -316,6 +316,12 @@ Exit criteria: core public-facing pages are navigable, responsive, and consisten
   - Document units, output semantics, and numerical behavior for each helper
   - Add deterministic unit tests for ordinary, negative, fractional, and round-trip cases
 - 4.4 Define solver interfaces and model boundaries
+  - Define model-specific input, output-state, and solver interfaces for one-dimensional constant acceleration
+  - Add an explicit validation boundary that accepts unknown input and returns a discriminated success/error result
+  - Reject malformed input, non-numeric/non-finite values, and negative elapsed time without coercion or clamping
+  - Preserve signed position, velocity, and acceleration; do not invent arbitrary physical magnitude limits
+  - Keep solver evaluation pure and independent of wall-clock time, UI, and rendering
+  - Defer stepping/lifecycle semantics to Phase 4.5 and solver equations/reference tests to Phase 4.8
 - 4.5 Define deterministic simulation time-step behavior
 - 4.6 Define measurement data contracts
 - 4.7 Define graph data contracts
