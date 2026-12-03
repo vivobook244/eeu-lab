@@ -13,7 +13,7 @@ The initial mechanics domain uses the aliases in `src/physics/units/quantities.t
 | `LengthM`            | metre (m)                       |
 | `MassKg`             | kilogram (kg)                   |
 | `TimeS`              | second (s)                      |
-| `VelocityMPerS`       | metre per second (m/s)          |
+| `VelocityMPerS`      | metre per second (m/s)          |
 | `AccelerationMPerS2` | metre per second squared (m/s²) |
 
 These aliases are plain TypeScript `number` aliases. They communicate the expected physical unit to developers but do not create nominally distinct types and cannot, by themselves, prevent every unit-mixing error. Domain property names must therefore retain explicit unit suffixes.
@@ -24,11 +24,11 @@ Branded types and generic dimensional-analysis frameworks remain deferred until 
 
 `ConstantAccelerationParameters` defines the initial values for one-dimensional motion under constant acceleration:
 
-| Field                 | Quantity              | Unit |
-| --------------------- | --------------------- | ---- |
-| `initialPositionM`    | Initial position      | m    |
+| Field                  | Quantity              | Unit |
+| ---------------------- | --------------------- | ---- |
+| `initialPositionM`     | Initial position      | m    |
 | `initialVelocityMPerS` | Initial velocity      | m/s  |
-| `accelerationMPerS2`  | Constant acceleration | m/s² |
+| `accelerationMPerS2`   | Constant acceleration | m/s² |
 
 The contract supports uniform linear motion as the special case where acceleration is zero. Position, velocity, and acceleration are signed values; their signs are interpreted relative to the model's chosen one-dimensional coordinate direction.
 
