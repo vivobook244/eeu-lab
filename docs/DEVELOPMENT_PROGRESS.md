@@ -2420,7 +2420,6 @@ Create a localized, statically generated laboratory directory that helps learner
 
 Implement the route and localized directory presentation, then run the full quality gate and desktop/mobile Playwright workflow.
 
-
 ### 2026-12-03 — Phase 3.5 laboratory directory verified
 
 **Phase:** 3 — UI/UX Foundation  
