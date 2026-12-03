@@ -24,6 +24,7 @@ general component library.
 ## 3. Adoption
 
 Use the shared frame from:
+
 - Localized homepage composition.
 - Localized laboratory directory.
 - Localized physics topic detail route.
