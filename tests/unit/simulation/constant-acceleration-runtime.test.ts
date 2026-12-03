@@ -320,9 +320,7 @@ describe("createConstantAccelerationRuntimeController", () => {
       ],
     });
 
-    expect(
-      createConstantAccelerationRuntimeController(defaultParameters, 1 / 60, 0),
-    ).toEqual({
+    expect(createConstantAccelerationRuntimeController(defaultParameters, 1 / 60, 0)).toEqual({
       valid: false,
       issues: [
         {

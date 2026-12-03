@@ -62,10 +62,7 @@ export function advanceFixedStepLoop(
   configuration: FixedStepLoopConfiguration,
 ): FixedStepLoopAdvanceResult {
   const issues: FixedStepLoopIssue[] = [];
-  const stepValidation = createFixedStepSnapshot(
-    state.stepIndex,
-    configuration.fixedDeltaTimeS,
-  );
+  const stepValidation = createFixedStepSnapshot(state.stepIndex, configuration.fixedDeltaTimeS);
 
   if (!stepValidation.valid) {
     issues.push(...stepValidation.issues);
@@ -116,10 +113,7 @@ export function advanceFixedStepLoop(
   const stepsToRun =
     availableStepRatio >= maxCatchUpSteps
       ? maxCatchUpSteps
-      : Math.floor(
-          availableStepRatio +
-            Number.EPSILON * Math.max(1, availableStepRatio) * 8,
-        );
+      : Math.floor(availableStepRatio + Number.EPSILON * Math.max(1, availableStepRatio) * 8);
   const nextStepIndex = state.stepIndex + stepsToRun;
 
   if (!Number.isSafeInteger(nextStepIndex)) {
@@ -129,10 +123,7 @@ export function advanceFixedStepLoop(
     };
   }
 
-  const finalStepValidation = createFixedStepSnapshot(
-    nextStepIndex,
-    configuration.fixedDeltaTimeS,
-  );
+  const finalStepValidation = createFixedStepSnapshot(nextStepIndex, configuration.fixedDeltaTimeS);
 
   if (!finalStepValidation.valid) {
     return { valid: false, issues: finalStepValidation.issues };
@@ -148,8 +139,7 @@ export function advanceFixedStepLoop(
   }
 
   let nextAccumulatorS = accumulatedTimeS - consumedTimeS;
-  const toleranceS =
-    configuration.fixedDeltaTimeS * Number.EPSILON * Math.max(1, stepsToRun) * 8;
+  const toleranceS = configuration.fixedDeltaTimeS * Number.EPSILON * Math.max(1, stepsToRun) * 8;
 
   if (Math.abs(nextAccumulatorS) <= toleranceS) {
     nextAccumulatorS = 0;

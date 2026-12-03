@@ -100,20 +100,12 @@ describe("advanceFixedStepLoop", () => {
   });
 
   it("rejects invalid frame deltas, accumulator state, and catch-up configuration", () => {
-    expect(
-      advanceFixedStepLoop(INITIAL_FIXED_STEP_LOOP_STATE, -0.1, configuration),
-    ).toEqual({
+    expect(advanceFixedStepLoop(INITIAL_FIXED_STEP_LOOP_STATE, -0.1, configuration)).toEqual({
       valid: false,
       issues: [{ field: "frameDeltaTimeS", code: "negative" }],
     });
 
-    expect(
-      advanceFixedStepLoop(
-        { stepIndex: 0, accumulatorS: -1 },
-        0,
-        configuration,
-      ),
-    ).toEqual({
+    expect(advanceFixedStepLoop({ stepIndex: 0, accumulatorS: -1 }, 0, configuration)).toEqual({
       valid: false,
       issues: [{ field: "accumulatorS", code: "negative" }],
     });
@@ -152,11 +144,10 @@ describe("advanceFixedStepLoop", () => {
     });
 
     expect(
-      advanceFixedStepLoop(
-        { stepIndex: Number.MAX_SAFE_INTEGER, accumulatorS: 0 },
-        0,
-        { fixedDeltaTimeS: Number.MAX_VALUE, maxCatchUpSteps: 8 },
-      ),
+      advanceFixedStepLoop({ stepIndex: Number.MAX_SAFE_INTEGER, accumulatorS: 0 }, 0, {
+        fixedDeltaTimeS: Number.MAX_VALUE,
+        maxCatchUpSteps: 8,
+      }),
     ).toEqual({
       valid: false,
       issues: [{ field: "elapsedTimeS", code: "overflow" }],

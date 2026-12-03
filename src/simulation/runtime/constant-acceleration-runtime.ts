@@ -166,11 +166,7 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
       };
     }
 
-    const advance = advanceFixedStepLoop(
-      this.loopState,
-      frameDeltaTimeS,
-      this.loopConfiguration,
-    );
+    const advance = advanceFixedStepLoop(this.loopState, frameDeltaTimeS, this.loopConfiguration);
 
     if (!advance.valid) {
       return {
