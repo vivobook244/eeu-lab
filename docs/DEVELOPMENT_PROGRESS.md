@@ -2647,3 +2647,22 @@ Run the complete production and browser validation workflow; fix any regression 
 **Validation**
 
 - Pending rerun of Astro diagnostics, ESLint, Prettier, production build, desktop/mobile Playwright, and Vercel deployment for the correction commit.
+
+### 2026-12-03 — Phase 3.8 responsive landmark assertion correction
+
+**Status:** TEST FIX APPLIED — automated validation pending
+
+**Finding**
+
+- The responsive check initially counted every semantic `header`, `main`, and `footer` element.
+- The laboratory directory correctly uses a nested `header` for its page introduction, while the standalone 404 page intentionally has no shared site shell. The test's fixed count of three was therefore invalid.
+
+**Correction**
+
+- Restrict the geometry check to top-level site-frame landmarks and the standalone 404 page's main landmark.
+- Assert the expected landmark count per route while retaining viewport-boundary checks for every selected landmark.
+- The 320px English-header overflow correction remains in place.
+
+**Validation**
+
+- Pending complete production and desktop/mobile browser validation for the next commit.

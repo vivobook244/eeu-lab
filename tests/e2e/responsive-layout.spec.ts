@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  { path: "/id/", status: 200 },
-  { path: "/en/", status: 200 },
-  { path: "/id/labs/", status: 200 },
-  { path: "/en/labs/", status: 200 },
-  { path: "/id/this-route-does-not-exist/", status: 404 },
-  { path: "/en/this-route-does-not-exist/", status: 404 },
+  { path: "/id/", status: 200, landmarks: 3 },
+  { path: "/en/", status: 200, landmarks: 3 },
+  { path: "/id/labs/", status: 200, landmarks: 3 },
+  { path: "/en/labs/", status: 200, landmarks: 3 },
+  { path: "/id/this-route-does-not-exist/", status: 404, landmarks: 1 },
+  { path: "/en/this-route-does-not-exist/", status: 404, landmarks: 1 },
 ] as const;
 
 const viewportWidths = [320, 360, 390, 420, 640, 768, 1024, 1440] as const;
@@ -22,7 +22,7 @@ test("localized public pages remain within the viewport across responsive widths
       expect(response?.status(), `${route.path} at ${width}px`).toBe(route.status);
 
       const layout = await page.evaluate(() => {
-        const regions = Array.from(document.querySelectorAll("header, main, footer")).map(
+        const regions = Array.from(document.querySelectorAll("#top > header, #top > main, #top > footer, body > main")).map(
           (element) => {
             const rect = element.getBoundingClientRect();
             return { left: rect.left, right: rect.right };
@@ -39,7 +39,7 @@ test("localized public pages remain within the viewport across responsive widths
       expect(layout.documentWidth, `${route.path} overflows at ${width}px`).toBeLessThanOrEqual(
         layout.viewportWidth,
       );
-      expect(layout.regions.length, `${route.path} is missing a page landmark`).toBe(3);
+      expect(layout.regions.length, `${route.path} has an unexpected top-level landmark count`).toBe(route.landmarks);
 
       for (const region of layout.regions) {
         expect(
