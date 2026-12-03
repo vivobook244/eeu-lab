@@ -2535,7 +2535,6 @@ Proceed to Phase 3.6 — Build topic detail page structure, while retaining the 
 
 Proceed to Phase 3.7 — Build reusable UI components. Keep Phase 3.6 IMPLEMENTED until a published topic can receive project-owner desktop/mobile visual review.
 
-
 ### 2026-12-03 — Phase 3.7 shared Astro site frame implemented
 
 **Phase:** 3 — UI/UX Foundation  
@@ -2580,4 +2579,3 @@ Proceed to Phase 3.7 — Build reusable UI components. Keep Phase 3.6 IMPLEMENTE
 
 Run the full production quality gate and desktop/mobile browser workflow. Fix any failure before
 marking Phase 3.7 VERIFIED.
-
