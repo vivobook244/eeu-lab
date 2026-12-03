@@ -4,16 +4,16 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 ## Current snapshot
 
-- Last updated: 2026-12-02
+- Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 3 — UI/UX Foundation (in progress)
-- Current subphase: 3.5 — Build laboratory directory (IN PROGRESS); Phase 3.4 homepage remains IMPLEMENTED pending owner visual review
+- Current subphase: 3.5 — Build laboratory directory (VERIFIED); Phase 3.4 homepage remains IMPLEMENTED pending owner visual review
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `b24423183becebdf12cdc22e698b7844b1b631bc`
-- Latest implementation validation commit: `8cad696319d42e796056ed2b1993484f939746a1`
-- Next planned work: Implement the localized laboratory directory using published content only; retain Phase 3.4 manual visual review as a pending verification item.
+- Latest phase artifact commit: `d502e3f15a6f1c76f9497694b1de5ed370125121`
+- Latest implementation validation commit: `d502e3f15a6f1c76f9497694b1de5ed370125121`
+- Next planned work: Phase 3.6 — Build topic detail page structure; retain Phase 3.4 manual homepage visual review as a pending verification item.
 
 ## Status definitions
 
@@ -50,6 +50,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 3.1 | Define brand tokens, colors, and typography | VERIFIED | Astro diagnostics 0/0/0; ESLint and Prettier passed; Vitest runner exited 0 (no test files yet); Astro static build completed; Vercel deployment for cleanup commit `8088161` succeeded. |
 | 3.2 | Build responsive layout primitives | VERIFIED | GitHub Actions Playwright desktop/mobile job passed on `5e5be43`; Vercel deployment status SUCCESS; production build and browser smoke tests passed. |
 | 3.3 | Build navigation and site shell | VERIFIED | GitHub Actions run `46837014437`: production build passed and Playwright desktop/mobile passed 32/32; Vercel status SUCCESS for `60795b3`; project owner confirmed manual desktop/mobile, locale, and deployment checks. |
+| 3.4 | Build homepage | IMPLEMENTED | GitHub Actions run `46846278579`: Playwright 32/32 and production build passed; Vercel status SUCCESS; awaiting owner visual review on desktop/mobile. |
+| 3.5 | Build laboratory directory | VERIFIED | Commit `d502e3f`; GitHub Actions run `47050282287` passed production build and desktop/mobile Playwright (40/40); Vercel status SUCCESS. |
 | 2.0–11.0 | Remaining development phases | NOT STARTED | See DEVELOPMENT_ROADMAP.md. |
 
 ---
@@ -2417,3 +2419,31 @@ Create a localized, statically generated laboratory directory that helps learner
 **Next**
 
 Implement the route and localized directory presentation, then run the full quality gate and desktop/mobile Playwright workflow.
+
+
+### 2026-12-03 — Phase 3.5 laboratory directory verified
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.5 — Build laboratory directory  
+**Status:** VERIFIED
+
+**Implementation**
+- Added localized static laboratory directory routes at `/id/labs/` and `/en/labs/`.
+- Directory output is sourced from the Astro `labs` collection and includes only published records matching the active locale.
+- Added localized empty states; no draft laboratory is presented as available.
+- Integrated laboratory destinations into the shared desktop and mobile navigation.
+- Added architecture documentation and recorded the publication rule in the decision log.
+
+**Validation evidence**
+- Final implementation/test commit: `d502e3f15a6f1c76f9497694b1de5ed370125121`.
+- GitHub Actions Browser E2E run `47050282287`: SUCCESS.
+- Production validation/build step: SUCCESS; Astro diagnostics, ESLint, Prettier, Vitest runner, and static Astro build completed.
+- Playwright desktop/mobile: 40/40 passed, including localized directory rendering, navigation destinations, and mobile overflow checks.
+- Vercel combined status for the exact commit: SUCCESS.
+
+**Known limitation**
+- Vitest currently reports no unit-test files. This is expected before the Physics Domain implementation in Phase 4 and does not represent physics-model validation.
+- Phase 3.4 homepage remains IMPLEMENTED pending project-owner visual review on desktop and mobile.
+
+**Next**
+Proceed to Phase 3.6 — Build topic detail page structure, while retaining the Phase 3.4 visual review as a separate pending acceptance item.
