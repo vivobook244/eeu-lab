@@ -178,8 +178,8 @@ export function createCoordinateMapper2D(input: unknown): CoordinateMapperCreati
     originXPx: originXPx as number,
     originYPx: originYPx as number,
     pixelsPerMeter: pixelsPerMeter as number,
-    positiveXDirection,
-    positiveYDirection,
+    positiveXDirection: positiveXDirection as "left" | "right",
+    positiveYDirection: positiveYDirection as "up" | "down",
   });
 
   const xSign = mapping.positiveXDirection === "right" ? 1 : -1;

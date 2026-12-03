@@ -235,6 +235,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Consume only whole fixed steps, derive each simulation time from the integer step index, default to 8 catch-up steps per frame with a hard maximum of 240, and retain excess backlog rather than dropping simulation time. Use a small relative floating-point tolerance only at the step-boundary comparison. The Runtime computes all requested states before publishing one new snapshot; on any solver failure, it publishes no partial advancement. Browser scheduling remains outside the accumulator.
 - Rationale: Bound per-frame work, preserve deterministic simulation progress, and prevent partially committed state when a frame contains multiple solver steps.
 
+### DEC-038 — Explicit 2D world-to-screen coordinate mapping
+
+- Date: 2026-12-03
+- Decision: Keep the 2D coordinate mapper in the Visualization layer as a pure, immutable transform.
+- Rule: World points use meters and screen points use pixels. The mapping stores an explicit screen origin, one positive uniform pixels-per-meter scale, and explicit positive-axis directions. Provide reversible world-to-screen and screen-to-world functions, preserve signed values without rounding, and reject malformed/non-finite input or transformed overflow. Viewport fitting, pan/zoom, resize, and rendering remain separate responsibilities.
+- Rationale: Keep coordinate conversion deterministic and testable without coupling it to the physics solver, viewport lifecycle, Canvas, SVG, or React.
+
 ## Change history
 
 ### 2026-11-26

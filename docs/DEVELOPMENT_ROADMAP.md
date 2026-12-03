@@ -371,6 +371,13 @@ Exit criteria: physics calculations are deterministic, independently testable, a
   - Ensure idle/paused states do not accumulate frame time and reset clears step index plus backlog
   - Add deterministic tests for partial frames, multi-step frames, backlog, pause/reset, invalid deltas, and overflow
 - 5.3 Implement 2D coordinate and scale mapping
+  - Add an immutable Visualization-layer mapper with explicit screen origin and uniform pixels-per-meter
+  - Keep world coordinates in meters and screen coordinates in CSS pixels
+  - Make positive X/Y directions explicit rather than assuming an axis orientation
+  - Implement reversible world-to-screen and screen-to-world mapping without coordinate rounding
+  - Reject malformed points, invalid origins/scales/directions, and non-finite transformed results
+  - Defer viewport fitting, pan/zoom, and responsive resize behavior to their dedicated later phases
+  - Add deterministic tests for axis directions, signed values, round trips, validation, and overflow
 - 5.4 Implement Canvas/SVG rendering foundation
 - 5.5 Implement object and vector rendering primitives
 - 5.6 Synchronize runtime state with rendering

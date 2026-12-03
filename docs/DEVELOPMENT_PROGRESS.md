@@ -697,8 +697,7 @@ Make TypeScript diagnostics an explicit deployment quality gate before the Astro
 **Validation**
 
 - Package compatibility and current versions reviewed against npm package metadata and Astro diagnostics documentation.
-- GitHub read-back and repository branch policy: pending final post-change inspection.
-- `astro check`: NOT RUN in this session; will run automatically as the first step of the Vercel build.
+- GitHub read-back and repository branch policy: pending final post-change inspection.- `astro check`: NOT RUN in this session; will run automatically as the first step of the Vercel build.
 - Vercel production build: NOT RUN yet.
 - Phase remains IMPLEMENTED until Vercel logs show a clean diagnostics run and successful production build.
 
@@ -1397,8 +1396,7 @@ Proceed to Phase 2 — Application Architecture, beginning with 2.1 Establish ap
 
 **Implementation**
 
-- Added `src/layouts/BaseLayout.astro` with typed `title`, `description`, and `lang` props (`id` or `en`).
-- Centralized the HTML document shell, language attribute, charset, viewport, description metadata, theme color, document title, body theme classes, and global stylesheet import.
+- Added `src/layouts/BaseLayout.astro` with typed `title`, `description`, and `lang` props (`id` or `en`).- Centralized the HTML document shell, language attribute, charset, viewport, description metadata, theme color, document title, body theme classes, and global stylesheet import.
 - Refactored `src/pages/index.astro` to use `BaseLayout` while retaining its existing content, responsive markup, and React island.
 - Kept the layout server-rendered; no additional React hydration or client-side state was introduced.
 
@@ -2097,7 +2095,6 @@ Check the latest GitHub Actions and Vercel status for the Phase 2.8 documentatio
 **Phase:** 2 — Application Architecture  
 **Subphase:** 2.8 — Establish client state strategy  
 **Status:** VERIFIED
-
 **Validation evidence**
 
 - Vercel production build and deployment completed successfully for commit `162682e`.
@@ -2797,8 +2794,7 @@ Run the complete quality gate. Fix all failures before marking Phase 4.1 VERIFIE
 - Vitest: 2 test files, 4/4 unit tests passed. The temporary `passWithNoTests` allowance has been removed.
 - Astro production build: PASS; 6 pages generated.
 - Desktop/mobile Playwright: 48/48 passed.
-- The temporary physics-documentation formatter workflow was removed from `main`.
-- Vercel reported `build-rate-limit` for the validation commit. The same production build completed successfully in GitHub Actions; this deployment limitation is not a source/build failure.
+- The temporary physics-documentation formatter workflow was removed from `main`.- Vercel reported `build-rate-limit` for the validation commit. The same production build completed successfully in GitHub Actions; this deployment limitation is not a source/build failure.
   **Artifacts verified**
 
 - `src/physics/constants/physical-constants.ts`
@@ -3415,3 +3411,71 @@ Proceed to Phase 5.2 — implement the fixed-step update loop.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 5.2 VERIFIED or proceeding to Phase 5.3.
+
+
+### 2026-12-03 — Phase 5.2 fixed-step update loop verified
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.2 — Implement fixed-step update loop  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47081151376](https://github.com/vivobook244/eeu-lab/actions/runs/47081151376):
+  SUCCESS for validation commit `9289f9430b1c3c285ba77b6a1c9016b74dbc6dfe`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 11 test files, 50/50 unit tests passed.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel reported `build-rate-limit`; the production build completed successfully in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/simulation/runtime/fixed-step-loop.ts`
+- `src/simulation/runtime/constant-acceleration-runtime.ts`
+- `tests/unit/simulation/fixed-step-loop.test.ts`
+- `tests/unit/simulation/constant-acceleration-runtime.test.ts`
+- `docs/architecture/FIXED_STEP_UPDATE_LOOP.md`
+
+**Next**
+
+Proceed to Phase 5.3 — implement 2D coordinate and scale mapping.
+
+### 2026-12-03 — Phase 5.3 2D coordinate mapping implemented
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.3 — Implement 2D coordinate and scale mapping  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added an immutable Visualization-layer mapper between world meters and screen pixels.
+- Made positive X and Y axis directions explicit, including upward-positive world Y.
+- Added reversible world-to-screen and screen-to-world transformations without coordinate rounding.
+- Added validation for malformed mappings/points, invalid directions, non-positive scale, and
+  non-finite transformed coordinates.
+- Kept viewport fitting, pan/zoom, resize, and Canvas/SVG rendering outside this subphase.
+- Added deterministic tests for axis orientation, signed coordinates, round trips, validation, and
+  numeric overflow.
+- Corrected TypeScript narrowing for validated axis-direction values.
+- Recorded DEC-038 and expanded the Phase 5.3 roadmap.
+
+**Artifacts**
+
+- `src/visualization/coordinate-mapping-2d.ts`
+- `tests/unit/visualization/coordinate-mapping-2d.test.ts`
+- `docs/architecture/COORDINATE_MAPPING_2D.md`
+- `docs/DECISIONS.md` — DEC-038
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser
+  workflow, and Vercel status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 5.3 VERIFIED or proceeding
+to Phase 5.4.
