@@ -7,13 +7,13 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 3 — UI/UX Foundation (in progress)
-- Current subphase: 3.6 — Build topic detail page structure (IMPLEMENTED; automated validation passed; visual review awaits published content); Phase 3.4 homepage remains IMPLEMENTED pending owner visual review
+- Current subphase: 3.7 — Build reusable UI components (IMPLEMENTED; automated validation pending); Phase 3.4 homepage remains IMPLEMENTED pending owner visual review; Phase 3.6 positive-page visual review awaits published content
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `c78936b6bcfacab35e5e51b8f834a9e7a7e1f32a`
-- Latest implementation validation commit: `c31e98b6ae97898c4a927912a9d92a3094330e8d`
-- Next planned work: Phase 3.7 — Build reusable UI components; retain Phase 3.4 manual homepage visual review and Phase 3.6 positive-page visual review as pending verification items.
+- Latest phase artifact commit: `e079f42c70d2e29de12b61611b2c16e81267c08e`
+- Latest implementation commit: `c4fdf7ce5b7af32002fc4ca61930a663478dbaeb`
+- Next planned work: Validate Phase 3.7; retain Phase 3.4 manual homepage visual review and Phase 3.6 positive-page visual review as pending verification items.
 
 ## Status definitions
 
@@ -2488,3 +2488,42 @@ Proceed to Phase 3.6 — Build topic detail page structure, while retaining the 
 **Next**
 
 Proceed to Phase 3.7 — Build reusable UI components. Keep Phase 3.6 IMPLEMENTED until a published topic can receive project-owner desktop/mobile visual review.
+
+
+### 2026-12-03 — Phase 3.7 shared Astro site frame implemented
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.7 — Build reusable UI components  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Audited the existing public-page compositions and identified repeated localized header, content slot, and footer wiring across the homepage, laboratory directory, and topic detail route.
+- Added the typed Astro component `src/components/astro/site/SiteFrame.astro`.
+- Refactored the homepage, laboratory directory, and topic detail route to use the shared frame while retaining page-specific metadata, content, locale, active navigation, and publication rules.
+- Added Playwright assertions for the shared header and footer on both localized homepages and laboratory directory pages.
+- Documented the narrow component contract and exclusions in `docs/architecture/SITE_FRAME.md`.
+- Recorded DEC-027 and expanded Phase 3.7 in the roadmap.
+- Did not introduce a generic component library, React hydration, or dependencies.
+
+**Artifacts**
+
+- `src/components/astro/site/SiteFrame.astro`
+- `src/components/astro/home/HomePage.astro`
+- `src/pages/[locale]/labs/index.astro`
+- `src/pages/[locale]/physics/[domain]/[topicSlug]/index.astro`
+- `tests/e2e/homepage.spec.ts`
+- `tests/e2e/laboratory-directory.spec.ts`
+- `docs/architecture/SITE_FRAME.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DECISIONS.md` — DEC-027
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest runner, production build, desktop/mobile Playwright, and Vercel status for the final implementation commit.
+- Existing Phase 3.4 homepage visual review remains pending.
+- Phase 3.6 positive topic-page rendering remains unverified until a topic and its parent lab are editorially published.
+
+**Next**
+
+Run the full production quality gate and desktop/mobile browser workflow. Fix any failure before marking Phase 3.7 VERIFIED.
