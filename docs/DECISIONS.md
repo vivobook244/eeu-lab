@@ -242,6 +242,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: World points use meters and screen points use pixels. The mapping stores an explicit screen origin, one positive uniform pixels-per-meter scale, and explicit positive-axis directions. Provide reversible world-to-screen and screen-to-world functions, preserve signed values without rounding, and reject malformed/non-finite input or transformed overflow. Viewport fitting, pan/zoom, resize, and rendering remain separate responsibilities.
 - Rationale: Keep coordinate conversion deterministic and testable without coupling it to the physics solver, viewport lifecycle, Canvas, SVG, or React.
 
+### DEC-039 — SVG-first simulation viewport
+
+- Date: 2026-12-03
+- Decision: Use an accessible, responsive SVG viewport as the initial Simulation rendering surface.
+- Rule: Render through a fixed logical viewBox, preserve aspect ratio with `xMidYMid meet`, and require an accessible title and description. Keep the viewport component independent of solver/runtime state; coordinate mapping and rendering primitives remain separate. Add Canvas only when measured rendering performance or workload complexity justifies it.
+- Rationale: SVG provides inspectable, resolution-independent geometry and accessible structure for the initial 2D physics experiments without prematurely adding a second rendering backend.
+
 ## Change history
 
 ### 2026-11-26

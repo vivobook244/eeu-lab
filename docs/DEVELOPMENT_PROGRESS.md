@@ -3478,3 +3478,66 @@ Proceed to Phase 5.3 — implement 2D coordinate and scale mapping.
 
 Run the complete quality gate. Fix any failure before marking Phase 5.3 VERIFIED or proceeding
 to Phase 5.4.
+
+
+### 2026-12-03 — Phase 5.3 2D coordinate mapping verified
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.3 — Implement 2D coordinate and scale mapping  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47082358390](https://github.com/vivobook244/eeu-lab/actions/runs/47082358390):
+  SUCCESS for validation commit `dabff9f8a356f9f6d9141140c4ef5f099c1e314c`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 12 test files, 58/58 unit tests passed.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel reported `build-rate-limit`; the production build completed successfully in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/visualization/coordinate-mapping-2d.ts`
+- `tests/unit/visualization/coordinate-mapping-2d.test.ts`
+- `docs/architecture/COORDINATE_MAPPING_2D.md`
+
+**Next**
+
+Proceed to Phase 5.4 — establish the SVG rendering foundation.
+
+### 2026-12-03 — Phase 5.4 SVG rendering foundation implemented
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.4 — Implement Canvas/SVG rendering foundation  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added an accessible responsive SVG viewport with a fixed logical viewBox.
+- Preserved geometry using `xMidYMid meet` and parent-controlled rendered dimensions.
+- Required accessible title and description and connected them through SVG ARIA metadata.
+- Kept the viewport independent of runtime state, coordinate mapping, and scene primitives.
+- Deferred Canvas until profiling demonstrates a need for a second rendering backend.
+- Added server-rendered tests for viewport geometry, accessibility, child content, and invalid props.
+- Recorded DEC-039 and expanded the Phase 5.4 roadmap.
+
+**Artifacts**
+
+- `src/components/simulation/SvgSimulationViewport.tsx`
+- `tests/unit/visualization/svg-simulation-viewport.test.tsx`
+- `docs/architecture/SVG_SIMULATION_VIEWPORT.md`
+- `docs/DECISIONS.md` — DEC-039
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser
+  workflow, and Vercel status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 5.4 VERIFIED or proceeding
+to Phase 5.5.

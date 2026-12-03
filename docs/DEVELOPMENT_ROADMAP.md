@@ -379,6 +379,12 @@ Exit criteria: physics calculations are deterministic, independently testable, a
   - Defer viewport fitting, pan/zoom, and responsive resize behavior to their dedicated later phases
   - Add deterministic tests for axis directions, signed values, round trips, validation, and overflow
 - 5.4 Implement Canvas/SVG rendering foundation
+  - Establish an SVG-first rendering surface with a fixed logical viewBox and responsive sizing
+  - Preserve aspect ratio with xMidYMid meet rather than stretching scientific geometry
+  - Require accessible title and description and expose the viewport as a semantic group
+  - Keep SVG viewport markup independent of solver/runtime state and coordinate-mapping ownership
+  - Add server-rendered component tests for viewBox, accessibility metadata, child content, and invalid dimensions
+  - Defer Canvas until profiling demonstrates a rendering workload that needs it
 - 5.5 Implement object and vector rendering primitives
 - 5.6 Synchronize runtime state with rendering
 - 5.7 Handle resize, visibility, and cleanup
