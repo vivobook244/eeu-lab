@@ -20,10 +20,7 @@ export interface ConstantAccelerationState {
 }
 
 export type ConstantAccelerationOutputField =
-  | "timeS"
-  | "positionM"
-  | "velocityMPerS"
-  | "accelerationMPerS2";
+  "timeS" | "positionM" | "velocityMPerS" | "accelerationMPerS2";
 
 export interface ConstantAccelerationOutputIssue {
   readonly field: ConstantAccelerationOutputField;
