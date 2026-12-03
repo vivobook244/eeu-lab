@@ -286,7 +286,7 @@ Exit criteria: application structure supports content pages and interactive simu
   - Record the reuse decision and append implementation/validation evidence to the phase history
 - 3.8 Validate mobile and desktop layouts
   - Exercise the localized homepage and laboratory directory in Indonesian and English, plus localized not-found pages
-  - Check 320, 390, 640, 768, 1024, and 1440 CSS-pixel viewport widths
+  - Check 320, 360, 390, 420, 640, 768, 1024, and 1440 CSS-pixel viewport widths
   - Verify no document-level horizontal overflow and keep header, main, and footer landmarks inside the viewport
   - Verify the native mobile disclosure and desktop primary navigation switch at the 640px breakpoint
   - Keep positive topic-page visual validation deferred until editorial content and its parent laboratory are published

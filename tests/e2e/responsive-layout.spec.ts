@@ -9,7 +9,7 @@ const routes = [
   { path: "/en/this-route-does-not-exist/", status: 404 },
 ] as const;
 
-const viewportWidths = [320, 390, 640, 768, 1024, 1440] as const;
+const viewportWidths = [320, 360, 390, 420, 640, 768, 1024, 1440] as const;
 
 test("localized public pages remain within the viewport across responsive widths", async ({
   page,

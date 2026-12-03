@@ -2628,3 +2628,22 @@ Proceed to Phase 3.8 — validate mobile and desktop layouts with a wider respon
 **Next**
 
 Run the complete production and browser validation workflow; fix any regression before marking Phase 3.8 VERIFIED.
+
+### 2026-12-03 — Phase 3.8 responsive overflow correction
+
+**Status:** FIX APPLIED — automated validation pending
+
+**Finding**
+
+- The new viewport matrix exposed a 43px horizontal overflow on the English homepage at 320px.
+- The cause was the full "Bahasa Indonesia" language-switch label competing with the mobile-menu control in the narrow header.
+
+**Correction**
+
+- The English language switch now displays the compact label "ID" below 420px and the full "Bahasa Indonesia" label at wider widths.
+- The full accessible language-switch name remains available through the existing localized `aria-label`.
+- Expanded the responsive matrix to include 360px and 420px around the compact-label breakpoint.
+
+**Validation**
+
+- Pending rerun of Astro diagnostics, ESLint, Prettier, production build, desktop/mobile Playwright, and Vercel deployment for the correction commit.
