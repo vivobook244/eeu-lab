@@ -89,7 +89,6 @@ describe("createConstantAccelerationRuntimeController", () => {
 
   it("advances only after enough frame time accumulates", () => {
     const controller = createController(0.5);
-    const initialSnapshot = controller.getSnapshot();
 
     controller.start();
 
