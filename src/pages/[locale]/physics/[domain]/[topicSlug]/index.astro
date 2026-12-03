@@ -4,12 +4,12 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteFooter from "@/components/astro/site/SiteFooter.astro";
 import SiteHeader from "@/components/astro/site/SiteHeader.astro";
-import { locales, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import { homeMessages, topicDetailMessages } from "@/i18n/messages";
 
 export async function getStaticPaths() {
   const topics = await getCollection("topics", ({ data }) => data.status === "published");
-  const eligibleTopics = [];
+  const eligibleTopics: CollectionEntry<"topics">[] = [];
 
   for (const topic of topics) {
     const lab = await getEntry(topic.data.lab);
