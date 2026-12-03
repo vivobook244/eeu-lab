@@ -6,7 +6,7 @@ interface Props {
   description: string;
   lang: "id" | "en";
   canonicalUrl?: string;
-  alternateUrls?: Record<"id" | "en", string>;
+  alternateUrls?: Record<"id" | "en", string> | undefined;
   robots?: string;
 }
 
