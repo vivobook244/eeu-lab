@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  degreesToRadians,
-  radiansToDegrees,
-} from "../../../src/physics/math/angles";
+import { degreesToRadians, radiansToDegrees } from "../../../src/physics/math/angles";
 
 describe("angle conversion", () => {
   it("converts common degree values to radians", () => {
