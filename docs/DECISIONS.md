@@ -186,7 +186,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Keep navigation server-rendered and JavaScript-free; use native disclosure behavior for the mobile menu; link only to routes or sections that exist; generate locale URLs with Astro's i18n helpers; retain visible keyboard focus and descriptive navigation labels.
 - Rationale: Provide consistent, accessible navigation with minimal client JavaScript while the product's laboratory, lesson, and article routes are still being developed.
 
-
 ### DEC-027 — One shared Astro frame for public pages
 
 - Date: 2026-12-03
