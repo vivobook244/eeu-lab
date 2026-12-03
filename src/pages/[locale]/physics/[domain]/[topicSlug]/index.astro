@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry, render } from "astro:content";
+import { getCollection, getEntry, render, type CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteFooter from "@/components/astro/site/SiteFooter.astro";
@@ -49,7 +49,7 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  topic: Awaited<ReturnType<typeof getCollection<"topics">>>[number];
+  topic: CollectionEntry<"topics">;
   alternateSlug?: string;
   alternateDomain?: string;
 }
