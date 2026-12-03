@@ -354,6 +354,14 @@ Exit criteria: physics calculations are deterministic, independently testable, a
 ### Phase 5 — Simulation Runtime and Rendering
 
 - 5.1 Implement simulation lifecycle (start, pause, reset)
+  - Add a model-specific, framework-independent runtime controller for constant acceleration
+  - Initialize the authoritative solver state at t=0 with an explicit fixed-step time basis
+  - Define idle, running, paused, and disposed lifecycle states
+  - Implement idempotent start, pause, resume, reset, and dispose commands
+  - Publish cached immutable snapshots through a subscribe/unsubscribe contract
+  - Validate initial parameters and fixed delta; return field-specific creation issues
+  - Keep wall-clock scheduling and numerical step advancement in Phase 5.2
+  - Add deterministic unit tests for transitions, reset, subscriptions, and invalid configuration
   - Implement a framework-agnostic lifecycle state machine with idle, running, paused, and disposed states
   - Define start/resume, pause, reset, and terminal dispose transitions
   - Make repeated commands idempotent and preserve snapshot identity when no transition occurs

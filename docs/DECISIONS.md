@@ -228,6 +228,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Lifecycle states are `idle`, `running`, `paused`, and terminal `disposed`. `start` starts or resumes, `pause` pauses, `reset` returns to idle, and `dispose` is terminal. Repeated commands are idempotent. The controller owns no clock, solver, scheduler, React state, or rendering resources.
 - Rationale: Give the Simulation Runtime one authoritative lifecycle owner before adding fixed-step scheduling and model state.
 
+### DEC-036 — Framework-independent simulation lifecycle controller
+
+- Date: 2026-12-03
+- Decision: Implement the first Simulation Runtime controller as a model-specific, framework-independent state machine.
+- Rule: The controller owns the live lifecycle status and publishes cached readonly snapshots. It supports idle, running, paused, and disposed states with idempotent start, pause, resume, reset, and dispose commands. Initial parameters and the fixed time basis must be validated before creation. Do not introduce browser scheduling or advance simulation time in this lifecycle subphase; fixed-step scheduling belongs to Phase 5.2.
+- Rationale: Establish a deterministic Runtime-to-UI boundary before adding a clock or rendering loop, while keeping the Physics Domain independent of framework and browser concerns.
+
 ## Change history
 
 ### 2026-11-26

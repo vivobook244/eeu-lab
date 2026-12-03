@@ -697,7 +697,6 @@ Make TypeScript diagnostics an explicit deployment quality gate before the Astro
 - Phase remains IMPLEMENTED until Vercel logs show a clean diagnostics run and successful production build.
 
 **Limitations / deferred work**
-
 - TypeScript 6.0.3 is pinned intentionally for compatibility with `@astrojs/check 0.9.12`; revisit the toolchain when Astro's checker supports TypeScript 7.
 - Phase 1.1 remains IMPLEMENTED because `package-lock.json` is still not committed. Local development-server testing is waived under the agreed Vercel-based workflow.
 
@@ -1398,7 +1397,6 @@ Proceed to Phase 2 — Application Architecture, beginning with 2.1 Establish ap
 - Kept the layout server-rendered; no additional React hydration or client-side state was introduced.
 
 **Files updated or created**
-
 - `src/layouts/BaseLayout.astro` (new)
 - `src/pages/index.astro`
 - `docs/DEVELOPMENT_ROADMAP.md`
@@ -2097,8 +2095,7 @@ Check the latest GitHub Actions and Vercel status for the Phase 2.8 documentatio
 **Validation evidence**
 
 - Vercel production build and deployment completed successfully for commit `162682e`.
-- Astro diagnostics: 0 errors, 0 warnings, 0 hints.
-- ESLint passed.
+- Astro diagnostics: 0 errors, 0 warnings, 0 hints.- ESLint passed.
 - Prettier checked the entire repository and reported that all matched files use Prettier code style.
 - Vitest runner completed successfully; no test files exist yet, as expected before physics implementation.
 - Astro static production build completed successfully and generated the 404 page, Indonesian and English homepages, sitemap, and root route.
@@ -2797,7 +2794,6 @@ Run the complete quality gate. Fix all failures before marking Phase 4.1 VERIFIE
 - Desktop/mobile Playwright: 48/48 passed.
 - The temporary physics-documentation formatter workflow was removed from `main`.
 - Vercel reported `build-rate-limit` for the validation commit. The same production build completed successfully in GitHub Actions; this deployment limitation is not a source/build failure.
-
 **Artifacts verified**
 
 - `src/physics/constants/physical-constants.ts`
@@ -3260,3 +3256,68 @@ Proceed to Phase 5.1 — implement simulation lifecycle.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 5.1 VERIFIED or proceeding to Phase 5.2.
+
+
+### 2026-12-03 — Phase 4.8 constant-acceleration solver and reference tests verified
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.8 — Add unit tests for domain calculations  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47077563904](https://github.com/vivobook244/eeu-lab/actions/runs/47077563904):
+  SUCCESS for validation commit `0afb2c07d858a21ddef217b73ace65a6cd577030`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 9 test files, 31/31 unit tests passed.
+- Astro production build: PASS; 6 pages generated.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel reported `build-rate-limit`; the production build completed successfully in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/physics/models/mechanics/constant-acceleration-solver.ts`
+- `tests/unit/physics/constant-acceleration-solver.test.ts`
+- `docs/physics/CONSTANT_ACCELERATION_MODEL.md`
+
+**Next**
+
+Proceed to Phase 5.1 — implement the Simulation Runtime lifecycle.
+
+### 2026-12-03 — Phase 5.1 Simulation Runtime lifecycle implemented
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.1 — Implement simulation lifecycle  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a model-specific, framework-independent controller for constant-acceleration experiments.
+- Validated initial SI parameters and the explicitly supplied positive fixed time delta.
+- Initialized the solver state and fixed-step snapshot at simulation time zero.
+- Added idle, running, paused, and disposed lifecycle states with start, pause, resume, reset,
+  and dispose commands.
+- Made repeated/invalid transitions idempotent and reset restore the exact initial snapshot.
+- Added frozen snapshots and a subscribe/unsubscribe contract for UI adapters.
+- Kept browser scheduling and numerical time advancement in Phase 5.2.
+- Recorded DEC-036 and expanded the Phase 5.1 roadmap.
+
+**Artifacts**
+
+- `src/simulation/runtime/constant-acceleration-runtime.ts`
+- `tests/unit/simulation/constant-acceleration-runtime.test.ts`
+- `docs/architecture/SIMULATION_RUNTIME_LIFECYCLE.md`
+- `docs/DECISIONS.md` — DEC-036
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser
+  workflow, and Vercel status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 5.1 VERIFIED or proceeding
+to Phase 5.2.
