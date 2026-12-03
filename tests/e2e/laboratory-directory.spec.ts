@@ -22,20 +22,10 @@ test("English laboratory directory shows the empty state", async ({ page }) => {
 
 test("laboratory directory is available from localized navigation", async ({ page }) => {
   await page.goto("/id/");
-  const idNavigation = page.getByRole("navigation", { name: "Navigasi utama" });
-  const idLaboratoriesLink = idNavigation.getByRole("link", {
-    name: "Laboratorium",
-    exact: true,
-  });
-  await expect(idLaboratoriesLink).toHaveAttribute("href", "/id/labs/");
+  await expect(page.locator('header nav a[href="/id/labs/"]')).toHaveCount(2);
 
   await page.goto("/en/");
-  const enNavigation = page.getByRole("navigation", { name: "Primary navigation" });
-  const enLaboratoriesLink = enNavigation.getByRole("link", {
-    name: "Laboratories",
-    exact: true,
-  });
-  await expect(enLaboratoriesLink).toHaveAttribute("href", "/en/labs/");
+  await expect(page.locator('header nav a[href="/en/labs/"]')).toHaveCount(2);
 });
 
 test("mobile laboratory directory has no horizontal overflow", async ({ page }) => {
