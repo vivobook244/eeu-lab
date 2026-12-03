@@ -2,8 +2,7 @@
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import SiteFooter from "@/components/astro/site/SiteFooter.astro";
-import SiteHeader from "@/components/astro/site/SiteHeader.astro";
+import SiteFrame from "@/components/astro/site/SiteFrame.astro";
 import { locales, type Locale } from "@/i18n/config";
 import { homeMessages, laboratoryDirectoryMessages } from "@/i18n/messages";
 
@@ -36,8 +35,12 @@ const canonicalUrl = alternateUrls[locale];
   canonicalUrl={canonicalUrl}
   alternateUrls={alternateUrls}
 >
-  <div id="top" class="relative isolate min-h-screen">
-    <SiteHeader locale={locale} messages={navigationMessages} activePage="labs" />
+  <SiteFrame
+    locale={locale}
+    navigation={navigationMessages}
+    footer={footerMessages}
+    activePage="labs"
+  >
     <main class="layout-container layout-section">
       <header class="directory-intro">
         <p class="directory-eyebrow">{messages.eyebrow}</p>
@@ -79,6 +82,5 @@ const canonicalUrl = alternateUrls[locale];
         </section>
       )}
     </main>
-    <SiteFooter locale={locale} messages={footerMessages} />
-  </div>
+</SiteFrame>
 </BaseLayout>
