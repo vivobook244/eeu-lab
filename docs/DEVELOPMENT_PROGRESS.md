@@ -7,13 +7,13 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 3 — UI/UX Foundation (in progress)
-- Current subphase: 3.5 — Build laboratory directory (VERIFIED); Phase 3.4 homepage remains IMPLEMENTED pending owner visual review
+- Current subphase: 3.6 — Build topic detail page structure (IMPLEMENTED; validation pending); Phase 3.4 homepage remains IMPLEMENTED pending owner visual review
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `d502e3f15a6f1c76f9497694b1de5ed370125121`
-- Latest implementation validation commit: `d502e3f15a6f1c76f9497694b1de5ed370125121`
-- Next planned work: Phase 3.6 — Build topic detail page structure; retain Phase 3.4 manual homepage visual review as a pending verification item.
+- Latest phase artifact commit: `8f87ae2d65d1e71f5de454f4315682999b80d9b2`
+- Latest implementation validation commit: `1d7f48ef6a08cf13b9514d8d3b183bf396b1a117`
+- Next planned work: validate Phase 3.6 topic detail page structure; retain Phase 3.4 manual homepage visual review as a pending verification item.
 
 ## Status definitions
 
@@ -51,6 +51,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 | 3.3      | Build navigation and site shell                          | VERIFIED    | GitHub Actions run `46837014437`: production build passed and Playwright desktop/mobile passed 32/32; Vercel status SUCCESS for `60795b3`; project owner confirmed manual desktop/mobile, locale, and deployment checks.                         |
 | 3.4      | Build homepage                                           | IMPLEMENTED | GitHub Actions run `46846278579`: Playwright 32/32 and production build passed; Vercel status SUCCESS; awaiting owner visual review on desktop/mobile.                                                                                           |
 | 3.5      | Build laboratory directory                               | VERIFIED    | Commit `d502e3f`; GitHub Actions run `47050282287` passed production build and desktop/mobile Playwright (40/40); Vercel status SUCCESS.                                                                                                         |
+| 3.6      | Build topic detail page structure                        | IMPLEMENTED | Localized static route and Markdown rendering added; only published topics with a published same-locale parent lab are eligible. CI validation pending.                                                                                          |
 | 2.0–11.0 | Remaining development phases                             | NOT STARTED | See DEVELOPMENT_ROADMAP.md.                                                                                                                                                                                                                      |
 
 ---
@@ -2448,3 +2449,39 @@ Implement the route and localized directory presentation, then run the full qual
 
 **Next**
 Proceed to Phase 3.6 — Build topic detail page structure, while retaining the Phase 3.4 visual review as a separate pending acceptance item.
+
+### 2026-12-03 — Phase 3.6 topic detail page structure implemented
+
+**Phase:** 3 — UI/UX Foundation  
+**Subphase:** 3.6 — Build topic detail page structure  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added the localized static route at `/[locale]/physics/[domain]/[topicSlug]/`.
+- Restricted static paths to published topics whose referenced parent laboratory is also published and uses the same locale.
+- Added localized topic labels, breadcrumbs, learning objectives, and Astro Markdown rendering.
+- Added responsive topic article styling using the existing design tokens.
+- Added desktop/mobile E2E assertions that draft Indonesian and English GLB topic URLs return 404 and are not linked from the laboratory directory.
+- Documented the route and publication boundary in `docs/architecture/TOPIC_DETAIL_PAGE.md`, expanded the roadmap, and recorded DEC-026.
+- Existing Mechanics Lab and GLB records remain drafts; no content was promoted merely to create a positive route fixture.
+
+**Artifacts**
+
+- `src/pages/[locale]/physics/[domain]/[topicSlug]/index.astro`
+- `src/i18n/messages.ts`
+- `src/styles/global.css`
+- `tests/e2e/topic-detail.spec.ts`
+- `docs/architecture/TOPIC_DETAIL_PAGE.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DECISIONS.md` — DEC-026
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, production build, desktop/mobile Playwright, and Vercel status for the implementation commit.
+- Positive page rendering remains intentionally unverified until a topic and its parent lab are editorially published.
+- Phase 3.4 homepage visual review remains pending independently.
+
+**Next**
+
+Run the complete quality gates and browser workflow. Fix any failure before marking Phase 3.6 VERIFIED.
