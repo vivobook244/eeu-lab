@@ -64,11 +64,20 @@ function.
 This contract can be adapted to React's `useSyncExternalStore` without copying authoritative
 simulation state into React state.
 
-## 5. Deliberate boundary for Phase 5.2
+## 5. Fixed-step advancement
 
-This subphase defines lifecycle and initial state only. It does not schedule wall-clock work or
-advance simulation time. The `running` status therefore does not yet imply automatic step
-progression.
+`advanceFrame(frameDeltaTimeS)` accepts an explicit frame duration in seconds from the scheduling
+adapter. It does not read a browser clock or schedule the next frame.
 
-Phase 5.2 adds the fixed-step update loop with an injected/controlled scheduler. Render cadence
-must not determine numerical time, and pause/reset/dispose must stop or clear scheduled work.
+- Only a running controller accumulates frame time; idle and paused controllers return zero steps.
+- The fixed-step accumulator determines how many whole steps are due and retains any backlog.
+- The controller evaluates each due step using the constant-acceleration solver and deterministic
+  step snapshots.
+- A frame is transactional: the controller publishes one new immutable snapshot only after every
+  requested solver step succeeds. A failed step leaves the previous snapshot and accumulator intact.
+- Reset restores the initial snapshot and clears pending accumulator time.
+- Dispose remains terminal; later frame advances are inert.
+
+The accumulator, catch-up limit, and floating-point boundary policy are specified in
+[FIXED_STEP_UPDATE_LOOP.md](./FIXED_STEP_UPDATE_LOOP.md). The caller owns browser scheduling and
+must pass elapsed frame duration in seconds. Render cadence must not determine numerical time.

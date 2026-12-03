@@ -2,11 +2,22 @@ import type {
   ConstantAccelerationOutputIssue,
   ConstantAccelerationState,
 } from "../../physics/models/mechanics/constant-acceleration-contract";
+import type { ConstantAccelerationParameters } from "../../physics/models/mechanics/constant-acceleration-parameters";
 import type { ConstantAccelerationInputIssue } from "../../physics/models/mechanics/validate-constant-acceleration-input";
 import { constantAccelerationSolver } from "../../physics/models/mechanics/constant-acceleration-solver";
 import { validateConstantAccelerationInput } from "../../physics/models/mechanics/validate-constant-acceleration-input";
 import { createFixedStepSnapshot } from "./fixed-step-snapshot";
 import type { FixedStepIssue, FixedStepSnapshot } from "./fixed-step-snapshot";
+import {
+  advanceFixedStepLoop,
+  DEFAULT_MAX_CATCH_UP_STEPS,
+  INITIAL_FIXED_STEP_LOOP_STATE,
+} from "./fixed-step-loop";
+import type {
+  FixedStepLoopConfiguration,
+  FixedStepLoopIssue,
+  FixedStepLoopState,
+} from "./fixed-step-loop";
 
 export type SimulationLifecycleStatus = "idle" | "running" | "paused" | "disposed";
 
@@ -22,9 +33,31 @@ export interface ConstantAccelerationRuntimeController {
   start(): void;
   pause(): void;
   resume(): void;
+  advanceFrame(frameDeltaTimeS: number): ConstantAccelerationRuntimeAdvanceResult;
   reset(): void;
   dispose(): void;
 }
+
+export type ConstantAccelerationRuntimeAdvanceIssue =
+  | {
+      readonly source: "fixed-step-loop";
+      readonly issue: FixedStepLoopIssue;
+    }
+  | {
+      readonly source: "solver";
+      readonly issue: ConstantAccelerationOutputIssue;
+    };
+
+export type ConstantAccelerationRuntimeAdvanceResult =
+  | {
+      readonly valid: true;
+      readonly stepsAdvanced: number;
+      readonly snapshot: ConstantAccelerationRuntimeSnapshot;
+    }
+  | {
+      readonly valid: false;
+      readonly issues: readonly ConstantAccelerationRuntimeAdvanceIssue[];
+    };
 
 export type ConstantAccelerationRuntimeCreationIssue =
   | {
@@ -38,6 +71,10 @@ export type ConstantAccelerationRuntimeCreationIssue =
   | {
       readonly source: "initial-state";
       readonly issue: ConstantAccelerationOutputIssue;
+    }
+  | {
+      readonly source: "fixed-step-loop";
+      readonly issue: FixedStepLoopIssue;
     };
 
 export type ConstantAccelerationRuntimeCreationResult =
@@ -65,9 +102,19 @@ function createSnapshot(
 class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationRuntimeController {
   private readonly listeners = new Set<() => void>();
   private readonly initialSnapshot: ConstantAccelerationRuntimeSnapshot;
+  private readonly parameters: ConstantAccelerationParameters;
+  private readonly loopConfiguration: FixedStepLoopConfiguration;
+  private loopState: FixedStepLoopState = INITIAL_FIXED_STEP_LOOP_STATE;
   private snapshot: ConstantAccelerationRuntimeSnapshot;
 
-  constructor(step: FixedStepSnapshot, state: ConstantAccelerationState) {
+  constructor(
+    parameters: ConstantAccelerationParameters,
+    step: FixedStepSnapshot,
+    state: ConstantAccelerationState,
+    loopConfiguration: FixedStepLoopConfiguration,
+  ) {
+    this.parameters = Object.freeze({ ...parameters });
+    this.loopConfiguration = Object.freeze({ ...loopConfiguration });
     this.initialSnapshot = createSnapshot("idle", step, state);
     this.snapshot = this.initialSnapshot;
   }
@@ -110,11 +157,94 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
     }
   };
 
+  advanceFrame = (frameDeltaTimeS: number): ConstantAccelerationRuntimeAdvanceResult => {
+    if (this.snapshot.status !== "running") {
+      return {
+        valid: true,
+        stepsAdvanced: 0,
+        snapshot: this.snapshot,
+      };
+    }
+
+    const advance = advanceFixedStepLoop(
+      this.loopState,
+      frameDeltaTimeS,
+      this.loopConfiguration,
+    );
+
+    if (!advance.valid) {
+      return {
+        valid: false,
+        issues: advance.issues.map((issue) => ({
+          source: "fixed-step-loop" as const,
+          issue,
+        })),
+      };
+    }
+
+    if (advance.value.stepsToRun === 0) {
+      this.loopState = advance.value.state;
+
+      return {
+        valid: true,
+        stepsAdvanced: 0,
+        snapshot: this.snapshot,
+      };
+    }
+
+    let nextSnapshot = this.snapshot;
+
+    for (let offset = 1; offset <= advance.value.stepsToRun; offset += 1) {
+      const stepValidation = createFixedStepSnapshot(
+        this.loopState.stepIndex + offset,
+        this.loopConfiguration.fixedDeltaTimeS,
+      );
+
+      if (!stepValidation.valid) {
+        return {
+          valid: false,
+          issues: stepValidation.issues.map((issue) => ({
+            source: "fixed-step-loop" as const,
+            issue,
+          })),
+        };
+      }
+
+      const solverResult = constantAccelerationSolver.evaluateAt({
+        parameters: this.parameters,
+        timeS: stepValidation.value.elapsedTimeS,
+      });
+
+      if (!solverResult.valid) {
+        return {
+          valid: false,
+          issues: solverResult.issues.map((issue) => ({
+            source: "solver" as const,
+            issue,
+          })),
+        };
+      }
+
+      nextSnapshot = createSnapshot("running", stepValidation.value, solverResult.value);
+    }
+
+    this.loopState = advance.value.state;
+    this.snapshot = nextSnapshot;
+    this.notify();
+
+    return {
+      valid: true,
+      stepsAdvanced: advance.value.stepsToRun,
+      snapshot: this.snapshot,
+    };
+  };
+
   reset = (): void => {
     if (this.snapshot.status === "disposed" || this.snapshot === this.initialSnapshot) {
       return;
     }
 
+    this.loopState = INITIAL_FIXED_STEP_LOOP_STATE;
     this.snapshot = this.initialSnapshot;
     this.notify();
   };
@@ -155,6 +285,7 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
 export function createConstantAccelerationRuntimeController(
   parameters: unknown,
   fixedDeltaTimeS: unknown,
+  maxCatchUpSteps: unknown = DEFAULT_MAX_CATCH_UP_STEPS,
 ): ConstantAccelerationRuntimeCreationResult {
   const inputValidation = validateConstantAccelerationInput({
     parameters,
@@ -181,7 +312,37 @@ export function createConstantAccelerationRuntimeController(
     );
   }
 
-  if (!inputValidation.valid || !stepValidation.valid) {
+  let loopConfiguration: FixedStepLoopConfiguration | undefined;
+
+  if (typeof maxCatchUpSteps !== "number") {
+    issues.push({
+      source: "fixed-step-loop",
+      issue: { field: "maxCatchUpSteps", code: "not-number" },
+    });
+  } else if (stepValidation.valid) {
+    const candidateConfiguration = {
+      fixedDeltaTimeS: stepValidation.value.fixedDeltaTimeS,
+      maxCatchUpSteps,
+    };
+    const loopValidation = advanceFixedStepLoop(
+      INITIAL_FIXED_STEP_LOOP_STATE,
+      0,
+      candidateConfiguration,
+    );
+
+    if (!loopValidation.valid) {
+      issues.push(
+        ...loopValidation.issues.map((issue) => ({
+          source: "fixed-step-loop" as const,
+          issue,
+        })),
+      );
+    } else {
+      loopConfiguration = candidateConfiguration;
+    }
+  }
+
+  if (!inputValidation.valid || !stepValidation.valid || !loopConfiguration) {
     return { valid: false, issues };
   }
 
@@ -199,6 +360,11 @@ export function createConstantAccelerationRuntimeController(
 
   return {
     valid: true,
-    value: new ConstantAccelerationRuntimeControllerImpl(stepValidation.value, initialState.value),
+    value: new ConstantAccelerationRuntimeControllerImpl(
+      inputValidation.value.parameters,
+      stepValidation.value,
+      initialState.value,
+      loopConfiguration,
+    ),
   };
 }

@@ -54,4 +54,4 @@ No arbitrary minimum/maximum step duration is imposed here. A concrete model or 
 - Browser animation scheduling and tab-visibility catch-up behavior belong to the Simulation Runtime implementation, not to the Physics Domain solver.
 - The solver receives explicit simulation time or fixed-step input; it must never read `Date.now()`, `performance.now()`, or render-frame timestamps.
 
-Phase 5 implements the runtime lifecycle and fixed-step scheduling using this contract.
+Phase 5 implements the runtime lifecycle and fixed-step scheduling using this contract. The accumulator and catch-up policy are specified in [FIXED_STEP_UPDATE_LOOP.md](./FIXED_STEP_UPDATE_LOOP.md).
