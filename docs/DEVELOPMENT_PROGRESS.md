@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 4 — Physics Domain Core (in progress)
-- Current subphase: 4.6 — Define measurement data contracts (IMPLEMENTED; automated validation pending)
+- Current subphase: 4.7 — Define graph data contracts (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -120,8 +120,11 @@ This file is append-only in practice: add new dated entries and preserve earlier
   snapshots derive elapsed time from a validated step index and fixed SI delta; GitHub Actions run
   `47075585216` passed Astro diagnostics, ESLint, Prettier, 18/18 Vitest tests, production build,
   and 48/48 desktop/mobile Playwright tests.
-- **4.6 — Define measurement data contracts** — IMPLEMENTED: Kinematics measurement sample/series
-  contracts and a state/time consistency factory added; validation pending.
+- **4.6 — Define measurement data contracts** — VERIFIED: Kinematics measurement sample/series
+  contracts and state/time consistency factory; GitHub Actions run `47076256566` passed Astro
+  diagnostics, ESLint, Prettier, 21/21 Vitest tests, production build, and 48/48 Playwright tests.
+- **4.7 — Define graph data contracts** — IMPLEMENTED: Unit-aware position/velocity/acceleration
+  series and a measurement-to-graph adapter added; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3072,3 +3075,61 @@ Proceed to Phase 4.6 — define measurement data contracts.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 4.6 VERIFIED or proceeding to Phase 4.7.
+
+### 2026-12-03 — Phase 4.6 measurement data contracts verified
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.6 — Define measurement data contracts  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47076256566](https://github.com/vivobook244/eeu-lab/actions/runs/47076256566): SUCCESS for validation commit `d5a1e174fbda3ae1374320e07fc42d40eb182dca`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 7 test files, 21/21 unit tests passed.
+- Astro production build: PASS; 6 pages generated.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel reported `build-rate-limit`; the production build completed successfully in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/simulation/measurement/kinematics-measurement.ts`
+- `tests/unit/simulation/kinematics-measurement.test.ts`
+- `docs/architecture/MEASUREMENT_DATA_CONTRACTS.md`
+
+**Next**
+
+Proceed to Phase 4.7 — define graph data contracts.
+
+### 2026-12-03 — Phase 4.7 graph data contracts implemented
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.7 — Define graph data contracts  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Defined graph-facing data for position, velocity, and acceleration as separate quantity-specific series.
+- Kept simulation time in seconds as the shared x-axis basis and preserved the source measurement order.
+- Added a pure adapter from kinematics measurement series to graph data.
+- Kept unit symbols and stable quantity identifiers in data while excluding localized labels, colors, chart scales, and renderer-specific options.
+- Added unit tests for values, units, ordering, and empty measurement series.
+- Recorded DEC-034 and expanded the Phase 4.7 roadmap.
+
+**Artifacts**
+
+- `src/simulation/graph/kinematics-graph-data.ts`
+- `tests/unit/simulation/kinematics-graph-data.test.ts`
+- `docs/architecture/GRAPH_DATA_CONTRACTS.md`
+- `docs/DECISIONS.md` — DEC-034
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and deployment status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 4.7 VERIFIED or proceeding to Phase 4.8.

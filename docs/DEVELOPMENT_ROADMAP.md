@@ -336,6 +336,11 @@ Exit criteria: core public-facing pages are navigable, responsive, and consisten
   - Keep measurement time independent from wall-clock timestamps and keep localized labels out of domain data
   - Add unit tests for sample consistency and invalid solver output
 - 4.7 Define graph data contracts
+  - Define a kinematics graph-data contract derived only from measurement series
+  - Represent position, velocity, and acceleration as separate series with explicit SI units
+  - Keep simulation time as the shared x-axis basis and preserve sample order
+  - Expose stable quantity identifiers, not localized labels, chart colors, or renderer-specific options
+  - Add a pure measurement-to-graph adapter and unit tests for values, units, ordering, and empty series
 - 4.8 Add unit tests for domain calculations
 
 Exit criteria: physics calculations are deterministic, independently testable, and separated from UI/rendering.

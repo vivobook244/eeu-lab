@@ -207,6 +207,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Each sample records the step index, elapsed simulation time, position, velocity, and acceleration with explicit SI units. Measurement series identify their source model and fixed delta. Reject non-finite state values and mismatched solver/snapshot time; preserve signed physical values. Do not attach wall-clock timestamps, localized labels, or graph-rendering details to measurement-domain data.
 - Rationale: Keep recorded measurements reproducible and traceable to the exact simulation state from which they were sampled.
 
+### DEC-034 — Unit-aware kinematics graph data
+
+- Date: 2026-12-03
+- Decision: Derive graph-facing kinematics data from validated measurement series using separate quantity-specific series.
+- Rule: Use simulation time in seconds as the shared x-axis basis. Position, velocity, and acceleration remain separate series with explicit unit symbols and unit-bearing point fields. Keep localized labels, colors, axis formatting, scales, and chart-library options in the Visualization/UI layers.
+- Rationale: Prevent incompatible physical quantities from being mixed on one unlabeled value axis and keep graph data independent of rendering technology.
+
 ## Change history
 
 ### 2026-11-26
