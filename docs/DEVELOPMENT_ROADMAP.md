@@ -310,6 +310,11 @@ Exit criteria: core public-facing pages are navigable, responsive, and consisten
   - Keep aliases as plain numbers; do not add branded types or a generic dimensional-analysis framework without a demonstrated need
   - Keep solver lifecycle, numerical stepping, and runtime validation in their later dedicated phases
 - 4.3 Implement mathematical utilities
+  - Add a pure scalar-square helper for common polynomial terms in physics equations
+  - Add explicit degree/radian conversion helpers for angle inputs and trigonometric calculations
+  - Preserve negative angles and values beyond one full rotation; do not silently normalize or clamp
+  - Document units, output semantics, and numerical behavior for each helper
+  - Add deterministic unit tests for ordinary, negative, fractional, and round-trip cases
 - 4.4 Define solver interfaces and model boundaries
 - 4.5 Define deterministic simulation time-step behavior
 - 4.6 Define measurement data contracts

@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 4 — Physics Domain Core (in progress)
-- Current subphase: 4.2 — Define typed quantities and parameter contracts (IMPLEMENTED; automated validation pending)
+- Current subphase: 4.3 — Implement mathematical utilities (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -106,8 +106,11 @@ This file is append-only in practice: add new dated entries and preserve earlier
   kinematics units, and conventional standard gravity reference documented; GitHub Actions run
   `47072798344` passed Astro diagnostics, ESLint, Prettier, 4/4 Vitest tests, production build,
   and 48/48 desktop/mobile Playwright tests. Vercel deployment was blocked by account build-rate-limit.
-- **4.2 — Define typed quantities and parameter contracts** — IMPLEMENTED: Unit-bearing scalar aliases
-  and a readonly constant-acceleration parameter contract added; validation pending.
+- **4.2 — Define typed quantities and parameter contracts** — VERIFIED: Semantic SI aliases and
+  readonly constant-acceleration parameter contract added; GitHub Actions run `47073575260` passed
+  Astro diagnostics, ESLint, Prettier, production build, and 48/48 desktop/mobile Playwright tests.
+- **4.3 — Implement mathematical utilities** — IMPLEMENTED: Pure scalar-square and degree/radian
+  conversion helpers added with deterministic unit tests; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -2818,3 +2821,63 @@ Proceed to Phase 4.2 — define typed quantities and parameter contracts.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 4.2 VERIFIED or proceeding to Phase 4.3.
+
+### 2026-12-03 — Phase 4.2 typed quantities and parameter contracts verified
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.2 — Define typed quantities and parameter contracts  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47073575260](https://github.com/vivobook244/eeu-lab/actions/runs/47073575260): SUCCESS for validation commit `f49a0784025aace4dc895cd1ca2db698e4e10521`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS; Prettier: PASS.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 48/48 passed.
+- The new contracts are type-checked by Astro diagnostics; no runtime behavior or extra dependency was introduced.
+- Vercel reported `build-rate-limit` for the validation commit; the production build completed successfully in GitHub Actions.
+
+**Artifacts verified**
+
+- `src/physics/units/quantities.ts`
+- `src/physics/models/mechanics/constant-acceleration-parameters.ts`
+- `docs/physics/QUANTITY_AND_PARAMETER_CONTRACTS.md`
+
+**Next**
+
+Proceed to Phase 4.3 — implement mathematical utilities.
+
+### 2026-12-03 — Phase 4.3 mathematical utilities implemented
+
+**Phase:** 4 — Physics Domain Core  
+**Subphase:** 4.3 — Implement mathematical utilities  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a pure scalar-square helper for polynomial terms.
+- Added explicit degree-to-radian and radian-to-degree conversion helpers.
+- Preserved negative angles and values beyond one full rotation; no implicit normalization, clamping, or rounding is performed.
+- Added deterministic unit tests for positive, negative, fractional, and angle round-trip cases.
+- Documented each helper's input/output semantics and scope exclusions.
+- Recorded DEC-030 and expanded the Phase 4.3 roadmap.
+
+**Artifacts**
+
+- `src/physics/math/scalar.ts`
+- `src/physics/math/angles.ts`
+- `tests/unit/physics/scalar-math.test.ts`
+- `tests/unit/physics/angle-conversion.test.ts`
+- `docs/physics/MATHEMATICAL_UTILITIES.md`
+- `docs/DECISIONS.md` — DEC-030
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and deployment status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 4.3 VERIFIED or proceeding to Phase 4.4.

@@ -179,6 +179,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Keep these aliases as plain `number` types for now; they document unit expectations but do not provide nominal type safety. Preserve signed position, velocity, and acceleration. Add branded quantities only if a concrete, demonstrated unit-mixing risk justifies the added complexity. Keep solver interfaces and runtime validation in their dedicated phases.
 - Rationale: Make units explicit at model boundaries while avoiding a premature generic quantity framework.
 
+### DEC-030 — Small pure mathematical helpers
+
+- Date: 2026-12-03
+- Decision: Keep the Physics Domain math layer limited to small, deterministic helpers with clear physical meaning and explicit input/output semantics.
+- Rule: Provide scalar squaring and explicit degree/radian conversion only when useful to the mechanics domain. Angle conversion must preserve sign and full rotations; do not silently normalize, clamp, or round values. Keep UI interpolation, formatting, and runtime scheduling outside Physics Domain.
+- Rationale: Reuse simple mathematical operations without creating a premature general-purpose math framework.
+
 ## Change history
 
 ### 2026-11-26
