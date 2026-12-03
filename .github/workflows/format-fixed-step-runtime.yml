@@ -1,0 +1,46 @@
+name: One-time fixed-step formatter
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/format-fixed-step-runtime.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Format fixed-step runtime files
+        run: npx prettier --write src/simulation/runtime/constant-acceleration-runtime.ts src/simulation/runtime/fixed-step-loop.ts tests/unit/simulation/constant-acceleration-runtime.test.ts tests/unit/simulation/fixed-step-loop.test.ts
+
+      - name: Commit formatted files
+        run: |
+          if git diff --quiet -- src/simulation/runtime/constant-acceleration-runtime.ts src/simulation/runtime/fixed-step-loop.ts tests/unit/simulation/constant-acceleration-runtime.test.ts tests/unit/simulation/fixed-step-loop.test.ts; then
+            echo "No formatting changes required."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/simulation/runtime/constant-acceleration-runtime.ts src/simulation/runtime/fixed-step-loop.ts tests/unit/simulation/constant-acceleration-runtime.test.ts tests/unit/simulation/fixed-step-loop.test.ts
+          git commit -m "style(runtime): format fixed-step advancement"
+          git push origin HEAD:main
