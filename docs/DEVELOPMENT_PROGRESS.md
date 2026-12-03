@@ -2498,10 +2498,14 @@ Proceed to Phase 3.7 — Build reusable UI components. Keep Phase 3.6 IMPLEMENTE
 
 **Work completed**
 
-- Audited the existing public-page compositions and identified repeated localized header, content slot, and footer wiring across the homepage, laboratory directory, and topic detail route.
+- Audited the existing public-page compositions and identified repeated localized header, content
+  slot, and footer wiring across the homepage, laboratory directory, and topic detail route.
 - Added the typed Astro component `src/components/astro/site/SiteFrame.astro`.
-- Refactored the homepage, laboratory directory, and topic detail route to use the shared frame while retaining page-specific metadata, content, locale, active navigation, and publication rules.
-- Added Playwright assertions for the shared header and footer on both localized homepages and laboratory directory pages.
+- Refactored the homepage, laboratory directory, and topic detail route to use the shared frame
+  while retaining page-specific metadata, content, locale, active navigation, and publication
+  rules.
+- Added Playwright assertions for the shared header and footer on both localized homepages and
+  laboratory directory pages.
 - Documented the narrow component contract and exclusions in `docs/architecture/SITE_FRAME.md`.
 - Recorded DEC-027 and expanded Phase 3.7 in the roadmap.
 - Did not introduce a generic component library, React hydration, or dependencies.
@@ -2520,10 +2524,13 @@ Proceed to Phase 3.7 — Build reusable UI components. Keep Phase 3.6 IMPLEMENTE
 
 **Validation**
 
-- Pending Astro diagnostics, ESLint, Prettier, Vitest runner, production build, desktop/mobile Playwright, and Vercel status for the final implementation commit.
+- Pending Astro diagnostics, ESLint, Prettier, Vitest runner, production build, desktop/mobile
+  Playwright, and Vercel status for the final implementation commit.
 - Existing Phase 3.4 homepage visual review remains pending.
-- Phase 3.6 positive topic-page rendering remains unverified until a topic and its parent lab are editorially published.
+- Phase 3.6 positive topic-page rendering remains unverified until a topic and its parent lab are
+  editorially published.
 
 **Next**
 
-Run the full production quality gate and desktop/mobile browser workflow. Fix any failure before marking Phase 3.7 VERIFIED.
+Run the full production quality gate and desktop/mobile browser workflow. Fix any failure before
+marking Phase 3.7 VERIFIED.
