@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-03
 - Active branch: `main`
 - Current phase: Phase 5 — Simulation Runtime and Rendering (in progress)
-- Current subphase: 5.2 — Implement fixed-step update loop where appropriate (NOT STARTED)
+- Current subphase: 5.2 — Implement fixed-step update loop where appropriate (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -134,7 +134,9 @@ This file is append-only in practice: add new dated entries and preserve earlier
   publishes frozen snapshots; GitHub Actions run `47078814444` passed Astro diagnostics, ESLint,
   Prettier, 42/42 Vitest tests, production build, and 48/48 desktop/mobile Playwright tests.
   Vercel build was rate-limited.
-- **5.2 — Implement fixed-step update loop** — NOT STARTED.
+- **5.2 — Implement fixed-step update loop** — IMPLEMENTED: Pure fixed-step accumulator integrated
+  with the constant-acceleration Runtime; backlog is retained and solver updates are transactional;
+  automated validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3375,3 +3377,41 @@ to Phase 5.2.
 **Next**
 
 Proceed to Phase 5.2 — implement the fixed-step update loop.
+
+### 2026-12-03 — Phase 5.2 fixed-step advancement implemented
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.2 — Implement fixed-step update loop where appropriate  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a pure fixed-step accumulator that consumes explicit frame-delta seconds and emits whole simulation steps.
+- Integrated `advanceFrame` into the constant-acceleration runtime controller.
+- Added a default catch-up limit of 8 steps and a hard per-advance safety cap of 240 steps.
+- Retained excess accumulator backlog rather than dropping simulation time.
+- Kept the fixed simulation delta unchanged; browser scheduling and rendering cadence remain outside the accumulator.
+- Made multi-step advancement transactional: solver results are computed before the runtime publishes a new snapshot.
+- Idle and paused controllers do not accumulate frame time; reset clears the step index and pending accumulator; disposal remains terminal.
+- Added deterministic tests for partial frame deltas, multi-step advancement, backlog, pause/reset, invalid frame delta, and numeric overflow.
+- Recorded DEC-037 and expanded the Phase 5.2 roadmap.
+
+**Artifacts**
+
+- `src/simulation/runtime/fixed-step-loop.ts`
+- `src/simulation/runtime/constant-acceleration-runtime.ts`
+- `tests/unit/simulation/fixed-step-loop.test.ts`
+- `tests/unit/simulation/constant-acceleration-runtime.test.ts`
+- `docs/architecture/FIXED_STEP_UPDATE_LOOP.md`
+- `docs/architecture/SIMULATION_RUNTIME_LIFECYCLE.md`
+- `docs/DECISIONS.md` — DEC-037
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status for the implementation commit.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 5.2 VERIFIED or proceeding to Phase 5.3.

@@ -228,6 +228,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: The controller owns the live lifecycle status and publishes cached readonly snapshots. It supports idle, running, paused, and disposed states with idempotent start, pause, resume, reset, and dispose commands. Initial parameters and the fixed time basis must be validated before creation. Do not introduce browser scheduling or advance simulation time in this lifecycle subphase; fixed-step scheduling belongs to Phase 5.2.
 - Rationale: Establish a deterministic Runtime-to-UI boundary before adding a clock or rendering loop, while keeping the Physics Domain independent of framework and browser concerns.
 
+### DEC-037 — Transactional fixed-step accumulator
+
+- Date: 2026-12-03
+- Decision: Advance the constant-acceleration Runtime with a pure fixed-step accumulator driven by explicit frame-delta seconds.
+- Rule: Consume only whole fixed steps, derive each simulation time from the integer step index, default to 8 catch-up steps per frame with a hard maximum of 240, and retain excess backlog rather than dropping simulation time. Use a small relative floating-point tolerance only at the step-boundary comparison. The Runtime computes all requested states before publishing one new snapshot; on any solver failure, it publishes no partial advancement. Browser scheduling remains outside the accumulator.
+- Rationale: Bound per-frame work, preserve deterministic simulation progress, and prevent partially committed state when a frame contains multiple solver steps.
+
 ## Change history
 
 ### 2026-11-26

@@ -363,6 +363,13 @@ Exit criteria: physics calculations are deterministic, independently testable, a
   - Keep wall-clock scheduling and numerical step advancement in Phase 5.2
   - Add deterministic unit tests for transitions, reset, subscriptions, and invalid configuration
 - 5.2 Implement fixed-step update loop where appropriate
+  - Implement a pure accumulator driven by explicit frame-delta seconds and a fixed SI time delta
+  - Advance only whole fixed steps and derive solver evaluation time from the integer step index
+  - Integrate the accumulator with the constant-acceleration Runtime through `advanceFrame`
+  - Default to 8 catch-up steps per frame, with a hard safety cap of 240; retain excess backlog
+  - Make each frame advancement transactional: publish only after every requested solver step succeeds
+  - Ensure idle/paused states do not accumulate frame time and reset clears step index plus backlog
+  - Add deterministic tests for partial frames, multi-step frames, backlog, pause/reset, invalid deltas, and overflow
 - 5.3 Implement 2D coordinate and scale mapping
 - 5.4 Implement Canvas/SVG rendering foundation
 - 5.5 Implement object and vector rendering primitives
