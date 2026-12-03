@@ -158,6 +158,13 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Draft lab/topic content must never appear in public directory cards, counts, or links. When no lab is published, render an honest localized empty state that explains the directory is being prepared and links only to an existing destination. Sort published records deterministically using their explicit order.
 - Rationale: Keep public discovery accurate, respect the content publication lifecycle, and avoid presenting unfinished experiments as available.
 
+### DEC-026 — Published topic pages require a published parent laboratory
+
+- Date: 2026-12-03
+- Decision: Generate localized physics topic pages only when the topic is published and its referenced parent laboratory is also published in the same locale.
+- Rule: Render authored topic Markdown, metadata, and learning objectives as a static Astro page. Do not expose drafts, infer availability from file existence, or imply an interactive experiment exists unless a real experiment implementation is registered.
+- Rationale: Keep public learning paths coherent and ensure educational content is reviewed before publication while allowing topic explanations to remain independent of future simulation UI.
+
 ## Change history
 
 ### 2026-11-26
