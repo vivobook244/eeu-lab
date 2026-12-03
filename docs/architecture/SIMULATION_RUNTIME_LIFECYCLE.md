@@ -33,11 +33,11 @@ configuration values and validates them before creating a controller.
 
 ## 3. Lifecycle states
 
-| State | Meaning |
-| --- | --- |
-| `idle` | Initialized at the initial solver state; not started |
-| `running` | The experiment has been started |
-| `paused` | The experiment is temporarily paused |
+| State      | Meaning                                                  |
+| ---------- | -------------------------------------------------------- |
+| `idle`     | Initialized at the initial solver state; not started     |
+| `running`  | The experiment has been started                          |
+| `paused`   | The experiment is temporarily paused                     |
 | `disposed` | Terminal state; commands no longer change the controller |
 
 Supported transitions:

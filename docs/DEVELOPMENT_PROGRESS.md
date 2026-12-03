@@ -697,6 +697,7 @@ Make TypeScript diagnostics an explicit deployment quality gate before the Astro
 - Phase remains IMPLEMENTED until Vercel logs show a clean diagnostics run and successful production build.
 
 **Limitations / deferred work**
+
 - TypeScript 6.0.3 is pinned intentionally for compatibility with `@astrojs/check 0.9.12`; revisit the toolchain when Astro's checker supports TypeScript 7.- Phase 1.1 remains IMPLEMENTED because `package-lock.json` is still not committed. Local development-server testing is waived under the agreed Vercel-based workflow.
 
 **Next**
@@ -1396,6 +1397,7 @@ Proceed to Phase 2 — Application Architecture, beginning with 2.1 Establish ap
 - Kept the layout server-rendered; no additional React hydration or client-side state was introduced.
 
 **Files updated or created**
+
 - `src/layouts/BaseLayout.astro` (new)- `src/pages/index.astro`
 - `docs/DEVELOPMENT_ROADMAP.md`
 - `docs/DEVELOPMENT_PROGRESS.md`
@@ -2791,7 +2793,7 @@ Run the complete quality gate. Fix all failures before marking Phase 4.1 VERIFIE
 - Desktop/mobile Playwright: 48/48 passed.
 - The temporary physics-documentation formatter workflow was removed from `main`.
 - Vercel reported `build-rate-limit` for the validation commit. The same production build completed successfully in GitHub Actions; this deployment limitation is not a source/build failure.
-**Artifacts verified**
+  **Artifacts verified**
 
 - `src/physics/constants/physical-constants.ts`
 - `src/physics/units/si-units.ts`- `tests/unit/physics/physical-constants.test.ts`
@@ -3253,7 +3255,6 @@ Proceed to Phase 5.1 — implement simulation lifecycle.
 
 Run the complete quality gate. Fix any failure before marking Phase 5.1 VERIFIED or proceeding to Phase 5.2.
 
-
 ### 2026-12-03 — Phase 4.8 constant-acceleration solver and reference tests verified
 
 **Phase:** 4 — Physics Domain Core  
@@ -3317,7 +3318,6 @@ Proceed to Phase 5.1 — implement the Simulation Runtime lifecycle.
 
 Run the complete quality gate. Fix any failure before marking Phase 5.1 VERIFIED or proceeding
 to Phase 5.2.
-
 
 ### 2026-12-03 — Phase 5.1 type-import correction
 

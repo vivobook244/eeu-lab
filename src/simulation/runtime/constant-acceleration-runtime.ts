@@ -62,9 +62,7 @@ function createSnapshot(
   });
 }
 
-class ConstantAccelerationRuntimeControllerImpl
-  implements ConstantAccelerationRuntimeController
-{
+class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationRuntimeController {
   private readonly listeners = new Set<() => void>();
   private readonly initialSnapshot: ConstantAccelerationRuntimeSnapshot;
   private snapshot: ConstantAccelerationRuntimeSnapshot;
@@ -201,9 +199,6 @@ export function createConstantAccelerationRuntimeController(
 
   return {
     valid: true,
-    value: new ConstantAccelerationRuntimeControllerImpl(
-      stepValidation.value,
-      initialState.value,
-    ),
+    value: new ConstantAccelerationRuntimeControllerImpl(stepValidation.value, initialState.value),
   };
 }
