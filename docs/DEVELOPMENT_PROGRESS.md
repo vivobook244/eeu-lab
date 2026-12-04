@@ -3741,4 +3741,3 @@ Proceed to Phase 5.7 — handle resize, visibility, and cleanup.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 5.7 VERIFIED or proceeding to Phase 5.8.
-
