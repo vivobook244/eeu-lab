@@ -13,7 +13,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `811d1a6197026abce988434d5184246afc089356`
-- Latest implementation commit: `811d1a6197026abce988434d5184246afc089356`
+- Latest implementation commit: `595e090dd7e6249c016be305f2f10c6b251496f6`
 - Next planned work: Complete Phase 5.6 runtime-to-React snapshot synchronization. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 
 ## Status definitions
@@ -3664,6 +3664,10 @@ Proceed to Phase 5.6 — synchronize Runtime snapshots with React rendering.
 - `docs/DECISIONS.md` — DEC-041
 - `docs/DEVELOPMENT_ROADMAP.md`
 - `docs/DEVELOPMENT_PROGRESS.md`
+
+**Implementation commit**
+
+- [`595e090`](https://github.com/vivobook244/eeu-lab/commit/595e090dd7e6249c016be305f2f10c6b251496f6) — `feat(simulation): connect runtime snapshots to React rendering`
 
 **Validation**
 
