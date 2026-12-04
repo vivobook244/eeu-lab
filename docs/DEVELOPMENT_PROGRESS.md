@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-04
 - Active branch: `main`
 - Current phase: Phase 5 — Simulation Runtime and Rendering (in progress)
-- Current subphase: 5.7 — Handle resize, visibility, and cleanup (IMPLEMENTED; automated validation pending)
+- Current subphase: 5.8 — Validate runtime behavior and performance (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -144,8 +144,10 @@ This file is append-only in practice: add new dated entries and preserve earlier
   unit tests, production build, and 48/48 desktop/mobile E2E passed; Vercel status SUCCESS.
 - **5.6 — Synchronize runtime state with rendering** — VERIFIED: Run `47258621663`; 73/73 unit tests,
   production build, 48/48 desktop/mobile E2E, diagnostics, lint, formatting, and Vercel all passed.
-- **5.7 — Handle resize, visibility, and cleanup** — IMPLEMENTED: Injectable frame scheduler, visibility
-  pause policy, ResizeObserver adapter, and deterministic cleanup tests; validation pending.
+- **5.7 — Handle resize, visibility, and cleanup** — VERIFIED: Run `47259743418`; 81/81 unit tests,
+  production build, 48/48 desktop/mobile E2E, diagnostics, lint, formatting, and Vercel all passed.
+- **5.8 — Validate runtime behavior and performance** — IMPLEMENTED: Runtime-to-SVG integration and
+  deterministic frame-work budget tests; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3745,3 +3747,63 @@ Proceed to Phase 5.7 — handle resize, visibility, and cleanup.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 5.7 VERIFIED or proceeding to Phase 5.8.
+
+### 2026-12-04 — Phase 5.7 browser lifecycle adapters verified
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.7 — Handle resize, visibility, and cleanup  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47259743418](https://github.com/vivobook244/eeu-lab/actions/runs/47259743418): SUCCESS for commit `372f30680bd2010a1cd1e87d3720730d49055f9b`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 64 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 17 test files, 81/81 unit tests passed.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel commit status: SUCCESS.
+
+**Artifacts verified**
+
+- `src/simulation/runtime/runtime-frame-scheduler.ts`
+- `src/visualization/observe-element-size.ts`
+- `src/components/react/simulation/use-constant-acceleration-runtime-scheduler.ts`
+- `src/components/react/simulation/use-observed-element-size.ts`
+- `tests/unit/simulation/runtime-frame-scheduler.test.ts`
+- `tests/unit/visualization/observe-element-size.test.ts`
+- `docs/architecture/RUNTIME_BROWSER_LIFECYCLE.md`
+
+**Next**
+
+Proceed to Phase 5.8 — validate Runtime behavior and rendering performance.
+
+### 2026-12-04 — Phase 5.8 Runtime-to-SVG integration QA implemented
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.8 — Validate runtime behavior and performance  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added an integration scene that consumes the immutable Runtime snapshot, maps SI world coordinates to screen pixels, and renders the result through the accessible SVG viewport and scene primitives.
+- Verified that the rendered particle position, trajectory, and velocity vector correspond to the same authoritative solver snapshot.
+- Added deterministic coverage for partial frames, single-publication behavior, and the configured per-frame catch-up work budget.
+- Kept performance assertions based on bounded deterministic work rather than fragile wall-clock thresholds.
+- Documented the QA matrix and the limitation that the current public-site Playwright suite does not yet exercise a learner-facing live simulation route; that journey belongs to Phase 7 integration.
+
+**Artifacts**
+
+- `tests/integration/simulation/runtime-visualization-integration.test.tsx`
+- `docs/testing/RUNTIME_RENDERING_QA.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 5.8 VERIFIED or proceeding to Phase 6.
+

@@ -413,6 +413,13 @@ Exit criteria: physics calculations are deterministic, independently testable, a
   - Keep browser APIs in the React/adapter boundary; the Runtime scheduler core receives an injectable host for deterministic tests
   - Add fake-host tests for frame deltas, pause/resume, hidden/visible transitions, invalid timestamps, failed advances, resize entries, and disposal
 - 5.8 Validate runtime behavior and performance
+  - Add integration coverage from the authoritative Runtime snapshot through world-to-screen mapping to the SVG viewport and scene primitives
+  - Verify particle, trajectory, axis, and velocity-vector geometry against the same solver snapshot and explicit SI-to-pixel mapping
+  - Verify partial frames do not publish a new snapshot and multi-step frames publish one committed snapshot
+  - Verify per-frame solver work respects the configured catch-up limit and excess backlog remains deterministic
+  - Verify invalid runtime advancement does not render partial or non-finite scene state
+  - Use deterministic work-count assertions instead of fragile wall-clock performance thresholds
+  - Document the automated QA matrix, current browser coverage, and deferred live-experiment E2E journey for Phase 7
 
 Exit criteria: a test model can be simulated and rendered reliably without coupling solver logic to rendering.
 
