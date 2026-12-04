@@ -13,7 +13,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `d8acdbf1a3a1757055bbeead873c33e4583b88ac`
-- Latest implementation commit: `d8acdbf1a3a1757055bbeead873c33e4583b88ac`
+- Latest implementation commit: `c96e1c23921dd3d47de42df51a20b2e96247a80a`
 - Next planned work: Validate Phase 6.2 chart-data adapter, then proceed to Phase 6.3 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 
 ## Status definitions
@@ -3935,7 +3935,7 @@ Proceed to Phase 6.2 — implement chart integration and shared data contracts.
 
 **Validation**
 
-- First CI attempt found incorrect relative import paths in the new test file; Astro diagnostics reported 4 TypeScript errors. The imports were corrected in commit `FIXME` before re-running the complete quality gate.
+- First CI attempt found incorrect relative import paths in the new test file; Astro diagnostics reported 4 TypeScript errors. The imports were corrected in commit `c96e1c2` before re-running the complete quality gate.
 - Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
 
 **Next**
