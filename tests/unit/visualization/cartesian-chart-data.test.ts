@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createKinematicsGraphData } from "../../src/simulation/graph/kinematics-graph-data";
-import type { KinematicsMeasurementSeries } from "../../src/simulation/measurement/kinematics-measurement";
-import { createCartesianChartData } from "../../src/visualization/cartesian-chart-data";
+import { createKinematicsGraphData } from "../../../src/simulation/graph/kinematics-graph-data";
+import type { KinematicsMeasurementSeries } from "../../../src/simulation/measurement/kinematics-measurement";
+import { createCartesianChartData } from "../../../src/visualization/cartesian-chart-data";
 
 function createGraphData(samples: KinematicsMeasurementSeries["samples"]) {
   return createKinematicsGraphData({

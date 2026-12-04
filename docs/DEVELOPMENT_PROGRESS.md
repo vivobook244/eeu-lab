@@ -3935,6 +3935,7 @@ Proceed to Phase 6.2 — implement chart integration and shared data contracts.
 
 **Validation**
 
+- First CI attempt found incorrect relative import paths in the new test file; Astro diagnostics reported 4 TypeScript errors. The imports were corrected in commit `FIXME` before re-running the complete quality gate.
 - Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
 
 **Next**
