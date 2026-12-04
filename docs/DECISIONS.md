@@ -323,7 +323,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: One recorder owns one fixed simulation delta. Append only finite samples whose time matches the source step and whose step index is strictly greater than the previous recorded step. Return immutable series snapshots; reset explicitly. Do not introduce wall-clock timestamps, synthetic samples, UI/browser dependencies, or silent sample reordering.
 - Rationale: Keep measurement collection deterministic and traceable to the authoritative simulation timeline, including when a documented subset of steps is sampled.
 
-
 ### DEC-047 — Quantity-separated kinematics chart axes
 
 - Date: 2026-12-04
