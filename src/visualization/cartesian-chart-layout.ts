@@ -39,7 +39,8 @@ export function createNumericAxisScale(
   const rawStep = range / (targetTickCount - 1);
   const magnitude = 10 ** Math.floor(Math.log10(rawStep));
   const normalizedStep = rawStep / magnitude;
-  const multiplier = normalizedStep <= 1 ? 1 : normalizedStep <= 2 ? 2 : normalizedStep <= 5 ? 5 : 10;
+  const multiplier =
+    normalizedStep <= 1 ? 1 : normalizedStep <= 2 ? 2 : normalizedStep <= 5 ? 5 : 10;
   const tickStep = multiplier * magnitude;
 
   if (!Number.isFinite(tickStep) || tickStep <= 0) {
@@ -90,7 +91,8 @@ export function mapNumericValueToRange(
   }
 
   const mapped =
-    rangeStart + ((value - scale.minimum) / (scale.maximum - scale.minimum)) * (rangeEnd - rangeStart);
+    rangeStart +
+    ((value - scale.minimum) / (scale.maximum - scale.minimum)) * (rangeEnd - rangeStart);
 
   if (!Number.isFinite(mapped)) {
     throw new RangeError("Chart mapping produced a non-finite screen coordinate");
