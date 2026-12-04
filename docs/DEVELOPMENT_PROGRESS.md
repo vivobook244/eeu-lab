@@ -7,14 +7,14 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-04
 - Active branch: `main`
 - Current phase: Phase 6 — Measurement and Graphing (in progress)
-- Current subphase: 6.1 — Implement live measurement presentation (IMPLEMENTED; automated validation pending)
+- Current subphase: 6.2 — Implement chart integration and shared data contracts (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `ba0cce2dc521519256cdc9684391f39205e01ced`
-- Latest implementation commit: `559770430a77e600bd7f7a406dd5f692d9863645`
-- Next planned work: Complete Phase 6.1 measurement presentation validation, then proceed to Phase 6.2 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
+- Latest phase artifact commit: `d8acdbf1a3a1757055bbeead873c33e4583b88ac`
+- Latest implementation commit: `d8acdbf1a3a1757055bbeead873c33e4583b88ac`
+- Next planned work: Validate Phase 6.2 chart-data adapter, then proceed to Phase 6.3 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 
 ## Status definitions
 
@@ -148,8 +148,10 @@ This file is append-only in practice: add new dated entries and preserve earlier
   production build, 48/48 desktop/mobile E2E, diagnostics, lint, formatting, and Vercel all passed.
 - **5.8 — Validate runtime behavior and performance** — VERIFIED: Run `47260528261`; 85/85 unit tests,
   production build, 48/48 desktop/mobile E2E, diagnostics, lint, formatting, and Vercel all passed.
-- **6.1 — Implement live measurement presentation** — IMPLEMENTED: Accessible SI measurement panel,
-  locale-aware number formatting, and empty-state handling; validation pending.
+- **6.1 — Implement live measurement presentation** — VERIFIED: Run `47261170343`; Astro diagnostics,
+  ESLint, Prettier, Vitest, production build, 48/48 desktop/mobile Playwright, and Vercel all passed.
+- **6.2 — Implement chart integration and shared data contracts** — IMPLEMENTED: Renderer-neutral Cartesian
+  chart adapter maps typed kinematics graph series to shared x/y points; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3879,3 +3881,63 @@ Proceed to Phase 6 — Measurement and Graphing.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 6.1 VERIFIED or proceeding to Phase 6.2.
+
+
+### 2026-12-04 — Phase 6.1 live measurement presentation verified
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.1 — Implement live measurement presentation  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47261170343](https://github.com/vivobook244/eeu-lab/actions/runs/47261170343): SUCCESS for commit `d8acdbf1a3a1757055bbeead873c33e4583b88ac`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 68 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 19 test files passed.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel commit status: SUCCESS.
+
+**Artifacts verified**
+
+- `src/components/react/simulation/KinematicsMeasurementPanel.tsx`
+- `src/components/react/simulation/format-measurement-value.ts`
+- `tests/unit/visualization/kinematics-measurement-panel.test.tsx`
+- `docs/architecture/MEASUREMENT_PRESENTATION.md`
+
+**Next**
+
+Proceed to Phase 6.2 — implement chart integration and shared data contracts.
+
+### 2026-12-04 — Phase 6.2 chart-data adapter implemented
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.2 — Implement chart integration and shared data contracts  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a renderer-neutral Cartesian chart contract with explicit time-axis metadata, model provenance, fixed simulation delta, quantity identifiers, SI unit symbols, and ordered numeric x/y points.
+- Added a pure adapter from the existing discriminated KinematicsGraphData contract; position, velocity, and acceleration remain separate series and retain their own units.
+- Preserved source point order, signed values, empty series, and exact numeric values; no physics calculation, unit conversion, rounding, sorting, or chart-library dependency was introduced.
+- Added focused tests for all three quantities, units, metadata, sample ordering, signed values, empty data, and immutability of source graph data.
+- Recorded DEC-045 and Phase 6.2 acceptance criteria.
+
+**Artifacts**
+
+- `src/visualization/cartesian-chart-data.ts`
+- `tests/unit/visualization/cartesian-chart-data.test.ts`
+- `docs/architecture/CARTESIAN_CHART_DATA.md`
+- `docs/DECISIONS.md` — DEC-045
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 6.2 VERIFIED or proceeding to Phase 6.3.
+

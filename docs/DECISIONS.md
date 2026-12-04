@@ -308,3 +308,11 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Present kinematics measurements through a reusable React panel that accepts the existing immutable measurement sample contract and a locale-specific message set.
 - Rule: Display time, position, velocity, and acceleration with explicit SI units. Localize numeric separators/formatting only; do not mutate, round, convert, or relabel the underlying measurement data. Include source step provenance and a deliberate empty state. Keep labels supplied by the UI message layer rather than embedding localized strings in domain contracts.
 - Rationale: Keep scientific data stable and traceable while making measurement presentation readable in both supported locales.
+
+
+### DEC-045 — Renderer-neutral Cartesian chart data boundary
+
+- Date: 2026-12-04
+- Decision: Convert domain-specific KinematicsGraphData into a small renderer-neutral Cartesian chart contract at the Visualization boundary.
+- Rule: Preserve model provenance, fixed simulation delta, axis quantity/unit, per-series quantity/unit, exact numeric values, and source order. Keep physically distinct quantities as separate series. The adapter must not calculate physics, round or convert units, sort samples, or depend on a chart-rendering library.
+- Rationale: Allow SVG, Canvas, or a future chart library to consume one stable presentation contract without coupling the physics and measurement domains to a renderer.

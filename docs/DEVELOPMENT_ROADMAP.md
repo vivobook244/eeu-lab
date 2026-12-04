@@ -434,6 +434,14 @@ Exit criteria: a test model can be simulated and rendered reliably without coupl
   - Handle non-finite display inputs defensively without allowing Infinity or NaN into the visible panel
   - Add server-rendered component tests for empty state, populated values, signed quantities, units, and locale formatting
 - 6.2 Implement chart integration and shared data contracts
+  - Define a renderer-neutral Cartesian chart data contract with numeric x/y coordinates
+  - Preserve source model identity, fixed simulation delta, axis quantity/unit, series quantity/unit, and point order
+  - Adapt the existing discriminated KinematicsGraphData contract into the shared Cartesian format
+  - Keep position, velocity, and acceleration as separate unit-aware series
+  - Preserve exact SI values and signed values; do not round, sort, or convert units in the adapter
+  - Support empty series without inventing points
+  - Keep the adapter pure and independent of React, SVG, Canvas, and third-party chart libraries
+  - Add tests for metadata, all quantities/units, order, signed values, empty input, and source immutability
 - 6.3 Implement time-series data collection
 - 6.4 Implement graph axes, units, and labels
 - 6.5 Implement graph interaction and synchronization
