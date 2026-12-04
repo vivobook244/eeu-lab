@@ -22,7 +22,11 @@ export interface GLBState {
   readonly accelerationMPerS2: AccelerationMPerS2;
 }
 
-export type GLBOutputField = "timeS" | "positionM" | "velocityMPerS" | "accelerationMPerS2";
+export type GLBOutputField =
+  | "timeS"
+  | "positionM"
+  | "velocityMPerS"
+  | "accelerationMPerS2";
 
 export interface GLBOutputIssue {
   readonly field: GLBOutputField;
