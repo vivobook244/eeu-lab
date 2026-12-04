@@ -35,11 +35,7 @@ A consumer can derive visible values directly:
 ```tsx
 const snapshot = useConstantAccelerationRuntimeSnapshot(runtime);
 
-return (
-  <output aria-live="polite">
-    {snapshot.step.elapsedTimeS.toFixed(2)} s
-  </output>
-);
+return <output aria-live="polite">{snapshot.step.elapsedTimeS.toFixed(2)} s</output>;
 ```
 
 Do not store the snapshot in `useState`, recalculate physics in React, or call `advanceFrame` from the hook. User controls issue explicit lifecycle commands to the controller.

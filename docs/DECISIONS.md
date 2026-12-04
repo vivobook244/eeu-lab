@@ -288,7 +288,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rationale: Remove duplicated page-shell wiring while preserving Astro-first rendering, consistent
   navigation/footer behavior, and clear page ownership.
 
-
 ### DEC-041 — React external-store adapter for Runtime snapshots
 
 - Date: 2026-12-04
