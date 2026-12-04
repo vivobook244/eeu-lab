@@ -343,3 +343,10 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Validate the constant-acceleration data pipeline with deterministic integration tests from validated solver input through fixed-step snapshots, measurements, graph series, and Cartesian chart points.
 - Rule: The solver is authoritative. Compare solver values against the analytical reference equations with an explicit relative tolerance of `1e-12`; require exact preservation of source values, times, step indices, units, and order in recorder/adapters. Cover signed and zero-valued physical parameters, partial sampling, empty data, and rejection of invalid solver output. Do not recompute physics in production adapters, interpolate, round, or synthesize samples.
 - Rationale: Prove that numerical values remain traceable to the same source simulation state across all measurement and visualization layers.
+
+### DEC-050 — GLB as the zero-acceleration specialization
+
+- Date: 2026-12-04
+- Decision: Define GLB as one-dimensional straight-line motion with constant signed velocity and exactly zero acceleration.
+- Rule: The learner-facing GLB contract exposes initial position, constant velocity, and non-negative elapsed time in SI units. It does not expose acceleration as an editable parameter. The dedicated GLB solver should reuse the existing constant-acceleration solver with acceleration fixed to zero; do not duplicate the production equation. Keep signed position/velocity valid and reject non-finite inputs or outputs explicitly.
+- Rationale: Preserve one authoritative analytical implementation while keeping the GLB scientific model and learner controls simpler than GLBB.

@@ -487,6 +487,13 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
 ### Phase 7 — First Simulation: Linear Motion
 
 - 7.1 Specify GLB scientific model and assumptions
+  - Define one-dimensional straight-line motion with constant signed velocity and zero acceleration
+  - Specify position, velocity, acceleration, elapsed-time, and SI-unit contracts
+  - Define coordinate sign convention, initial-state behavior, and valid input domain
+  - Document idealizations and exclusions such as friction, collisions, turning, and multi-dimensional motion
+  - Provide reference cases for positive, negative, and zero velocity and signed initial position
+  - Define numerical, validation, and determinism requirements for the GLB solver
+  - Reuse the constant-acceleration solver with acceleration fixed at zero rather than duplicating the production equation
 - 7.2 Implement and test GLB solver
 - 7.3 Specify GLBB scientific model and assumptions
 - 7.4 Implement and test GLBB solver
