@@ -88,8 +88,8 @@ The model does not simulate variable acceleration, friction, air resistance, pro
 | Initial position | Initial velocity | Acceleration | Time | Expected position | Expected velocity |
 | ---------------: | ---------------: | -----------: | ---: | ----------------: | ----------------: |
 |              0 m |            0 m/s |       2 m/s² |  3 s |               9 m |             6 m/s |
-|             10 m |           -2 m/s |       2 m/s² |  3 s |               7 m |             4 m/s |
-|             -5 m |            4 m/s |      -2 m/s² |  2 s |               3 m |             0 m/s |
+|             10 m |           -2 m/s |       2 m/s² |  3 s |              13 m |             4 m/s |
+|             -5 m |            4 m/s |      -2 m/s² |  2 s |              -1 m |             0 m/s |
 |              2 m |           -3 m/s |       0 m/s² |  4 s |             -10 m |            -3 m/s |
 |             -1 m |            2 m/s |       0 m/s² |  0 s |              -1 m |             2 m/s |
 

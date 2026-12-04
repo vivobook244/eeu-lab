@@ -509,6 +509,11 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Define finite-input, overflow, precision, and determinism requirements for the GLBB solver
   - Reuse the authoritative constant-acceleration model/solver rather than duplicating the production equations
 - 7.4 Implement and test GLBB solver
+  - Add dedicated GLBB input, parameter, state, and result contracts
+  - Validate finite signed initial position, initial velocity, and acceleration and finite non-negative elapsed time without coercion
+  - Delegate evaluation to the authoritative constant-acceleration solver rather than duplicating equations
+  - Preserve exact SI values and full numeric precision; reject non-finite computed position or velocity explicitly
+  - Test analytical reference cases, zero-time initial state, signed quantities, zero-acceleration equivalence with GLB, invalid input, overflow, and determinism
 - 7.5 Build parameter controls
 - 7.6 Integrate visualization and runtime
 - 7.7 Integrate measurements and graphs
