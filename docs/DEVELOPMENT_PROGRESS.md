@@ -4232,3 +4232,27 @@ Phase 6 is complete. Proceed to Phase 7.1 — specify the GLB scientific model a
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 7.1 VERIFIED or proceeding to Phase 7.2.
+
+### 2026-12-04 — Phase 7.1 GLB scientific model specification verified
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.1 — Specify GLB scientific model and assumptions  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- Browser E2E workflow [47279443277](https://github.com/vivobook244/eeu-lab/actions/runs/47279443277): SUCCESS for commit `cb30f4edab07a185f160c5121105ca13f67d4722`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 79 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 25 test files, 120/120 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 48/48 passed.
+- Vercel commit status: SUCCESS.
+
+**Outcome**
+
+The GLB specification defines constant signed velocity on a fixed one-dimensional axis, zero acceleration, SI quantities, input domain, sign behavior, assumptions, exclusions, reference cases, and the implementation/verification requirements for Phase 7.2.
+
+**Next**
+
+Proceed to Phase 7.2 — implement and test the GLB solver.

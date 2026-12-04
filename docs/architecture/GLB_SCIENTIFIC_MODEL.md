@@ -1,6 +1,6 @@
 # GLB Scientific Model Specification
 
-**Status:** Proposed engineering baseline  
+**Status:** Verified scientific specification  
 **Phase:** 7.1 — Specify GLB scientific model and assumptions  
 **Last reviewed:** 2026-12-04
 

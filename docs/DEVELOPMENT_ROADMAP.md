@@ -495,6 +495,11 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Define numerical, validation, and determinism requirements for the GLB solver
   - Reuse the constant-acceleration solver with acceleration fixed at zero rather than duplicating the production equation
 - 7.2 Implement and test GLB solver
+  - Add a dedicated GLB input/result contract for initial position, constant signed velocity, and elapsed time
+  - Validate finite signed position/velocity and finite non-negative elapsed time without coercion
+  - Fix acceleration to exactly zero and delegate calculation to the authoritative constant-acceleration solver
+  - Preserve SI values and full numeric precision; report non-finite computed position explicitly
+  - Test the specification reference cases, zero-time initial state, stationary motion, both velocity directions, invalid input, overflow, and determinism
 - 7.3 Specify GLBB scientific model and assumptions
 - 7.4 Implement and test GLBB solver
 - 7.5 Build parameter controls
