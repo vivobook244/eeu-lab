@@ -336,3 +336,11 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Use one selected simulation time for pointer and keyboard inspection across all quantity-specific chart panels.
 - Rule: Pointer movement selects the nearest recorded time; keyboard navigation uses Left/Right, Home, End, and Escape. Every panel independently selects its nearest source point and displays its own value/unit while sharing one vertical time guide. Preserve source order; do not sort, interpolate, synthesize, or mutate samples. Pointer leave clears transient selection. Do not change Runtime state or advance the simulation from chart interactions.
 - Rationale: Make chart inspection consistent across physically distinct quantities while keeping the chart a read-only visualization of recorded simulation data.
+
+
+### DEC-049 — Cross-layer numerical consistency validation
+
+- Date: 2026-12-04
+- Decision: Validate the constant-acceleration data pipeline with deterministic integration tests from validated solver input through fixed-step snapshots, measurements, graph series, and Cartesian chart points.
+- Rule: The solver is authoritative. Compare solver values against the analytical reference equations with an explicit relative tolerance of `1e-12`; require exact preservation of source values, times, step indices, units, and order in recorder/adapters. Cover signed and zero-valued physical parameters, partial sampling, empty data, and rejection of invalid solver output. Do not recompute physics in production adapters, interpolate, round, or synthesize samples.
+- Rationale: Prove that numerical values remain traceable to the same source simulation state across all measurement and visualization layers.

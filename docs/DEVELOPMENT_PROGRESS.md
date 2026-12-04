@@ -4148,3 +4148,35 @@ Pointer and keyboard inspection now select one recorded simulation time across a
 **Next**
 
 Proceed to Phase 6.6 — validate numerical consistency between solver, measurements, and graphs.
+
+
+### 2026-12-04 — Phase 6.6 numerical consistency validation implemented
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.6 — Validate numerical consistency between solver, measurements, and graphs  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added deterministic integration coverage spanning validated model input, fixed-step snapshots, the analytical solver, measurement recorder, graph adapter, and Cartesian chart adapter.
+- Compared solver output with the analytical constant-acceleration equations using a documented relative tolerance of `1e-12).
+- Verified exact preservation of solver values, sample times, step indices, SI units, source ordering, and partial sampling across downstream layers.
+- Covered zero, positive, and negative acceleration, signed initial velocity, nonzero/negative initial position, empty measurements, and rejected non-finite solver output.
+- Verified selected chart points resolve to the same recorded source sample without interpolation or rounding.
+- Recorded DEC-049 and the numerical-consistency architecture.
+
+**Artifacts**
+
+- `tests/integration/kinematics-numerical-consistency.test.ts`
+- `docs/architecture/NUMERICAL_CONSISTENCY_VALIDATION.md`
+- `docs/DECISIONS.md` — DEC-049
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 6.6 VERIFIED.
