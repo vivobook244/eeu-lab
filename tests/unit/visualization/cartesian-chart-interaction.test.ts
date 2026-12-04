@@ -17,17 +17,29 @@ const data: CartesianChartData = {
     {
       quantity: "position",
       unitSymbol: "m",
-      points: [{ x: 0, y: 0 }, { x: 0.5, y: 1 }, { x: 1, y: 4 }],
+      points: [
+        { x: 0, y: 0 },
+        { x: 0.5, y: 1 },
+        { x: 1, y: 4 },
+      ],
     },
     {
       quantity: "velocity",
       unitSymbol: "m/s",
-      points: [{ x: 0, y: 0 }, { x: 0.5, y: 2 }, { x: 1, y: 4 }],
+      points: [
+        { x: 0, y: 0 },
+        { x: 0.5, y: 2 },
+        { x: 1, y: 4 },
+      ],
     },
     {
       quantity: "acceleration",
       unitSymbol: "m/s²",
-      points: [{ x: 0, y: 4 }, { x: 0.5, y: 4 }, { x: 1, y: 4 }],
+      points: [
+        { x: 0, y: 4 },
+        { x: 0.5, y: 4 },
+        { x: 1, y: 4 },
+      ],
     },
   ],
 };

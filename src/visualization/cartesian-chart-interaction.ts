@@ -23,10 +23,7 @@ export function getChartInteractionTimes(data: CartesianChartData): readonly num
   return times;
 }
 
-export function getNearestChartTime(
-  times: readonly number[],
-  targetTimeS: number,
-): number | null {
+export function getNearestChartTime(times: readonly number[], targetTimeS: number): number | null {
   if (!Number.isFinite(targetTimeS)) throw new RangeError("Target chart time must be finite");
 
   let nearestTime: number | null = null;
