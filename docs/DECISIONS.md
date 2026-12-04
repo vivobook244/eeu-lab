@@ -294,3 +294,11 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Connect React rendering to the authoritative Simulation Runtime through a narrow `useSyncExternalStore` adapter.
 - Rule: The adapter passes the Runtime controller's stable `subscribe` and `getSnapshot` methods to React and uses the same cached snapshot getter for server rendering. React derives presentation from immutable snapshots and must not mirror authoritative solver state into local state. The Runtime remains independent of React and browser scheduling. The component that owns the Runtime instance is responsible for keeping its identity stable; animation scheduling and lifecycle cleanup remain in Phase 5.7.
 - Rationale: Keep Runtime as the single source of truth while allowing React to re-render consistently when immutable snapshots are published, without introducing a global state library or coupling the Runtime to React.
+
+
+### DEC-042 — Explicit browser scheduling, visibility, resize, and cleanup boundary
+
+- Date: 2026-12-04
+- Decision: Keep browser animation scheduling and element-size observation in adapters around the framework-independent Runtime and Visualization layers.
+- Rule: A frame scheduler receives an injectable host, uses the first animation-frame timestamp only as a baseline, and passes subsequent elapsed seconds to the fixed-step Runtime. When the document becomes hidden, pause a running simulation and require an explicit resume after visibility returns. Cancel pending frames and remove Runtime/visibility subscriptions on disposal. A ResizeObserver adapter reports finite, non-negative CSS-pixel dimensions and disconnects on cleanup. The Runtime itself must not import browser APIs.
+- Rationale: Prevent background-tab time jumps, keep simulation progression deterministic and testable, make viewport sizing responsive without mutating physical state, and guarantee browser resources are released with the owning island.

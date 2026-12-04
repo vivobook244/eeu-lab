@@ -7,7 +7,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-04
 - Active branch: `main`
 - Current phase: Phase 5 — Simulation Runtime and Rendering (in progress)
-- Current subphase: 5.6 — Synchronize runtime state with rendering (IMPLEMENTED; automated validation pending)
+- Current subphase: 5.7 — Handle resize, visibility, and cleanup (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -142,8 +142,10 @@ This file is append-only in practice: add new dated entries and preserve earlier
   and 48/48 desktop/mobile E2E passed with diagnostics, lint, formatting, and production build.
 - **5.5 — Implement object and vector rendering primitives** — VERIFIED: Run `47246625942`; 70/70
   unit tests, production build, and 48/48 desktop/mobile E2E passed; Vercel status SUCCESS.
-- **5.6 — Synchronize runtime state with rendering** — IMPLEMENTED: React external-store adapter
-  consumes immutable Runtime snapshots; automated validation pending.
+- **5.6 — Synchronize runtime state with rendering** — VERIFIED: Run `47258621663`; 73/73 unit tests,
+  production build, 48/48 desktop/mobile E2E, diagnostics, lint, formatting, and Vercel all passed.
+- **5.7 — Handle resize, visibility, and cleanup** — IMPLEMENTED: Injectable frame scheduler, visibility
+  pause policy, ResizeObserver adapter, and deterministic cleanup tests; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3676,3 +3678,67 @@ Proceed to Phase 5.6 — synchronize Runtime snapshots with React rendering.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 5.6 VERIFIED or proceeding to Phase 5.7.
+
+### 2026-12-04 — Phase 5.6 Runtime-to-React adapter verified
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.6 — Synchronize runtime state with rendering  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47258621663](https://github.com/vivobook244/eeu-lab/actions/runs/47258621663): SUCCESS for commit `c71d8a5160b29c1063615bebd16445ef15d02d9f`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 58 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 15 test files, 73/73 unit tests passed.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel commit status: SUCCESS.
+
+**Artifacts verified**
+
+- `src/components/react/simulation/use-constant-acceleration-runtime-snapshot.ts`
+- `tests/integration/simulation/runtime-rendering-adapter.test.tsx`
+- `docs/architecture/RUNTIME_RENDERING_ADAPTER.md`
+
+**Next**
+
+Proceed to Phase 5.7 — handle resize, visibility, and cleanup.
+
+### 2026-12-04 — Phase 5.7 browser lifecycle adapters implemented
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.7 — Handle resize, visibility, and cleanup  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added an injectable animation-frame scheduler that advances the Runtime from monotonic frame timestamps without coupling the Runtime to browser APIs.
+- Established the first frame as a timestamp baseline; subsequent frame deltas are supplied in seconds to the fixed-step Runtime.
+- Paused a running simulation when the document becomes hidden and required explicit user resume when it becomes visible again.
+- Paired every scheduled frame, Runtime subscription, visibility listener, and ResizeObserver with deterministic cleanup.
+- Added a React effect adapter for browser scheduling and a ResizeObserver-backed element-size hook that reports CSS-pixel dimensions.
+- Added deterministic fake-host tests for frame progression, pause/resume, visibility, invalid timestamps, errors, and disposal; added resize observer tests for valid entries and cleanup.
+- Recorded DEC-042 and expanded Phase 5.7 roadmap acceptance criteria.
+
+**Artifacts**
+
+- `src/simulation/runtime/runtime-frame-scheduler.ts`
+- `src/visualization/observe-element-size.ts`
+- `src/components/react/simulation/use-constant-acceleration-runtime-scheduler.ts`
+- `src/components/react/simulation/use-observed-element-size.ts`
+- `tests/unit/simulation/runtime-frame-scheduler.test.ts`
+- `tests/unit/visualization/observe-element-size.test.ts`
+- `docs/architecture/RUNTIME_BROWSER_LIFECYCLE.md`
+- `docs/DECISIONS.md` — DEC-042
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 5.7 VERIFIED or proceeding to Phase 5.8.
+

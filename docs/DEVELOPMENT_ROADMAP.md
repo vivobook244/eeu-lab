@@ -402,6 +402,16 @@ Exit criteria: physics calculations are deterministic, independently testable, a
   - Add integration tests for initial, advanced, paused, and disposed snapshots rendered through the adapter
   - Document Runtime ownership, adapter usage, stable controller identity, and the boundary with Phase 5.7 scheduling/cleanup
 - 5.7 Handle resize, visibility, and cleanup
+  - Add a framework-independent, injectable frame scheduler that feeds elapsed frame seconds to the Runtime fixed-step controller
+  - Establish a first-frame timestamp baseline and never advance simulation time from React render frequency
+  - Pause a running simulation when the document becomes hidden; do not silently catch up or automatically resume when it becomes visible
+  - Require an explicit resume command after a visibility pause
+  - Stop and cancel pending animation frames when the Runtime pauses, resets, is disposed, or the owning React island unmounts
+  - Subscribe to Runtime lifecycle changes and pair every subscription with cleanup
+  - Add a ResizeObserver adapter that reports finite, non-negative CSS-pixel content-box dimensions without changing physical state
+  - Disconnect ResizeObserver instances and remove visibility listeners during cleanup
+  - Keep browser APIs in the React/adapter boundary; the Runtime scheduler core receives an injectable host for deterministic tests
+  - Add fake-host tests for frame deltas, pause/resume, hidden/visible transitions, invalid timestamps, failed advances, resize entries, and disposal
 - 5.8 Validate runtime behavior and performance
 
 Exit criteria: a test model can be simulated and rendered reliably without coupling solver logic to rendering.
