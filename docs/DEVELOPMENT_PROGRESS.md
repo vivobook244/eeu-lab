@@ -14,6 +14,7 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
 - Latest phase artifact commit: `d8acdbf1a3a1757055bbeead873c33e4583b88ac`
 - Latest implementation commit: `c96e1c23921dd3d47de42df51a20b2e96247a80a`
+- Latest documentation formatting commit: `9a0b0c5cfa1bd17b579eec179925fe3f4e254b07`
 - Next planned work: Validate Phase 6.2 chart-data adapter, then proceed to Phase 6.3 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 
 ## Status definitions
