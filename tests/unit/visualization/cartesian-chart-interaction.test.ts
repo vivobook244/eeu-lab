@@ -32,6 +32,9 @@ const data: CartesianChartData = {
   ],
 };
 
+const positionSeries = data.series[0]!;
+const velocitySeries = data.series[1]!;
+
 describe("Cartesian chart interaction", () => {
   it("uses the source timeline without sorting or duplicating timestamps", () => {
     expect(getChartInteractionTimes(data)).toEqual([0, 0.5, 1]);
@@ -44,8 +47,8 @@ describe("Cartesian chart interaction", () => {
   });
 
   it("finds the nearest sample independently in each quantity series", () => {
-    expect(getNearestSeriesPoint(data.series[1], 0.72)).toEqual({ x: 0.5, y: 2 });
-    expect(getNearestSeriesPoint({ ...data.series[0], points: [] }, 0.5)).toBeNull();
+    expect(getNearestSeriesPoint(velocitySeries, 0.72)).toEqual({ x: 0.5, y: 2 });
+    expect(getNearestSeriesPoint({ ...positionSeries, points: [] }, 0.5)).toBeNull();
   });
 
   it("maps pointer coordinates to simulation time and ignores plot margins", () => {
@@ -68,7 +71,7 @@ describe("Cartesian chart interaction", () => {
 
   it("rejects non-finite interaction inputs", () => {
     expect(() => getNearestChartTime([0, Number.NaN], 0)).toThrow(RangeError);
-    expect(() => getNearestSeriesPoint(data.series[0], Number.NaN)).toThrow(RangeError);
+    expect(() => getNearestSeriesPoint(positionSeries, Number.NaN)).toThrow(RangeError);
     expect(() =>
       getChartPointerTime(0, 0, 100, 100, 80, 80, createNumericAxisScale([0, 1])),
     ).toThrow(RangeError);
