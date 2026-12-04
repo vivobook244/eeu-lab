@@ -315,3 +315,11 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Convert domain-specific KinematicsGraphData into a small renderer-neutral Cartesian chart contract at the Visualization boundary.
 - Rule: Preserve model provenance, fixed simulation delta, axis quantity/unit, per-series quantity/unit, exact numeric values, and source order. Keep physically distinct quantities as separate series. The adapter must not calculate physics, round or convert units, sort samples, or depend on a chart-rendering library.
 - Rationale: Allow SVG, Canvas, or a future chart library to consume one stable presentation contract without coupling the physics and measurement domains to a renderer.
+
+
+### DEC-046 — Deterministic measurement series recorder
+
+- Date: 2026-12-04
+- Decision: Collect kinematics measurements through a framework-independent recorder that accepts validated fixed-step snapshots and matching solver states.
+- Rule: One recorder owns one fixed simulation delta. Append only finite samples whose time matches the source step and whose step index is strictly greater than the previous recorded step. Return immutable series snapshots; reset explicitly. Do not introduce wall-clock timestamps, synthetic samples, UI/browser dependencies, or silent sample reordering.
+- Rationale: Keep measurement collection deterministic and traceable to the authoritative simulation timeline, including when a documented subset of steps is sampled.

@@ -7,15 +7,15 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-04
 - Active branch: `main`
 - Current phase: Phase 6 — Measurement and Graphing (in progress)
-- Current subphase: 6.2 — Implement chart integration and shared data contracts (IMPLEMENTED; automated validation pending)
+- Current subphase: 6.3 — Implement time-series data collection (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `d8acdbf1a3a1757055bbeead873c33e4583b88ac`
-- Latest implementation commit: `c96e1c23921dd3d47de42df51a20b2e96247a80a`
+- Latest phase artifact commit: `94be4ba10334463eda94a0f767746e7d5312f9d3`
+- Latest implementation commit: `94be4ba10334463eda94a0f767746e7d5312f9d3`
 - Latest documentation formatting commit: `9a0b0c5cfa1bd17b579eec179925fe3f4e254b07`
-- Next planned work: Validate Phase 6.2 chart-data adapter, then proceed to Phase 6.3 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
+- Next planned work: Validate Phase 6.3 measurement recorder, then proceed to Phase 6.4 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 
 ## Status definitions
 
@@ -151,8 +151,10 @@ This file is append-only in practice: add new dated entries and preserve earlier
   production build, 48/48 desktop/mobile E2E, diagnostics, lint, formatting, and Vercel all passed.
 - **6.1 — Implement live measurement presentation** — VERIFIED: Run `47261170343`; Astro diagnostics,
   ESLint, Prettier, Vitest, production build, 48/48 desktop/mobile Playwright, and Vercel all passed.
-- **6.2 — Implement chart integration and shared data contracts** — IMPLEMENTED: Renderer-neutral Cartesian
-  chart adapter maps typed kinematics graph series to shared x/y points; validation pending.
+- **6.2 — Implement chart integration and shared data contracts** — VERIFIED: Run `47266423794`; Astro diagnostics,
+  ESLint, Prettier, 93/93 unit tests, production build, 48/48 desktop/mobile Playwright, and Vercel all passed.
+- **6.3 — Implement time-series data collection** — IMPLEMENTED: Deterministic append-only measurement recorder
+  validates fixed-step provenance, monotonic sample order, immutable snapshots, and reset; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3941,3 +3943,63 @@ Proceed to Phase 6.2 — implement chart integration and shared data contracts.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 6.2 VERIFIED or proceeding to Phase 6.3.
+
+
+### 2026-12-04 — Phase 6.2 chart integration and shared data contracts verified
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.2 — Implement chart integration and shared data contracts  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47266423794](https://github.com/vivobook244/eeu-lab/actions/runs/47266423794): SUCCESS for commit `94be4ba10334463eda94a0f767746e7d5312f9d3`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 70 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 20 test files, 93/93 tests passed.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel commit status: SUCCESS.
+
+**Artifacts verified**
+
+- `src/visualization/cartesian-chart-data.ts`
+- `tests/unit/visualization/cartesian-chart-data.test.ts`
+- `docs/architecture/CARTESIAN_CHART_DATA.md`
+
+**Next**
+
+Proceed to Phase 6.3 — implement time-series data collection.
+
+### 2026-12-04 — Phase 6.3 deterministic measurement recorder implemented
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.3 — Implement time-series data collection  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a framework-independent measurement recorder that appends validated solver states against fixed-step snapshots.
+- Enforced one fixed simulation delta per recorder and checked each snapshot's elapsed time against its integer step index.
+- Rejected duplicate/out-of-order step indices and invalid/non-finite samples without mutating the existing series.
+- Exposed immutable series snapshots and an explicit reset operation; no wall-clock timestamps, synthetic samples, or UI dependencies were introduced.
+- Added tests for ordered collection, partial sampling, timebase mismatch, invalid samples, duplicate/out-of-order steps, immutable snapshots, and reset.
+- Recorded DEC-046 and Phase 6.3 acceptance criteria.
+
+**Artifacts**
+
+- `src/simulation/measurement/kinematics-measurement-recorder.ts`
+- `tests/unit/simulation/kinematics-measurement-recorder.test.ts`
+- `docs/architecture/KINEMATICS_MEASUREMENT_RECORDER.md`
+- `docs/DECISIONS.md` — DEC-046
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 6.3 VERIFIED or proceeding to Phase 6.4.
+

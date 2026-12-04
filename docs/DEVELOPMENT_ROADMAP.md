@@ -443,6 +443,13 @@ Exit criteria: a test model can be simulated and rendered reliably without coupl
   - Keep the adapter pure and independent of React, SVG, Canvas, and third-party chart libraries
   - Add tests for metadata, all quantities/units, order, signed values, empty input, and source immutability
 - 6.3 Implement time-series data collection
+  - Add a framework-independent recorder that appends solver states against validated fixed-step snapshots
+  - Enforce one fixed simulation delta per recorder and verify elapsed time against the integer step index
+  - Reject duplicate or out-of-order step indices and invalid/non-finite samples without corrupting prior data
+  - Support deterministic partial sampling while preserving the source step indices and sample order
+  - Expose immutable measurement-series snapshots and an explicit reset operation
+  - Keep wall-clock timestamps, UI state, browser APIs, and rendering dependencies out of the recorder
+  - Add tests for collection, partial sampling, timebase mismatch, invalid values, ordering, immutability, and reset
 - 6.4 Implement graph axes, units, and labels
 - 6.5 Implement graph interaction and synchronization
 - 6.6 Validate numerical consistency between solver, measurements, and graphs
