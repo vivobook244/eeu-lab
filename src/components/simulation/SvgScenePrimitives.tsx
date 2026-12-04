@@ -72,13 +72,7 @@ function assertNonZeroVector(start: ScreenPoint2D, end: ScreenPoint2D): void {
   }
 }
 
-export function SvgGrid({
-  widthPx,
-  heightPx,
-  spacingPx,
-  stroke,
-  strokeWidthPx = 1,
-}: SvgGridProps) {
+export function SvgGrid({ widthPx, heightPx, spacingPx, stroke, strokeWidthPx = 1 }: SvgGridProps) {
   const patternId = createSafeSvgId(useId(), "simulation-grid");
 
   assertPositiveFinite(widthPx, "widthPx");
@@ -90,12 +84,7 @@ export function SvgGrid({
   return (
     <g aria-hidden="true">
       <defs>
-        <pattern
-          height={spacingPx}
-          id={patternId}
-          patternUnits="userSpaceOnUse"
-          width={spacingPx}
-        >
+        <pattern height={spacingPx} id={patternId} patternUnits="userSpaceOnUse" width={spacingPx}>
           <path
             d={`M ${spacingPx} 0 L 0 0 0 ${spacingPx}`}
             fill="none"
@@ -214,11 +203,10 @@ export function VectorArrow({
     assertFinitePoint(labelPosition, "labelPosition");
   }
 
-  const resolvedLabelPosition =
-    labelPosition ?? {
-      xPx: (start.xPx + end.xPx) / 2,
-      yPx: (start.yPx + end.yPx) / 2,
-    };
+  const resolvedLabelPosition = labelPosition ?? {
+    xPx: (start.xPx + end.xPx) / 2,
+    yPx: (start.yPx + end.yPx) / 2,
+  };
 
   return (
     <g aria-label={label ?? "Vector"} role="group">

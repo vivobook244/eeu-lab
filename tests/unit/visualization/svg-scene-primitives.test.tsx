@@ -116,11 +116,7 @@ describe("SVG scene primitives", () => {
     expect(() =>
       renderToStaticMarkup(
         <svg>
-          <VectorArrow
-            start={{ xPx: 1, yPx: 1 }}
-            end={{ xPx: 1, yPx: 1 }}
-            stroke="#000"
-          />
+          <VectorArrow start={{ xPx: 1, yPx: 1 }} end={{ xPx: 1, yPx: 1 }} stroke="#000" />
         </svg>,
       ),
     ).toThrow(RangeError);
@@ -137,12 +133,7 @@ describe("SVG scene primitives", () => {
   it("creates distinct marker identifiers for multiple arrows", () => {
     const markup = renderToStaticMarkup(
       <svg>
-        <VectorArrow
-          start={{ xPx: 0, yPx: 0 }}
-          end={{ xPx: 10, yPx: 0 }}
-          stroke="#000"
-          label="A"
-        />
+        <VectorArrow start={{ xPx: 0, yPx: 0 }} end={{ xPx: 10, yPx: 0 }} stroke="#000" label="A" />
         <VectorArrow
           start={{ xPx: 0, yPx: 10 }}
           end={{ xPx: 10, yPx: 10 }}
