@@ -472,6 +472,15 @@ Exit criteria: a test model can be simulated and rendered reliably without coupl
   - Preserve source order and values; do not sort, interpolate, synthesize, or mutate measurement samples
   - Add pure tests for nearest-time/point selection, pointer mapping, keyboard navigation, and invalid inputs
 - 6.6 Validate numerical consistency between solver, measurements, and graphs
+  - Build deterministic cross-layer fixtures from validated constant-acceleration parameters and fixed-step snapshots
+  - Compare solver states at each recorded time with the analytical position, velocity, and acceleration equations using an explicit floating-point tolerance
+  - Verify recorder samples preserve the exact source step index, elapsed time, and solver quantities
+  - Verify graph and Cartesian adapters preserve every recorded sample, SI unit, source order, signed value, and empty-series behavior
+  - Verify graph points and selected chart readouts correspond to the same source samples without rounding or interpolation
+  - Cover zero, positive, and negative acceleration; positive and negative initial velocity; nonzero initial position; and partial sampling
+  - Verify invalid solver/step inputs cannot produce or corrupt downstream measurement and graph data
+  - Document numerical tolerances, pipeline provenance, and any model limitations
+  - Add deterministic integration tests spanning solver → fixed-step snapshot → recorder → graph data → Cartesian chart data
 
 Exit criteria: displayed values and graphs are derived from the same simulation state and use correct units.
 
