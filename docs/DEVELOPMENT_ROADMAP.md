@@ -393,6 +393,14 @@ Exit criteria: physics calculations are deterministic, independently testable, a
   - Keep primitives presentational with no solver, runtime, scheduler, or browser-state ownership
   - Add server-rendered tests for geometry, accessibility, invalid inputs, and multiple instances
 - 5.6 Synchronize runtime state with rendering
+  - Add a narrow React adapter hook using `useSyncExternalStore` for the Runtime controller
+  - Read the controller's cached immutable snapshot through its stable `getSnapshot` method
+  - Subscribe through the controller's stable `subscribe` method and rely on React's external-store lifecycle for unsubscribe cleanup
+  - Supply a server snapshot getter so initial server rendering uses the same authoritative Runtime snapshot
+  - Keep React presentation state separate; do not mirror solver state into `useState` or introduce a global state library
+  - Keep the adapter free of solver equations, numerical stepping, browser scheduling, and DOM manipulation
+  - Add integration tests for initial, advanced, paused, and disposed snapshots rendered through the adapter
+  - Document Runtime ownership, adapter usage, stable controller identity, and the boundary with Phase 5.7 scheduling/cleanup
 - 5.7 Handle resize, visibility, and cleanup
 - 5.8 Validate runtime behavior and performance
 

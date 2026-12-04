@@ -287,3 +287,11 @@ This document records durable project decisions. Add dated entries for changes; 
   hydration, or new dependencies.
 - Rationale: Remove duplicated page-shell wiring while preserving Astro-first rendering, consistent
   navigation/footer behavior, and clear page ownership.
+
+
+### DEC-041 — React external-store adapter for Runtime snapshots
+
+- Date: 2026-12-04
+- Decision: Connect React rendering to the authoritative Simulation Runtime through a narrow \`useSyncExternalStore\` adapter.
+- Rule: The adapter passes the Runtime controller's stable \`subscribe\` and \`getSnapshot\` methods to React and uses the same cached snapshot getter for server rendering. React derives presentation from immutable snapshots and must not mirror authoritative solver state into local state. The Runtime remains independent of React and browser scheduling. The component that owns the Runtime instance is responsible for keeping its identity stable; animation scheduling and lifecycle cleanup remain in Phase 5.7.
+- Rationale: Keep Runtime as the single source of truth while allowing React to re-render consistently when immutable snapshots are published, without introducing a global state library or coupling the Runtime to React.
