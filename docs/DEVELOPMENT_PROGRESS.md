@@ -3618,7 +3618,7 @@ to Phase 5.6.
 
 **Validation evidence**
 
-- GitHub Actions Browser E2E run [47246625942](https://github.com/vivobook244/eeu-lab/actions/runs/47246625942): SUCCESS for HEAD \`803c689514538bb2599513d4d2dc386a3d12e69a\`.
+- GitHub Actions Browser E2E run [47246625942](https://github.com/vivobook244/eeu-lab/actions/runs/47246625942): SUCCESS for HEAD `803c689514538bb2599513d4d2dc386a3d12e69a`.
 - Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 56 files.
 - ESLint: PASS; Prettier: PASS.
 - Vitest: 14 test files, 70/70 unit tests passed.
@@ -3628,13 +3628,13 @@ to Phase 5.6.
 
 **Artifacts verified**
 
-- \`src/components/simulation/SvgScenePrimitives.tsx\`
-- \`tests/unit/visualization/svg-scene-primitives.test.tsx\`
-- \`docs/architecture/SVG_SCENE_PRIMITIVES.md\`
+- `src/components/simulation/SvgScenePrimitives.tsx`
+- `tests/unit/visualization/svg-scene-primitives.test.tsx`
+- `docs/architecture/SVG_SCENE_PRIMITIVES.md`
 
 **Checkpoint correction**
 
-- The current snapshot's Phase 5.2 status was stale; its VERIFIED history entry and run \`47081151376\` remain authoritative.
+- The current snapshot's Phase 5.2 status was stale; its VERIFIED history entry and run `47081151376` remain authoritative.
 - The Phase 5.3 and 5.4 VERIFIED records are retained and reflected in the current phase table.
 
 **Next**
@@ -3649,8 +3649,8 @@ Proceed to Phase 5.6 — synchronize Runtime snapshots with React rendering.
 
 **Work completed**
 
-- Added a narrow React hook based on \`useSyncExternalStore\` to read the Runtime controller's immutable snapshots.
-- Reused the controller's stable \`subscribe\` and \`getSnapshot\` methods; React does not copy or own authoritative physics state.
+- Added a narrow React hook based on `useSyncExternalStore` to read the Runtime controller's immutable snapshots.
+- Reused the controller's stable `subscribe` and `getSnapshot` methods; React does not copy or own authoritative physics state.
 - Supplied the same cached snapshot getter for server rendering to keep the initial output consistent.
 - Added integration coverage proving initial, advanced, paused, and disposed snapshots are reflected by rendering.
 - Documented the Runtime-to-React adapter boundary and lifecycle ownership.
@@ -3658,12 +3658,12 @@ Proceed to Phase 5.6 — synchronize Runtime snapshots with React rendering.
 
 **Artifacts**
 
-- \`src/components/react/simulation/use-constant-acceleration-runtime-snapshot.ts\`
-- \`tests/integration/simulation/runtime-rendering-adapter.test.tsx\`
-- \`docs/architecture/RUNTIME_RENDERING_ADAPTER.md\`
-- \`docs/DECISIONS.md\` — DEC-041
-- \`docs/DEVELOPMENT_ROADMAP.md\`
-- \`docs/DEVELOPMENT_PROGRESS.md\`
+- `src/components/react/simulation/use-constant-acceleration-runtime-snapshot.ts`
+- `tests/integration/simulation/runtime-rendering-adapter.test.tsx`
+- `docs/architecture/RUNTIME_RENDERING_ADAPTER.md`
+- `docs/DECISIONS.md` — DEC-041
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
 
 **Validation**
 

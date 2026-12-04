@@ -16,13 +16,13 @@ React does not copy these values into local component state. It reads the Runtim
 
 ## 2. Adapter contract
 
-Use the narrow \`useConstantAccelerationRuntimeSnapshot(runtime)\` hook from the React simulation layer.
+Use the narrow `useConstantAccelerationRuntimeSnapshot(runtime)` hook from the React simulation layer.
 
-The adapter delegates to React's \`useSyncExternalStore\` with the controller's stable methods:
+The adapter delegates to React's `useSyncExternalStore` with the controller's stable methods:
 
-- \`runtime.subscribe\` — register a listener and return its unsubscribe function.
-- \`runtime.getSnapshot\` — return the cached immutable snapshot.
-- \`runtime.getSnapshot\` as the server snapshot getter — make initial server rendering read the same authoritative snapshot.
+- `runtime.subscribe` — register a listener and return its unsubscribe function.
+- `runtime.getSnapshot` — return the cached immutable snapshot.
+- `runtime.getSnapshot` as the server snapshot getter — make initial server rendering read the same authoritative snapshot.
 
 The controller implements these methods as stable instance functions. The hook does not wrap them in newly allocated callbacks, create a second state store, or trigger numerical advancement.
 
@@ -32,7 +32,7 @@ The component or island that owns a Runtime controller must create it at a stabl
 
 A consumer can derive visible values directly:
 
-\`\`\`tsx
+```tsx
 const snapshot = useConstantAccelerationRuntimeSnapshot(runtime);
 
 return (
@@ -40,9 +40,9 @@ return (
     {snapshot.step.elapsedTimeS.toFixed(2)} s
   </output>
 );
-\`\`\`
+```
 
-Do not store the snapshot in \`useState\`, recalculate physics in React, or call \`advanceFrame\` from the hook. User controls issue explicit lifecycle commands to the controller.
+Do not store the snapshot in `useState`, recalculate physics in React, or call `advanceFrame` from the hook. User controls issue explicit lifecycle commands to the controller.
 
 ## 4. Lifecycle boundary
 
