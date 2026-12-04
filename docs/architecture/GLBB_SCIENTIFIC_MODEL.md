@@ -52,12 +52,12 @@ Acceleration direction must not be confused with velocity direction. An object c
 
 A GLBB evaluation accepts finite initial position, finite signed initial velocity, finite signed constant acceleration, and finite non-negative elapsed simulation time.
 
-| Quantity | Symbol | SI unit | Definition |
-| --- | --- | --- | --- |
-| Position | \(x\) | m | \(x_0+v_0t+\frac{1}{2}at^2\) |
-| Velocity | \(v\) | m/s | \(v_0+at\) |
-| Acceleration | \(a\) | m/s² | Constant input acceleration |
-| Elapsed time | \(t\) | s | Non-negative simulation time |
+| Quantity     | Symbol | SI unit | Definition                   |
+| ------------ | ------ | ------- | ---------------------------- |
+| Position     | \(x\)  | m       | \(x_0+v_0t+\frac{1}{2}at^2\) |
+| Velocity     | \(v\)  | m/s     | \(v_0+at\)                   |
+| Acceleration | \(a\)  | m/s²    | Constant input acceleration  |
+| Elapsed time | \(t\)  | s       | Non-negative simulation time |
 
 Time is elapsed simulation time, not wall-clock time. The model is an analytical evaluation and does not own a clock, frame loop, UI state, or browser API.
 
