@@ -12,9 +12,9 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `8066f4fee58db9593642d33708391863e281cd61`
+- Latest phase artifact commit: `ba0cce2dc521519256cdc9684391f39205e01ced`
 - Latest implementation commit: `8066f4fee58db9593642d33708391863e281cd61`
-- Next planned work: Complete Phase 5.7 browser lifecycle adapter validation, then proceed to Phase 5.8 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
+- Next planned work: Complete Phase 5.8 Runtime-to-SVG QA validation, then proceed to Phase 6 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 
 ## Status definitions
 
@@ -3798,6 +3798,10 @@ Proceed to Phase 5.8 — validate Runtime behavior and rendering performance.
 - `docs/testing/RUNTIME_RENDERING_QA.md`
 - `docs/DEVELOPMENT_PROGRESS.md`
 - `docs/DEVELOPMENT_ROADMAP.md`
+
+**Implementation commit**
+
+- [`ba0cce2`](https://github.com/vivobook244/eeu-lab/commit/ba0cce2dc521519256cdc9684391f39205e01ced) — `fix(test): import SVG primitives by named exports`
 
 **Validation**
 
