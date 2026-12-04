@@ -4341,11 +4341,11 @@ The GLBB specification defines the constant-acceleration model and its signed-co
 
 Proceed to Phase 7.4 — implement and test the GLBB solver.
 
-### 2026-12-04 — Phase 7.4 GLBB solver implemented
+### 2026-12-04 — Phase 7.4 GLBB solver verified
 
 **Phase:** 7 — First Simulation: Linear Motion  
 **Subphase:** 7.4 — Implement and test GLBB solver  
-**Status:** IMPLEMENTED — automated validation pending
+**Status:** VERIFIED
 
 **Work completed**
 
@@ -4364,6 +4364,50 @@ Proceed to Phase 7.4 — implement and test the GLBB solver.
 - `tests/unit/physics/glbb-solver.test.ts`
 - `docs/architecture/GLBB_SOLVER.md`
 - `docs/DECISIONS.md` — DEC-053
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation evidence**
+
+- Browser E2E workflow [47284290321](https://github.com/vivobook244/eeu-lab/actions/runs/47284290321): SUCCESS for commit `b7f51c8d98ffd01ba4405ca3adb28ead73b13bb1`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 87 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 27 test files, 137/137 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 48/48 passed.
+- Vercel commit status: SUCCESS.
+
+**Outcome**
+
+The GLBB solver preserves the model's signed SI inputs and delegates numerical evaluation to the authoritative constant-acceleration solver. Zero acceleration matches the GLB result, while invalid inputs and non-finite computed position/velocity are rejected without publishing partial state.
+
+**Next**
+
+Proceed to Phase 7.5 — build parameter controls.
+
+### 2026-12-04 — Phase 7.5 kinematics parameter controls implemented
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.5 — Build parameter controls  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a reusable controlled parameter panel for GLB and GLBB.
+- Exposed initial position and initial velocity for both models; exposed constant acceleration only for GLBB.
+- Kept numeric drafts as strings so blank and partially entered values are not silently coerced to zero.
+- Validated drafts through the existing GLB/GLBB domain validators before emitting typed parameter values.
+- Added visible SI units, accessible labels, inline validation feedback, apply action, and a restore-defaults action.
+- Kept the component independent of Runtime lifecycle and simulation progression; integration remains in Phase 7.6.
+- Added validation-helper and server-rendered component tests; recorded DEC-054.
+
+**Artifacts**
+
+- `src/components/react/simulation/KinematicsParameterPanel.tsx`
+- `src/components/react/simulation/kinematics-parameter-validation.ts`
+- `tests/unit/visualization/kinematics-parameter-panel.test.tsx`
+- `tests/unit/visualization/kinematics-parameter-validation.test.ts`
+- `docs/architecture/KINEMATICS_PARAMETER_CONTROLS.md`
+- `docs/DECISIONS.md` — DEC-054
 - `docs/DEVELOPMENT_ROADMAP.md`
 - `docs/DEVELOPMENT_PROGRESS.md`
 
@@ -4373,4 +4417,4 @@ Proceed to Phase 7.4 — implement and test the GLBB solver.
 
 **Next**
 
-Run the complete quality gate. Fix any failure before marking Phase 7.4 VERIFIED or proceeding to Phase 7.5.
+Run the complete quality gate. Fix any failure before marking Phase 7.5 VERIFIED or proceeding to Phase 7.6.

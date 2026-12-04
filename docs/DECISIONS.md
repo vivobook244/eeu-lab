@@ -371,3 +371,11 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Expose a dedicated GLBB contract for initial position, initial velocity, constant acceleration, and elapsed simulation time while delegating numerical evaluation to the authoritative constant-acceleration solver.
 - Rule: Validate finite signed position, velocity, and acceleration and finite non-negative time before evaluation. Preserve SI values and full precision. Propagate non-finite computed position or velocity as explicit issues; do not publish partial invalid state. Keep the GLBB solver pure and do not duplicate the production equations.
 - Rationale: Keep the model-specific API explicit while maintaining one authoritative implementation for one-dimensional constant-acceleration kinematics.
+
+
+### DEC-054 — Model-specific controlled kinematics parameter panel
+
+- Date: 2026-12-04
+- Decision: Provide one reusable React parameter panel for GLB and GLBB, with the model selecting which physical parameters are editable.
+- Rule: Both models expose signed initial position and initial velocity in SI units. Only GLBB exposes signed constant acceleration; GLB must not display or accept an acceleration parameter. Keep editable numeric drafts as strings until submission so empty or partially entered values are not silently converted to zero. Validate submitted drafts with the existing model-specific domain validators before invoking the typed apply callback. Show explicit SI units and accessible field-level feedback. The panel must not own Runtime lifecycle, perform solver calculations, or advance simulation time.
+- Rationale: Keep model rules authoritative in Physics validation while providing consistent, accessible learner controls that can be connected to Runtime in Phase 7.6.

@@ -515,6 +515,13 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Preserve exact SI values and full numeric precision; reject non-finite computed position or velocity explicitly
   - Test analytical reference cases, zero-time initial state, signed quantities, zero-acceleration equivalence with GLB, invalid input, overflow, and determinism
 - 7.5 Build parameter controls
+  - Build a reusable parameter panel for GLB and GLBB with model-specific fields
+  - Expose initial position and initial velocity for both models; expose acceleration only for GLBB
+  - Preserve in-progress numeric input drafts without coercing blank or invalid text to zero
+  - Validate submitted values through the corresponding GLB/GLBB domain validator before emitting typed parameters
+  - Display explicit SI units, accessible labels, and field-specific validation feedback
+  - Provide apply and restore-default actions without owning Runtime lifecycle or advancing simulation state
+  - Test model-specific field visibility, valid signed values, empty/invalid drafts, and accessible server-rendered markup
 - 7.6 Integrate visualization and runtime
 - 7.7 Integrate measurements and graphs
 - 7.8 Add formulas and concept explanations
