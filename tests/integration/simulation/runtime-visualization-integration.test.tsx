@@ -1,7 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { useConstantAccelerationRuntimeSnapshot } from "../../../src/components/react/simulation/use-constant-acceleration-runtime-snapshot";
-import { SvgScenePrimitives } from "../../../src/components/simulation/SvgScenePrimitives";
+import {
+  ParticleMarker,
+  SvgAxis,
+  SvgGrid,
+  TrajectoryPath,
+  VectorArrow,
+} from "../../../src/components/simulation/SvgScenePrimitives";
 import { SvgSimulationViewport } from "../../../src/components/simulation/SvgSimulationViewport";
 import { createConstantAccelerationRuntimeController } from "../../../src/simulation/runtime/constant-acceleration-runtime";
 import { createCoordinateMapper2D } from "../../../src/visualization/coordinate-mapping-2d";
@@ -60,31 +66,31 @@ function RuntimeVisualizationScene({
       title="Constant acceleration scene"
       description="Particle position and velocity derived from one Runtime snapshot"
     >
-      <SvgScenePrimitives.SvgGrid
+      <SvgGrid
         widthPx={400}
         heightPx={200}
         spacingPx={20}
         stroke="#ddd"
       />
-      <SvgScenePrimitives.SvgAxis
+      <SvgAxis
         start={{ xPx: 0, yPx: 100 }}
         end={{ xPx: 380, yPx: 100 }}
         labelPosition={{ xPx: 385, yPx: 105 }}
         label="x (m)"
         stroke="#333"
       />
-      <SvgScenePrimitives.TrajectoryPath
+      <TrajectoryPath
         points={[trajectoryStart.value, position.value]}
         stroke="#16a34a"
         label="Particle trajectory"
       />
-      <SvgScenePrimitives.ParticleMarker
+      <ParticleMarker
         point={position.value}
         radiusPx={6}
         fill="#2563eb"
         label="Particle"
       />
-      <SvgScenePrimitives.VectorArrow
+      <VectorArrow
         start={position.value}
         end={velocityTip.value}
         stroke="#dc2626"
