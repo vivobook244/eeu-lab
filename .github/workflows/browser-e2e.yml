@@ -25,11 +25,6 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Inspect GLB specification formatting
-        run: |
-          npx prettier --write docs/architecture/GLB_SCIENTIFIC_MODEL.md
-          git diff -- docs/architecture/GLB_SCIENTIFIC_MODEL.md
-
       - name: Build production site
         run: npm run build
 

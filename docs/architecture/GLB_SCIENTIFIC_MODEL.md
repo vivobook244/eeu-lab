@@ -51,11 +51,11 @@ A GLB evaluation accepts finite initial position, finite signed constant velocit
 
 The result exposes:
 
-| Quantity | Symbol | SI unit | Definition |
-|---|---|---|---|
-| Position | \(x\) | m | \(x_0+vt\) |
-| Velocity | \(v\) | m/s | Constant input velocity |
-| Acceleration | \(a\) | m/s² | Exactly zero |
+| Quantity     | Symbol | SI unit | Definition              |
+| ------------ | ------ | ------- | ----------------------- |
+| Position     | \(x\)  | m       | \(x_0+vt\)              |
+| Velocity     | \(v\)  | m/s     | Constant input velocity |
+| Acceleration | \(a\)  | m/s²    | Exactly zero            |
 
 Time is elapsed simulation time, not wall-clock time. The solver is a pure analytical evaluation and does not own a clock, frame loop, UI state, or browser API.
 
@@ -83,11 +83,11 @@ The model does not simulate forces, friction, air resistance, changing velocity,
 ## 7. Reference cases
 
 | Initial position | Velocity | Time | Expected position | Expected velocity |
-|---:|---:|---:|---:|---:|
-| 2 m | 3 m/s | 4 s | 14 m | 3 m/s |
-| 10 m | -2 m/s | 3 s | 4 m | -2 m/s |
-| -5 m | 0 m/s | 8 s | -5 m | 0 m/s |
-| 0 m | -1.5 m/s | 2 s | -3 m | -1.5 m/s |
+| ---------------: | -------: | ---: | ----------------: | ----------------: |
+|              2 m |    3 m/s |  4 s |              14 m |             3 m/s |
+|             10 m |   -2 m/s |  3 s |               4 m |            -2 m/s |
+|             -5 m |    0 m/s |  8 s |              -5 m |             0 m/s |
+|              0 m | -1.5 m/s |  2 s |              -3 m |          -1.5 m/s |
 
 At \(t=0\), position equals \(x_0\), velocity equals the input velocity, and acceleration equals zero.
 
@@ -104,4 +104,3 @@ At \(t=0\), position equals \(x_0\), velocity equals the input velocity, and acc
 ## 9. Relationship to GLBB
 
 GLB is the special case \(a=0\). GLBB permits a finite signed constant acceleration and uses the corresponding position and velocity equations. The GLB learner interface should remain simpler and should not expose GLBB's acceleration parameter.
-
