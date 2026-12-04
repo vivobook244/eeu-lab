@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import type { FormEvent } from "react";
+import type { SyntheticEvent } from "react";
 import type { GLBParameters } from "../../../physics/models/mechanics/glb-contract";
 import type { GLBBParameters } from "../../../physics/models/mechanics/glbb-contract";
 import {
@@ -60,7 +60,7 @@ export function KinematicsParameterPanel({
     setStatusMessage("");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>): void {
+  function handleSubmit(event: SyntheticEvent<HTMLFormElement>): void {
     event.preventDefault();
     const validation = validateKinematicsParameterDraft(model, draft);
 
