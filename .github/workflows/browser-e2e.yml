@@ -25,9 +25,6 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Print formatted chart source for diagnosis
-        run: npx prettier src/components/simulation/CartesianKinematicsChart.tsx
-
       - name: Build production site
         run: npm run build
 
