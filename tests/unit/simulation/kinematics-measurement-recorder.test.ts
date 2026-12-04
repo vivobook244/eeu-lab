@@ -18,7 +18,7 @@ function createState(stepIndex: number, delta = 0.25): ConstantAccelerationState
 
   return {
     timeS: step.elapsedTimeS,
-    positionM: stepIndex * -2,
+    positionM: stepIndex === 0 ? 0 : stepIndex * -2,
     velocityMPerS: 3 + stepIndex,
     accelerationMPerS2: -0.5,
   };

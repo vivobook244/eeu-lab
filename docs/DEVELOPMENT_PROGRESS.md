@@ -3997,7 +3997,8 @@ Proceed to Phase 6.3 — implement time-series data collection.
 
 **Validation**
 
-- First CI attempt found Prettier differences in the new recorder test and the two append-only engineering logs. The formatting was normalized in commit `020a3b6`; complete validation is being rerun.
+- First CI attempt found Prettier differences in the new recorder test and the two append-only engineering logs. The formatting was normalized in commit `020a3b6`.
+- The next test run exposed a negative-zero fixture (`-0`) where the test expected positive zero. The recorder correctly preserved the source value; the fixture was corrected to generate positive zero at the initial step. Complete validation is being rerun.
 - Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
 
 **Next**
