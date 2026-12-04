@@ -357,3 +357,11 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Expose a dedicated GLB model contract with initial position, constant signed velocity, and elapsed time, while delegating calculation to the existing constant-acceleration solver with acceleration fixed to zero.
 - Rule: Validate finite signed position/velocity and finite non-negative time. Do not expose acceleration as a learner-editable GLB parameter or duplicate the analytical production equation. Preserve SI values and propagate non-finite computed results as explicit solver issues.
 - Rationale: Keep GLB's learner-facing model simple while retaining one authoritative implementation of constant-acceleration kinematics.
+
+
+### DEC-052 — GLBB as one-dimensional constant-acceleration motion
+
+- Date: 2026-12-04
+- Decision: Define GLBB as one-dimensional straight-line motion with constant signed acceleration over a non-negative elapsed-time interval.
+- Rule: The learner-facing GLBB model accepts finite initial position, finite signed initial velocity, finite signed constant acceleration, and finite non-negative elapsed time, all expressed in SI units. Compute position and velocity using the analytical constant-acceleration equations. Keep the coordinate axis fixed; position, velocity, and acceleration signs are independent. Reject non-finite inputs and non-finite computed outputs explicitly. Do not imply friction, drag, collisions, turning, or multi-dimensional motion.
+- Rationale: Provide a precise scientific boundary for the GLBB solver and subsequent controls/visualization while reusing the already validated constant-acceleration physics contract.

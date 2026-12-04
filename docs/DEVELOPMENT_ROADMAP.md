@@ -501,6 +501,13 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Preserve SI values and full numeric precision; report non-finite computed position explicitly
   - Test the specification reference cases, zero-time initial state, stationary motion, both velocity directions, invalid input, overflow, and determinism
 - 7.3 Specify GLBB scientific model and assumptions
+  - Define one-dimensional straight-line motion with constant signed acceleration
+  - Specify initial position, initial velocity, constant acceleration, elapsed time, and SI-unit contracts
+  - Define the fixed coordinate sign convention and distinguish the signs of position, velocity, and acceleration
+  - Document initial-state behavior, non-negative time domain, idealizations, and exclusions such as variable acceleration, friction, drag, collisions, turning, and multi-dimensional motion
+  - Provide analytical reference cases covering positive, negative, and zero acceleration with signed initial position and velocity
+  - Define finite-input, overflow, precision, and determinism requirements for the GLBB solver
+  - Reuse the authoritative constant-acceleration model/solver rather than duplicating the production equations
 - 7.4 Implement and test GLBB solver
 - 7.5 Build parameter controls
 - 7.6 Integrate visualization and runtime

@@ -4257,11 +4257,11 @@ The GLB specification defines constant signed velocity on a fixed one-dimensiona
 
 Proceed to Phase 7.2 — implement and test the GLB solver.
 
-### 2026-12-04 — Phase 7.2 GLB solver implemented
+### 2026-12-04 — Phase 7.2 GLB solver verified
 
 **Phase:** 7 — First Simulation: Linear Motion  
 **Subphase:** 7.2 — Implement and test GLB solver  
-**Status:** IMPLEMENTED — automated validation pending
+**Status:** VERIFIED
 
 **Work completed**
 
@@ -4269,7 +4269,7 @@ Proceed to Phase 7.2 — implement and test the GLB solver.
 - Added validation for finite signed initial position/velocity and finite non-negative elapsed time.
 - Implemented the GLB solver as a zero-acceleration specialization of the authoritative constant-acceleration solver.
 - Preserved SI quantities and full numeric precision; delegated overflow is returned as an explicit non-finite-result issue.
-- Added tests for all scientific reference cases, zero-time state, stationary motion, signed direction, invalid inputs, overflow, and determinism.
+- Added tests for scientific reference cases, zero-time state, stationary motion, signed direction, invalid inputs, overflow, and determinism.
 - Recorded DEC-051 and the GLB solver architecture.
 
 **Artifacts**
@@ -4282,10 +4282,51 @@ Proceed to Phase 7.2 — implement and test the GLB solver.
 - `docs/DECISIONS.md` — DEC-051
 - `docs/DEVELOPMENT_PROGRESS.md`
 
+**Validation evidence**
+
+- Browser E2E workflow [47280738785](https://github.com/vivobook244/eeu-lab/actions/runs/47280738785): SUCCESS for commit `ebdd850ca27ca86d4f1dc7de79425a4e0c2727aa`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 83 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 26 test files, 128/128 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 48/48 passed.
+- Vercel commit status: SUCCESS.
+
+**Outcome**
+
+The dedicated GLB solver produces the expected signed position and constant velocity while fixing acceleration to exactly zero. It delegates the authoritative calculation to the constant-acceleration solver, rejects invalid inputs and non-finite results, and remains deterministic.
+
+**Next**
+
+Proceed to Phase 7.3 — specify the GLBB scientific model and assumptions.
+
+### 2026-12-04 — Phase 7.3 GLBB scientific model specified
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.3 — Specify GLBB scientific model and assumptions  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Defined one-dimensional straight-line motion with constant signed acceleration.
+- Specified position, velocity, acceleration, elapsed-time, and SI-unit contracts using the analytical kinematics equations.
+- Defined the positive-axis convention, independent signs of initial position/velocity/acceleration, valid time domain, and initial-state behavior.
+- Documented idealizations and exclusions, including variable acceleration, friction, drag, collisions, turning, and multi-dimensional motion.
+- Added reference cases covering positive, negative, and zero acceleration with signed initial velocity and position.
+- Defined validation, numerical overflow, determinism, and Phase 7.4 solver verification requirements.
+- Recorded DEC-052.
+
+**Artifacts**
+
+- `docs/architecture/GLBB_SCIENTIFIC_MODEL.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+- `docs/DECISIONS.md` — DEC-052
+
 **Validation**
 
 - Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
 
 **Next**
 
-Run the complete quality gate. Fix any failure before marking Phase 7.2 VERIFIED or proceeding to Phase 7.3.
+Run the complete quality gate. Fix any failure before marking Phase 7.3 VERIFIED or proceeding to Phase 7.4.
