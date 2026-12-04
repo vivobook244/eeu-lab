@@ -50,7 +50,7 @@ describe("Cartesian chart interaction", () => {
 
   it("maps pointer coordinates to simulation time and ignores plot margins", () => {
     const scale = createNumericAxisScale([0, 10]);
-    expect(getChartPointerTime(260, 100, 400, 400, 80, 380, scale)).toBe(4);
+    expect(getChartPointerTime(300, 100, 400, 400, 80, 380, scale)).toBe(4);
     expect(getChartPointerTime(150, 100, 400, 400, 80, 380, scale)).toBeNull();
     expect(getChartPointerTime(200, 100, 0, 400, 80, 380, scale)).toBeNull();
   });
