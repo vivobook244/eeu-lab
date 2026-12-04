@@ -12,9 +12,9 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
 - Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `811d1a6197026abce988434d5184246afc089356`
-- Latest implementation commit: `595e090dd7e6249c016be305f2f10c6b251496f6`
-- Next planned work: Complete Phase 5.6 runtime-to-React snapshot synchronization. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
+- Latest phase artifact commit: `8066f4fee58db9593642d33708391863e281cd61`
+- Latest implementation commit: `8066f4fee58db9593642d33708391863e281cd61`
+- Next planned work: Complete Phase 5.7 browser lifecycle adapter validation, then proceed to Phase 5.8 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 
 ## Status definitions
 
@@ -3733,6 +3733,10 @@ Proceed to Phase 5.7 — handle resize, visibility, and cleanup.
 - `docs/DECISIONS.md` — DEC-042
 - `docs/DEVELOPMENT_ROADMAP.md`
 - `docs/DEVELOPMENT_PROGRESS.md`
+
+**Implementation commit**
+
+- [`8066f4f`](https://github.com/vivobook244/eeu-lab/commit/8066f4fee58db9593642d33708391863e281cd61) — `feat(simulation): handle browser runtime lifecycle`
 
 **Validation**
 
