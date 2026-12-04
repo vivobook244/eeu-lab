@@ -25,11 +25,6 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Inspect GLBB solver formatting
-        run: |
-          npx prettier --write docs/DECISIONS.md tests/unit/physics/glbb-solver.test.ts
-          git diff -- docs/DECISIONS.md tests/unit/physics/glbb-solver.test.ts
-
       - name: Build production site
         run: npm run build
 

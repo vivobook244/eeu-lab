@@ -365,7 +365,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: The learner-facing GLBB model accepts finite initial position, finite signed initial velocity, finite signed constant acceleration, and finite non-negative elapsed time, all expressed in SI units. Compute position and velocity using the analytical constant-acceleration equations. Keep the coordinate axis fixed; position, velocity, and acceleration signs are independent. Reject non-finite inputs and non-finite computed outputs explicitly. Do not imply friction, drag, collisions, turning, or multi-dimensional motion.
 - Rationale: Provide a precise scientific boundary for the GLBB solver and subsequent controls/visualization while reusing the already validated constant-acceleration physics contract.
 
-
 ### DEC-053 — Dedicated GLBB solver delegates to constant-acceleration solver
 
 - Date: 2026-12-04

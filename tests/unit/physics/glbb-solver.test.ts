@@ -90,7 +90,9 @@ describe("glbbSolver", () => {
     const glbbValidation = validateGLBBInput(glbbInput);
     if (!glbbValidation.valid) throw new Error("GLBB fixture must be valid");
 
-    expect(glbbSolver.evaluateAt(glbbValidation.value)).toEqual(glbSolver.evaluateAt(glbValidation.value));
+    expect(glbbSolver.evaluateAt(glbbValidation.value)).toEqual(
+      glbSolver.evaluateAt(glbValidation.value),
+    );
   });
 
   it("rejects invalid shapes, missing parameters, non-finite values, and negative time", () => {
@@ -104,7 +106,11 @@ describe("glbbSolver", () => {
     });
     expect(
       validateGLBBInput({
-        parameters: { initialPositionM: Number.NaN, initialVelocityMPerS: 1, accelerationMPerS2: 0 },
+        parameters: {
+          initialPositionM: Number.NaN,
+          initialVelocityMPerS: 1,
+          accelerationMPerS2: 0,
+        },
         timeS: 0,
       }),
     ).toEqual({
@@ -113,7 +119,11 @@ describe("glbbSolver", () => {
     });
     expect(
       validateGLBBInput({
-        parameters: { initialPositionM: 0, initialVelocityMPerS: Number.POSITIVE_INFINITY, accelerationMPerS2: 0 },
+        parameters: {
+          initialPositionM: 0,
+          initialVelocityMPerS: Number.POSITIVE_INFINITY,
+          accelerationMPerS2: 0,
+        },
         timeS: 0,
       }),
     ).toEqual({
