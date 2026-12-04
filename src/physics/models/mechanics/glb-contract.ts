@@ -1,9 +1,4 @@
-import type {
-  AccelerationMPerS2,
-  LengthM,
-  TimeS,
-  VelocityMPerS,
-} from "../../units/quantities";
+import type { AccelerationMPerS2, LengthM, TimeS, VelocityMPerS } from "../../units/quantities";
 
 export interface GLBParameters {
   readonly initialPositionM: LengthM;
@@ -22,11 +17,7 @@ export interface GLBState {
   readonly accelerationMPerS2: AccelerationMPerS2;
 }
 
-export type GLBOutputField =
-  | "timeS"
-  | "positionM"
-  | "velocityMPerS"
-  | "accelerationMPerS2";
+export type GLBOutputField = "timeS" | "positionM" | "velocityMPerS" | "accelerationMPerS2";
 
 export interface GLBOutputIssue {
   readonly field: GLBOutputField;
