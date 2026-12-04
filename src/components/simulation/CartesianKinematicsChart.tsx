@@ -135,8 +135,9 @@ export function CartesianKinematicsChart({
         );
         const singlePoint = screenPoints.length === 1 ? screenPoints[0] : undefined;
         const pathData = screenPoints
-          .map((point, pointIndex) =>
-            (pointIndex === 0 ? "M " : "L ") + point.xPx + " " + point.yPx,
+          .map(
+            (point, pointIndex) =>
+              (pointIndex === 0 ? "M " : "L ") + point.xPx + " " + point.yPx,
           )
           .join(" ");
 
