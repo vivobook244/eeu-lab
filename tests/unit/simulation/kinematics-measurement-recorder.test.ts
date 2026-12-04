@@ -113,10 +113,7 @@ describe("createKinematicsMeasurementRecorder", () => {
       issues: [{ code: "non-increasing-step" }],
     });
     expect(
-      recorder.append(
-        { ...createStep(3), elapsedTimeS: 0.9 },
-        { ...createState(3), timeS: 0.9 },
-      ),
+      recorder.append({ ...createStep(3), elapsedTimeS: 0.9 }, { ...createState(3), timeS: 0.9 }),
     ).toEqual({
       valid: false,
       issues: [{ code: "invalid-step" }],

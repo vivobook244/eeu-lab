@@ -316,7 +316,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Preserve model provenance, fixed simulation delta, axis quantity/unit, per-series quantity/unit, exact numeric values, and source order. Keep physically distinct quantities as separate series. The adapter must not calculate physics, round or convert units, sort samples, or depend on a chart-rendering library.
 - Rationale: Allow SVG, Canvas, or a future chart library to consume one stable presentation contract without coupling the physics and measurement domains to a renderer.
 
-
 ### DEC-046 — Deterministic measurement series recorder
 
 - Date: 2026-12-04

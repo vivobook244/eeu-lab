@@ -3944,7 +3944,6 @@ Proceed to Phase 6.2 — implement chart integration and shared data contracts.
 
 Run the complete quality gate. Fix any failure before marking Phase 6.2 VERIFIED or proceeding to Phase 6.3.
 
-
 ### 2026-12-04 — Phase 6.2 chart integration and shared data contracts verified
 
 **Phase:** 6 — Measurement and Graphing  
@@ -4002,4 +4001,3 @@ Proceed to Phase 6.3 — implement time-series data collection.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 6.3 VERIFIED or proceeding to Phase 6.4.
-
