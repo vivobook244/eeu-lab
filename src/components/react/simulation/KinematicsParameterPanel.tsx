@@ -125,7 +125,7 @@ export function KinematicsParameterPanel({
               step="any"
               value={draft.initialPositionM}
               aria-invalid={errorField === "initialPositionM"}
-              className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 outline-none transition focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-100"
+              className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 transition outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-100"
               onChange={(event) => updateDraft("initialPositionM", event.currentTarget.value)}
             />
           </div>
@@ -141,10 +141,8 @@ export function KinematicsParameterPanel({
               inputMode="decimal"
               step="any"
               value={draft.initialVelocityMPerS}
-              aria-invalid={
-                errorField === "velocityMPerS" || errorField === "initialVelocityMPerS"
-              }
-              className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 outline-none transition focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-100"
+              aria-invalid={errorField === "velocityMPerS" || errorField === "initialVelocityMPerS"}
+              className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 transition outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-100"
               onChange={(event) => updateDraft("initialVelocityMPerS", event.currentTarget.value)}
             />
           </div>
@@ -162,7 +160,7 @@ export function KinematicsParameterPanel({
                 step="any"
                 value={draft.accelerationMPerS2}
                 aria-invalid={errorField === "accelerationMPerS2"}
-                className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 outline-none transition focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-100"
+                className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 transition outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-100"
                 onChange={(event) => updateDraft("accelerationMPerS2", event.currentTarget.value)}
               />
             </div>

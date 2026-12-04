@@ -1,9 +1,15 @@
 import type { GLBParameters } from "../../../physics/models/mechanics/glb-contract";
 import type { GLBBParameters } from "../../../physics/models/mechanics/glbb-contract";
 import { validateGLBInput } from "../../../physics/models/mechanics/validate-glb-input";
-import type { GLBInputField, GLBInputIssueCode } from "../../../physics/models/mechanics/validate-glb-input";
+import type {
+  GLBInputField,
+  GLBInputIssueCode,
+} from "../../../physics/models/mechanics/validate-glb-input";
 import { validateGLBBInput } from "../../../physics/models/mechanics/validate-glbb-input";
-import type { GLBBInputField, GLBBInputIssueCode } from "../../../physics/models/mechanics/validate-glbb-input";
+import type {
+  GLBBInputField,
+  GLBBInputIssueCode,
+} from "../../../physics/models/mechanics/validate-glbb-input";
 
 export type KinematicsParameterModel = "glb" | "glbb";
 
@@ -13,9 +19,7 @@ export interface KinematicsParameterDraft {
   readonly accelerationMPerS2: string;
 }
 
-export type KinematicsParameterField =
-  | GLBInputField
-  | GLBBInputField;
+export type KinematicsParameterField = GLBInputField | GLBBInputField;
 
 export type KinematicsParameterValidation =
   | {

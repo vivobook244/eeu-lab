@@ -372,7 +372,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Validate finite signed position, velocity, and acceleration and finite non-negative time before evaluation. Preserve SI values and full precision. Propagate non-finite computed position or velocity as explicit issues; do not publish partial invalid state. Keep the GLBB solver pure and do not duplicate the production equations.
 - Rationale: Keep the model-specific API explicit while maintaining one authoritative implementation for one-dimensional constant-acceleration kinematics.
 
-
 ### DEC-054 — Model-specific controlled kinematics parameter panel
 
 - Date: 2026-12-04
