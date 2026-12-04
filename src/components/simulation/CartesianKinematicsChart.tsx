@@ -203,7 +203,7 @@ export function CartesianKinematicsChart({
       onPointerLeave={() => setSelectedTimeS(null)}
       onKeyDown={handleKeyDown}
     >
-        <SvgSimulationViewport
+      <SvgSimulationViewport
         widthPx={widthPx}
         heightPx={chartHeight}
         title={title}
@@ -236,7 +236,7 @@ export function CartesianKinematicsChart({
               (point, pointIndex) => (pointIndex === 0 ? "M " : "L ") + point.xPx + " " + point.yPx,
             )
             .join(" ");
-  
+
           return (
             <g
               key={series.quantity}
@@ -247,18 +247,12 @@ export function CartesianKinematicsChart({
               <text fill="#0f172a" fontSize="13" fontWeight="600" x={plotLeft} y={panelTop + 16}>
                 {seriesLabel}
               </text>
-              <text
-                fill="#334155"
-                fontSize="11"
-                textAnchor="end"
-                x={plotRight}
-                y={panelTop + 16}
-              >
+              <text fill="#334155" fontSize="11" textAnchor="end" x={plotRight} y={panelTop + 16}>
                 {selectedPoint === null
                   ? ""
                   : formatTick(selectedPoint.y, locale) + " " + series.unitSymbol}
               </text>
-  
+
               {yScale.ticks.map((tick) => {
                 const yPx = mapNumericValueToRange(tick, yScale, plotBottom, plotTop);
                 return (
@@ -283,7 +277,7 @@ export function CartesianKinematicsChart({
                   </g>
                 );
               })}
-  
+
               {xScale.ticks.map((tick) => {
                 const xPx = mapNumericValueToRange(tick, xScale, plotLeft, plotRight);
                 return (
@@ -310,7 +304,7 @@ export function CartesianKinematicsChart({
                   </g>
                 );
               })}
-  
+
               {selectedXPx === null ? null : (
                 <line
                   stroke="#0f172a"
@@ -339,7 +333,7 @@ export function CartesianKinematicsChart({
                 y1={plotBottom}
                 y2={plotBottom}
               />
-  
+
               {selectedPointXPx === null || selectedPointYPx === null ? null : (
                 <circle
                   cx={selectedPointXPx}
@@ -370,7 +364,7 @@ export function CartesianKinematicsChart({
             </g>
           );
         })}
-  
+
         {!hasData ? (
           <text
             fill="#64748b"
@@ -382,7 +376,7 @@ export function CartesianKinematicsChart({
             {emptyMessage}
           </text>
         ) : null}
-  
+
         <text
           fill="#334155"
           fontSize="12"
@@ -398,7 +392,7 @@ export function CartesianKinematicsChart({
             <title>{selectedSummary}</title>
           </g>
         )}
-        </SvgSimulationViewport>
+      </SvgSimulationViewport>
     </div>
   );
 }
