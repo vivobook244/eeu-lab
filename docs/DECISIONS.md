@@ -337,7 +337,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Pointer movement selects the nearest recorded time; keyboard navigation uses Left/Right, Home, End, and Escape. Every panel independently selects its nearest source point and displays its own value/unit while sharing one vertical time guide. Preserve source order; do not sort, interpolate, synthesize, or mutate samples. Pointer leave clears transient selection. Do not change Runtime state or advance the simulation from chart interactions.
 - Rationale: Make chart inspection consistent across physically distinct quantities while keeping the chart a read-only visualization of recorded simulation data.
 
-
 ### DEC-049 — Cross-layer numerical consistency validation
 
 - Date: 2026-12-04

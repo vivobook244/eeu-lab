@@ -4158,7 +4158,7 @@ Proceed to Phase 6.6 — validate numerical consistency between solver, measurem
 **Work completed**
 
 - Added deterministic integration coverage spanning validated model input, fixed-step snapshots, the analytical solver, measurement recorder, graph adapter, and Cartesian chart adapter.
-- Compared solver output with the analytical constant-acceleration equations using a documented relative tolerance of `1e-12).
+- Compared solver output with the analytical constant-acceleration equations using a documented relative tolerance of `1e-12`.
 - Verified exact preservation of solver values, sample times, step indices, SI units, source ordering, and partial sampling across downstream layers.
 - Covered zero, positive, and negative acceleration, signed initial velocity, nonzero/negative initial position, empty measurements, and rejected non-finite solver output.
 - Verified selected chart points resolve to the same recorded source sample without interpolation or rounding.
