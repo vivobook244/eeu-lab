@@ -451,6 +451,15 @@ Exit criteria: a test model can be simulated and rendered reliably without coupl
   - Keep wall-clock timestamps, UI state, browser APIs, and rendering dependencies out of the recorder
   - Add tests for collection, partial sampling, timebase mismatch, invalid values, ordering, immutability, and reset
 - 6.4 Implement graph axes, units, and labels
+  - Add a pure Visualization-layer linear axis scale with finite-value validation and readable tick intervals
+  - Include zero in the numeric range and provide a stable empty-series scale without fabricating measurements
+  - Render position, velocity, and acceleration in separate panels with independent y-axis scales
+  - Share simulation time in seconds as the x-axis across all quantity panels
+  - Display explicit quantity names and SI unit symbols on every value axis
+  - Localize axis tick formatting and chart labels without changing source values
+  - Render accessible chart title/description, a localized empty state, and static measurement paths
+  - Keep pointer interaction and cross-panel synchronization in Phase 6.5
+  - Add tests for axis bounds/ticks, empty and constant data, mapping, invalid values, unit labels, and quantity separation
 - 6.5 Implement graph interaction and synchronization
 - 6.6 Validate numerical consistency between solver, measurements, and graphs
 

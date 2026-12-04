@@ -322,3 +322,11 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Collect kinematics measurements through a framework-independent recorder that accepts validated fixed-step snapshots and matching solver states.
 - Rule: One recorder owns one fixed simulation delta. Append only finite samples whose time matches the source step and whose step index is strictly greater than the previous recorded step. Return immutable series snapshots; reset explicitly. Do not introduce wall-clock timestamps, synthetic samples, UI/browser dependencies, or silent sample reordering.
 - Rationale: Keep measurement collection deterministic and traceable to the authoritative simulation timeline, including when a documented subset of steps is sampled.
+
+
+### DEC-047 — Quantity-separated kinematics chart axes
+
+- Date: 2026-12-04
+- Decision: Render position, velocity, and acceleration as separate vertically stacked chart panels with independent y-axis scales and one shared simulation-time x-axis.
+- Rule: Every value axis must display its physical quantity and SI unit. Use a zero-inclusive linear scale with readable ticks; preserve source samples and units exactly. Keep localized labels and number formatting in the presentation layer. Do not place metres, metres/second, and metres/second² on one unlabeled numeric axis. Pointer interaction and cross-panel synchronization remain in Phase 6.5.
+- Rationale: Make graph values scientifically interpretable and prevent visually comparing incompatible physical quantities on a shared value scale.

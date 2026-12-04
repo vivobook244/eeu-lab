@@ -4004,3 +4004,64 @@ Proceed to Phase 6.3 — implement time-series data collection.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 6.3 VERIFIED or proceeding to Phase 6.4.
+
+
+### 2026-12-04 — Phase 6.3 deterministic measurement recorder verified
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.3 — Implement time-series data collection  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- Browser E2E workflow [47267145123](https://github.com/vivobook244/eeu-lab/actions/runs/47267145123), attempt 2: SUCCESS for commit d093b15cfc040ca21534a29685a9e07c1eda238d.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 72 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 21 test files, 100/100 tests passed, including 7 recorder tests.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 48/48 passed.
+- Vercel commit status: SUCCESS.
+- Chromium installation and diagnostics artifact upload: PASS.
+
+**Outcome**
+
+The deterministic recorder acceptance criteria are satisfied. The earlier Prettier and negative-zero fixture issues were corrected before this successful run. Phase 6.3 is verified on the exact commit above.
+
+**Next**
+
+Proceed to Phase 6.4 — implement graph axes, units, and labels.
+
+### 2026-12-04 — Phase 6.4 quantity-aware graph axes implemented
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.4 — Implement graph axes, units, and labels  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a pure numeric axis scale with zero-inclusive bounds and readable tick intervals.
+- Added finite-value validation and screen-range mapping with support for inverted y coordinates.
+- Added a responsive SVG chart with separate position, velocity, and acceleration panels, each with its own unit-bearing y-axis.
+- Shared simulation time in seconds across the panels; added localized quantity labels, tick formatting, accessible title/description, and an honest empty state.
+- Kept source sample values/order unchanged and deferred pointer interaction and cross-panel synchronization to Phase 6.5.
+- Added unit tests for scale generation, mapping, invalid inputs, SI labels, quantity separation, and empty rendering.
+- Recorded DEC-047 and the Phase 6.4 architecture/acceptance criteria.
+
+**Artifacts**
+
+- src/visualization/cartesian-chart-layout.ts
+- src/components/simulation/CartesianKinematicsChart.tsx
+- tests/unit/visualization/cartesian-chart-layout.test.ts
+- tests/unit/visualization/cartesian-kinematics-chart.test.tsx
+- docs/architecture/CARTESIAN_KINEMATICS_CHART.md
+- docs/DECISIONS.md — DEC-047
+- docs/DEVELOPMENT_ROADMAP.md
+- docs/DEVELOPMENT_PROGRESS.md
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 6.4 VERIFIED or proceeding to Phase 6.5.
