@@ -4005,7 +4005,6 @@ Proceed to Phase 6.3 — implement time-series data collection.
 
 Run the complete quality gate. Fix any failure before marking Phase 6.3 VERIFIED or proceeding to Phase 6.4.
 
-
 ### 2026-12-04 — Phase 6.3 deterministic measurement recorder verified
 
 **Phase:** 6 — Measurement and Graphing  
