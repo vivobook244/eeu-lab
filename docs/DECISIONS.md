@@ -302,7 +302,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: A frame scheduler receives an injectable host, uses the first animation-frame timestamp only as a baseline, and passes subsequent elapsed seconds to the fixed-step Runtime. When the document becomes hidden, pause a running simulation and require an explicit resume after visibility returns. Cancel pending frames and remove Runtime/visibility subscriptions on disposal. A ResizeObserver adapter reports finite, non-negative CSS-pixel dimensions and disconnects on cleanup. The Runtime itself must not import browser APIs.
 - Rationale: Prevent background-tab time jumps, keep simulation progression deterministic and testable, make viewport sizing responsive without mutating physical state, and guarantee browser resources are released with the owning island.
 
-  
 ### DEC-044 — SI-first localized measurement presentation
 
 - Date: 2026-12-04

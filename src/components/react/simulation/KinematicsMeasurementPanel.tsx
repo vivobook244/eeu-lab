@@ -76,7 +76,7 @@ export function KinematicsMeasurementPanel({
         {sample ? (
           <p className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600">
             {messages.stepLabel}{" "}
-            <span className="font-semibold tabular-nums text-slate-950">{sample.stepIndex}</span>
+            <span className="font-semibold text-slate-950 tabular-nums">{sample.stepIndex}</span>
           </p>
         ) : null}
       </header>

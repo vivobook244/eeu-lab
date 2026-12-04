@@ -14,12 +14,12 @@ The measurement sample remains the source of truth for simulation step index, el
 
 The panel presents four quantities:
 
-| Quantity | SI unit |
-| --- | --- |
-| Time | s |
-| Position | m |
-| Velocity | m/s |
-| Acceleration | m/s² |
+| Quantity     | SI unit |
+| ------------ | ------- |
+| Time         | s       |
+| Position     | m       |
+| Velocity     | m/s     |
+| Acceleration | m/s²    |
 
 The source step index is shown as provenance so a learner or reviewer can trace the display back to the deterministic fixed-step snapshot.
 
