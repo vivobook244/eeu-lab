@@ -330,7 +330,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Every value axis must display its physical quantity and SI unit. Use a zero-inclusive linear scale with readable ticks; preserve source samples and units exactly. Keep localized labels and number formatting in the presentation layer. Do not place metres, metres/second, and metres/second² on one unlabeled numeric axis. Pointer interaction and cross-panel synchronization remain in Phase 6.5.
 - Rationale: Make graph values scientifically interpretable and prevent visually comparing incompatible physical quantities on a shared value scale.
 
-
 ### DEC-048 — Shared time selection for interactive kinematics charts
 
 - Date: 2026-12-04
