@@ -358,7 +358,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Validate finite signed position/velocity and finite non-negative time. Do not expose acceleration as a learner-editable GLB parameter or duplicate the analytical production equation. Preserve SI values and propagate non-finite computed results as explicit solver issues.
 - Rationale: Keep GLB's learner-facing model simple while retaining one authoritative implementation of constant-acceleration kinematics.
 
-
 ### DEC-052 — GLBB as one-dimensional constant-acceleration motion
 
 - Date: 2026-12-04
