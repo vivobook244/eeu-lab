@@ -3806,4 +3806,3 @@ Proceed to Phase 5.8 — validate Runtime behavior and rendering performance.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 5.8 VERIFIED or proceeding to Phase 6.
-

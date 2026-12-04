@@ -66,12 +66,7 @@ function RuntimeVisualizationScene({
       title="Constant acceleration scene"
       description="Particle position and velocity derived from one Runtime snapshot"
     >
-      <SvgGrid
-        widthPx={400}
-        heightPx={200}
-        spacingPx={20}
-        stroke="#ddd"
-      />
+      <SvgGrid widthPx={400} heightPx={200} spacingPx={20} stroke="#ddd" />
       <SvgAxis
         start={{ xPx: 0, yPx: 100 }}
         end={{ xPx: 380, yPx: 100 }}
@@ -84,18 +79,8 @@ function RuntimeVisualizationScene({
         stroke="#16a34a"
         label="Particle trajectory"
       />
-      <ParticleMarker
-        point={position.value}
-        radiusPx={6}
-        fill="#2563eb"
-        label="Particle"
-      />
-      <VectorArrow
-        start={position.value}
-        end={velocityTip.value}
-        stroke="#dc2626"
-        label="v"
-      />
+      <ParticleMarker point={position.value} radiusPx={6} fill="#2563eb" label="Particle" />
+      <VectorArrow start={position.value} end={velocityTip.value} stroke="#dc2626" label="v" />
     </SvgSimulationViewport>
   );
 }
