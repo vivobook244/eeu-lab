@@ -133,6 +133,7 @@ export function CartesianKinematicsChart({
         const screenPoints = series.points.map((point) =>
           getPointCoordinates(point, xScale, yScale, plotLeft, plotRight, plotTop, plotBottom),
         );
+        const singlePoint = screenPoints.length === 1 ? screenPoints[0] : undefined;
         const pathData = screenPoints
           .map((point, pointIndex) =>
             (pointIndex === 0 ? "M " : "L ") + point.xPx + " " + point.yPx,
@@ -228,10 +229,10 @@ export function CartesianKinematicsChart({
                 strokeLinejoin="round"
                 strokeWidth="2.5"
               />
-            ) : screenPoints.length === 1 ? (
+            ) : singlePoint ? (
               <circle
-                cx={screenPoints[0].xPx}
-                cy={screenPoints[0].yPx}
+                cx={singlePoint.xPx}
+                cy={singlePoint.yPx}
                 fill={CHART_COLORS[series.quantity]}
                 r="3.5"
               />
