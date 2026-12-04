@@ -147,13 +147,7 @@ export function CartesianKinematicsChart({
             data-quantity={series.quantity}
             role="group"
           >
-            <text
-              fill="#0f172a"
-              fontSize="13"
-              fontWeight="600"
-              x={plotLeft}
-              y={panelTop + 16}
-            >
+            <text fill="#0f172a" fontSize="13" fontWeight="600" x={plotLeft} y={panelTop + 16}>
               {seriesLabel}
             </text>
 
