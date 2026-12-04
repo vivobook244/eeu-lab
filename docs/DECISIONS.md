@@ -309,7 +309,6 @@ This document records durable project decisions. Add dated entries for changes; 
 - Rule: Display time, position, velocity, and acceleration with explicit SI units. Localize numeric separators/formatting only; do not mutate, round, convert, or relabel the underlying measurement data. Include source step provenance and a deliberate empty state. Keep labels supplied by the UI message layer rather than embedding localized strings in domain contracts.
 - Rationale: Keep scientific data stable and traceable while making measurement presentation readable in both supported locales.
 
-
 ### DEC-045 — Renderer-neutral Cartesian chart data boundary
 
 - Date: 2026-12-04
