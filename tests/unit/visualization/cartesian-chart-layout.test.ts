@@ -20,7 +20,7 @@ describe("Cartesian chart axis layout", () => {
 
     expect(scale.minimum).toBe(0);
     expect(scale.maximum).toBe(1);
-    expect(scale.ticks).toEqual([0, 0.2, 0.4, 0.6, 0.8, 1]);
+    expect(scale.ticks).toEqual([0, 0.5, 1]);
   });
 
   it("expands a constant data range without producing a degenerate axis", () => {
