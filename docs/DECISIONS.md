@@ -301,3 +301,11 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Keep browser animation scheduling and element-size observation in adapters around the framework-independent Runtime and Visualization layers.
 - Rule: A frame scheduler receives an injectable host, uses the first animation-frame timestamp only as a baseline, and passes subsequent elapsed seconds to the fixed-step Runtime. When the document becomes hidden, pause a running simulation and require an explicit resume after visibility returns. Cancel pending frames and remove Runtime/visibility subscriptions on disposal. A ResizeObserver adapter reports finite, non-negative CSS-pixel dimensions and disconnects on cleanup. The Runtime itself must not import browser APIs.
 - Rationale: Prevent background-tab time jumps, keep simulation progression deterministic and testable, make viewport sizing responsive without mutating physical state, and guarantee browser resources are released with the owning island.
+
+  
+### DEC-044 — SI-first localized measurement presentation
+
+- Date: 2026-12-04
+- Decision: Present kinematics measurements through a reusable React panel that accepts the existing immutable measurement sample contract and a locale-specific message set.
+- Rule: Display time, position, velocity, and acceleration with explicit SI units. Localize numeric separators/formatting only; do not mutate, round, convert, or relabel the underlying measurement data. Include source step provenance and a deliberate empty state. Keep labels supplied by the UI message layer rather than embedding localized strings in domain contracts.
+- Rationale: Keep scientific data stable and traceable while making measurement presentation readable in both supported locales.

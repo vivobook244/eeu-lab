@@ -426,6 +426,13 @@ Exit criteria: a test model can be simulated and rendered reliably without coupl
 ### Phase 6 — Measurement and Graphing
 
 - 6.1 Implement live measurement presentation
+  - Add a reusable accessible React measurement panel driven by the existing KinematicsMeasurementSample contract
+  - Present simulation time, position, velocity, and acceleration with their explicit SI units
+  - Show the source step index so each displayed measurement can be traced to its deterministic Runtime snapshot
+  - Format numbers for Indonesian and English locales without changing stored values or converting units
+  - Provide a clear empty state before the first measurement sample exists
+  - Handle non-finite display inputs defensively without allowing Infinity or NaN into the visible panel
+  - Add server-rendered component tests for empty state, populated values, signed quantities, units, and locale formatting
 - 6.2 Implement chart integration and shared data contracts
 - 6.3 Implement time-series data collection
 - 6.4 Implement graph axes, units, and labels

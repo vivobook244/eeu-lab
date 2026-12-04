@@ -6,8 +6,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 - Last updated: 2026-12-04
 - Active branch: `main`
-- Current phase: Phase 5 — Simulation Runtime and Rendering (in progress)
-- Current subphase: 5.8 — Validate runtime behavior and performance (IMPLEMENTED; automated validation pending)
+- Current phase: Phase 6 — Measurement and Graphing (in progress)
+- Current subphase: 6.1 — Implement live measurement presentation (IMPLEMENTED; automated validation pending)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
 - Overall project status: IN PROGRESS
@@ -146,8 +146,10 @@ This file is append-only in practice: add new dated entries and preserve earlier
   production build, 48/48 desktop/mobile E2E, diagnostics, lint, formatting, and Vercel all passed.
 - **5.7 — Handle resize, visibility, and cleanup** — VERIFIED: Run `47259743418`; 81/81 unit tests,
   production build, 48/48 desktop/mobile E2E, diagnostics, lint, formatting, and Vercel all passed.
-- **5.8 — Validate runtime behavior and performance** — IMPLEMENTED: Runtime-to-SVG integration and
-  deterministic frame-work budget tests; validation pending.
+- **5.8 — Validate runtime behavior and performance** — VERIFIED: Run `47260528261`; 85/85 unit tests,
+  production build, 48/48 desktop/mobile E2E, diagnostics, lint, formatting, and Vercel all passed.
+- **6.1 — Implement live measurement presentation** — IMPLEMENTED: Accessible SI measurement panel,
+  locale-aware number formatting, and empty-state handling; validation pending.
 - **2.0–11.0 — Remaining development phases** — NOT STARTED: See DEVELOPMENT_ROADMAP.md.
 
 ---
@@ -3810,3 +3812,68 @@ Proceed to Phase 5.8 — validate Runtime behavior and rendering performance.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 5.8 VERIFIED or proceeding to Phase 6.
+
+
+### 2026-12-04 — Phase 5.8 Runtime behavior and rendering QA verified
+
+**Phase:** 5 — Simulation Runtime and Rendering  
+**Subphase:** 5.8 — Validate runtime behavior and performance  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E run [47260528261](https://github.com/vivobook244/eeu-lab/actions/runs/47260528261): SUCCESS for commit `5f5924f72f67c7a3c1fc2e6a0822ab91cef7f7a4`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 65 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 18 test files, 85/85 unit tests passed.
+- Astro production build: PASS.
+- Desktop/mobile Playwright: 48/48 passed.
+- Vercel commit status: SUCCESS.
+
+**Artifacts verified**
+
+- `tests/integration/simulation/runtime-visualization-integration.test.tsx`
+- `docs/testing/RUNTIME_RENDERING_QA.md`
+
+**Phase 5 exit criteria**
+
+- Runtime lifecycle, fixed-step advancement, coordinate mapping, SVG rendering, React snapshot synchronization, browser scheduling, resize handling, and Runtime-to-SVG integration all have verified implementation and automated coverage.
+- A live learner-facing simulation route remains scheduled for Phase 7; current Playwright coverage is the public-site smoke suite.
+
+**Next**
+
+Proceed to Phase 6 — Measurement and Graphing.
+
+### 2026-12-04 — Phase 6.1 live measurement presentation implemented
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.1 — Implement live measurement presentation  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a reusable accessible measurement panel driven by the existing immutable kinematics measurement sample contract.
+- Presented time, position, velocity, and acceleration with explicit SI units and simulation step provenance.
+- Added locale-aware number formatting for Indonesian and English without changing stored values or converting units.
+- Added an empty state for experiments that have not produced a measurement sample.
+- Added defensive formatting for non-finite display inputs and server-rendered tests for empty, populated, localized, and signed values.
+- Recorded DEC-044 and expanded Phase 6.1 roadmap acceptance criteria.
+
+**Artifacts**
+
+- `src/components/react/simulation/KinematicsMeasurementPanel.tsx`
+- `src/components/react/simulation/format-measurement-value.ts`
+- `tests/unit/visualization/kinematics-measurement-panel.test.tsx`
+- `docs/architecture/MEASUREMENT_PRESENTATION.md`
+- `docs/DECISIONS.md` — DEC-044
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 6.1 VERIFIED or proceeding to Phase 6.2.
+
