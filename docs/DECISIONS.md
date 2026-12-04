@@ -350,3 +350,10 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Define GLB as one-dimensional straight-line motion with constant signed velocity and exactly zero acceleration.
 - Rule: The learner-facing GLB contract exposes initial position, constant velocity, and non-negative elapsed time in SI units. It does not expose acceleration as an editable parameter. The dedicated GLB solver should reuse the existing constant-acceleration solver with acceleration fixed to zero; do not duplicate the production equation. Keep signed position/velocity valid and reject non-finite inputs or outputs explicitly.
 - Rationale: Preserve one authoritative analytical implementation while keeping the GLB scientific model and learner controls simpler than GLBB.
+
+### DEC-051 — Dedicated GLB contract delegates to constant-acceleration solver
+
+- Date: 2026-12-04
+- Decision: Expose a dedicated GLB model contract with initial position, constant signed velocity, and elapsed time, while delegating calculation to the existing constant-acceleration solver with acceleration fixed to zero.
+- Rule: Validate finite signed position/velocity and finite non-negative time. Do not expose acceleration as a learner-editable GLB parameter or duplicate the analytical production equation. Preserve SI values and propagate non-finite computed results as explicit solver issues.
+- Rationale: Keep GLB's learner-facing model simple while retaining one authoritative implementation of constant-acceleration kinematics.

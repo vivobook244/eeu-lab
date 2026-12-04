@@ -4256,3 +4256,36 @@ The GLB specification defines constant signed velocity on a fixed one-dimensiona
 **Next**
 
 Proceed to Phase 7.2 — implement and test the GLB solver.
+
+### 2026-12-04 — Phase 7.2 GLB solver implemented
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.2 — Implement and test GLB solver  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added a dedicated GLB input, parameter, state, and solver contract without an editable acceleration parameter.
+- Added validation for finite signed initial position/velocity and finite non-negative elapsed time.
+- Implemented the GLB solver as a zero-acceleration specialization of the authoritative constant-acceleration solver.
+- Preserved SI quantities and full numeric precision; delegated overflow is returned as an explicit non-finite-result issue.
+- Added tests for all scientific reference cases, zero-time state, stationary motion, signed direction, invalid inputs, overflow, and determinism.
+- Recorded DEC-051 and the GLB solver architecture.
+
+**Artifacts**
+
+- `src/physics/models/mechanics/glb-contract.ts`
+- `src/physics/models/mechanics/validate-glb-input.ts`
+- `src/physics/models/mechanics/glb-solver.ts`
+- `tests/unit/physics/glb-solver.test.ts`
+- `docs/architecture/GLB_SOLVER.md`
+- `docs/DECISIONS.md` — DEC-051
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 7.2 VERIFIED or proceeding to Phase 7.3.
