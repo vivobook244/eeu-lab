@@ -4064,3 +4064,62 @@ Proceed to Phase 6.4 — implement graph axes, units, and labels.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 6.4 VERIFIED or proceeding to Phase 6.5.
+
+
+### 2026-12-04 — Phase 6.4 quantity-aware graph axes verified
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.4 — Implement graph axes, units, and labels  
+**Status:** VERIFIED
+
+**Validation evidence**
+
+- Browser E2E workflow [47271671085](https://github.com/vivobook244/eeu-lab/actions/runs/47271671085): SUCCESS for commit 3e883320b4eec40d11d0ffcca97a3c348670c716.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 76 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 23 test files, 108/108 tests passed, including 5 axis-layout and 3 chart-rendering tests.
+- Astro production build: PASS; 6 pages generated.
+- Playwright desktop/mobile: 48/48 passed.
+- Vercel commit status: SUCCESS.
+
+**Outcome**
+
+Quantity-separated position, velocity, and acceleration panels, their independent y-axis scales, the shared time axis, SI labels, and the empty chart state meet the Phase 6.4 acceptance criteria.
+
+**Next**
+
+Proceed to Phase 6.5 — implement graph interaction and synchronization.
+
+### 2026-12-04 — Phase 6.5 synchronized graph interaction implemented
+
+**Phase:** 6 — Measurement and Graphing  
+**Subphase:** 6.5 — Implement graph interaction and synchronization  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added pointer-to-simulation-time mapping and nearest-sample selection without sorting or mutating chart data.
+- Added synchronized selection across quantity panels, with a shared time guide, per-series nearest-point markers, and SI value readouts.
+- Added keyboard navigation using Left/Right, Home, End, and Escape; pointer leave clears transient selection.
+- Made the chart focusable and exposed the declared keyboard shortcuts and live selection status.
+- Added pure interaction helpers and tests for source-order timelines, nearest samples, pointer mapping, keyboard navigation, and invalid inputs.
+- Recorded DEC-048 and the Phase 6.5 interaction architecture.
+
+**Artifacts**
+
+- src/visualization/cartesian-chart-interaction.ts
+- tests/unit/visualization/cartesian-chart-interaction.test.ts
+- src/components/simulation/CartesianKinematicsChart.tsx
+- tests/unit/visualization/cartesian-kinematics-chart.test.tsx
+- docs/architecture/CARTESIAN_KINEMATICS_CHART_INTERACTION.md
+- docs/DECISIONS.md — DEC-048
+- docs/DEVELOPMENT_ROADMAP.md
+- docs/DEVELOPMENT_PROGRESS.md
+
+**Validation**
+
+- Pending Astro diagnostics, ESLint, Prettier, Vitest, production build, desktop/mobile browser workflow, and Vercel status.
+
+**Next**
+
+Run the complete quality gate. Fix any failure before marking Phase 6.5 VERIFIED or proceeding to Phase 6.6.

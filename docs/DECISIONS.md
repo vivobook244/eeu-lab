@@ -329,3 +329,11 @@ This document records durable project decisions. Add dated entries for changes; 
 - Decision: Render position, velocity, and acceleration as separate vertically stacked chart panels with independent y-axis scales and one shared simulation-time x-axis.
 - Rule: Every value axis must display its physical quantity and SI unit. Use a zero-inclusive linear scale with readable ticks; preserve source samples and units exactly. Keep localized labels and number formatting in the presentation layer. Do not place metres, metres/second, and metres/second² on one unlabeled numeric axis. Pointer interaction and cross-panel synchronization remain in Phase 6.5.
 - Rationale: Make graph values scientifically interpretable and prevent visually comparing incompatible physical quantities on a shared value scale.
+
+
+### DEC-048 — Shared time selection for interactive kinematics charts
+
+- Date: 2026-12-04
+- Decision: Use one selected simulation time for pointer and keyboard inspection across all quantity-specific chart panels.
+- Rule: Pointer movement selects the nearest recorded time; keyboard navigation uses Left/Right, Home, End, and Escape. Every panel independently selects its nearest source point and displays its own value/unit while sharing one vertical time guide. Preserve source order; do not sort, interpolate, synthesize, or mutate samples. Pointer leave clears transient selection. Do not change Runtime state or advance the simulation from chart interactions.
+- Rationale: Make chart inspection consistent across physically distinct quantities while keeping the chart a read-only visualization of recorded simulation data.

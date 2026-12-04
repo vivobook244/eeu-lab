@@ -1,3 +1,8 @@
+import {
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { SvgSimulationViewport } from "./SvgSimulationViewport";
 import type { Locale } from "../../i18n/config";
 import type {
@@ -9,6 +14,13 @@ import {
   createNumericAxisScale,
   mapNumericValueToRange,
 } from "../../visualization/cartesian-chart-layout";
+import {
+  getChartInteractionTimes,
+  getChartPointerTime,
+  getKeyboardSelectedTime,
+  getNearestChartTime,
+  getNearestSeriesPoint,
+} from "../../visualization/cartesian-chart-interaction";
 
 export interface CartesianKinematicsChartLabels {
   readonly time: string;
@@ -114,9 +126,84 @@ export function CartesianKinematicsChart({
   const chartHeight = CHART_TOP + data.series.length * panelHeightPx + CHART_BOTTOM;
   const plotLeft = CHART_LEFT;
   const plotRight = widthPx - CHART_RIGHT;
+  const interactionTimes = getChartInteractionTimes(data);
+  const [selectedTimeS, setSelectedTimeS] = useState<number | null>(null);
+  const selectedTime =
+    selectedTimeS !== null && interactionTimes.includes(selectedTimeS) ? selectedTimeS : null;
+  const selectedXPx =
+    selectedTime === null
+      ? null
+      : mapNumericValueToRange(selectedTime, xScale, plotLeft, plotRight);
+
+  function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const screenYPx = ((event.clientY - rect.top) / rect.height) * chartHeight;
+    const firstPlotTop = CHART_TOP + 34;
+    const lastPlotBottom = CHART_TOP + data.series.length * panelHeightPx - 24;
+    if (screenYPx < firstPlotTop || screenYPx > lastPlotBottom) {
+      setSelectedTimeS(null);
+      return;
+    }
+
+    const pointerTimeS = getChartPointerTime(
+      event.clientX,
+      rect.left,
+      rect.width,
+      widthPx,
+      plotLeft,
+      plotRight,
+      xScale,
+    );
+    setSelectedTimeS(
+      pointerTimeS === null ? null : getNearestChartTime(interactionTimes, pointerTimeS),
+    );
+  }
+
+  function handleKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
+    const key = event.key;
+    if (
+      key !== "ArrowLeft" &&
+      key !== "ArrowRight" &&
+      key !== "Home" &&
+      key !== "End" &&
+      key !== "Escape"
+    ) {
+      return;
+    }
+    event.preventDefault();
+    setSelectedTimeS(getKeyboardSelectedTime(interactionTimes, selectedTime, key));
+  }
+
+  const selectedSummary =
+    selectedTime === null
+      ? ""
+      : data.series
+          .map((series) => {
+            const point = getNearestSeriesPoint(series, selectedTime);
+            if (point === null) return null;
+            return (
+              getQuantityLabel(series.quantity, labels) +
+              " " +
+              formatTick(point.y, locale) +
+              " " +
+              series.unitSymbol
+            );
+          })
+          .filter((value): value is string => value !== null)
+          .join("; ");
 
   return (
-    <SvgSimulationViewport
+    <div
+      className="block w-full"
+      role="group"
+      aria-label={title}
+      tabIndex={0}
+      aria-keyshortcuts="ArrowLeft ArrowRight Home End Escape"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setSelectedTimeS(null)}
+      onKeyDown={handleKeyDown}
+    >
+      <SvgSimulationViewport
       widthPx={widthPx}
       heightPx={chartHeight}
       title={title}
@@ -130,6 +217,16 @@ export function CartesianKinematicsChart({
         const yScale = createNumericAxisScale(series.points.map((point) => point.y));
         const quantityLabel = getQuantityLabel(series.quantity, labels);
         const seriesLabel = quantityLabel + " (" + series.unitSymbol + ")";
+        const selectedPoint =
+          selectedTime === null ? null : getNearestSeriesPoint(series, selectedTime);
+        const selectedPointXPx =
+          selectedPoint === null
+            ? null
+            : mapNumericValueToRange(selectedPoint.x, xScale, plotLeft, plotRight);
+        const selectedPointYPx =
+          selectedPoint === null
+            ? null
+            : mapNumericValueToRange(selectedPoint.y, yScale, plotBottom, plotTop);
         const screenPoints = series.points.map((point) =>
           getPointCoordinates(point, xScale, yScale, plotLeft, plotRight, plotTop, plotBottom),
         );
@@ -149,6 +246,17 @@ export function CartesianKinematicsChart({
           >
             <text fill="#0f172a" fontSize="13" fontWeight="600" x={plotLeft} y={panelTop + 16}>
               {seriesLabel}
+            </text>
+            <text
+              fill="#334155"
+              fontSize="11"
+              textAnchor="end"
+              x={plotRight}
+              y={panelTop + 16}
+            >
+              {selectedPoint === null
+                ? ""
+                : formatTick(selectedPoint.y, locale) + " " + series.unitSymbol}
             </text>
 
             {yScale.ticks.map((tick) => {
@@ -203,6 +311,18 @@ export function CartesianKinematicsChart({
               );
             })}
 
+            {selectedXPx === null ? null : (
+              <line
+                stroke="#0f172a"
+                strokeDasharray="4 3"
+                strokeOpacity="0.55"
+                strokeWidth="1"
+                x1={selectedXPx}
+                x2={selectedXPx}
+                y1={plotTop}
+                y2={plotBottom}
+              />
+            )}
             <line
               stroke="#94a3b8"
               strokeWidth="1.25"
@@ -220,6 +340,16 @@ export function CartesianKinematicsChart({
               y2={plotBottom}
             />
 
+            {selectedPointXPx === null || selectedPointYPx === null ? null : (
+              <circle
+                cx={selectedPointXPx}
+                cy={selectedPointYPx}
+                fill={CHART_COLORS[series.quantity]}
+                r="5"
+                stroke="#ffffff"
+                strokeWidth="2"
+              />
+            )}
             {screenPoints.length > 1 ? (
               <path
                 d={pathData}
@@ -263,6 +393,12 @@ export function CartesianKinematicsChart({
       >
         {labels.time} ({data.xAxis.unitSymbol})
       </text>
-    </SvgSimulationViewport>
+      {selectedSummary.length === 0 ? null : (
+        <g role="status" aria-live="polite" aria-label={selectedSummary}>
+          <title>{selectedSummary}</title>
+        </g>
+      )}
+      </SvgSimulationViewport>
+    </div>
   );
 }

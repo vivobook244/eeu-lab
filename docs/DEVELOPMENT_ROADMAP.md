@@ -461,6 +461,16 @@ Exit criteria: a test model can be simulated and rendered reliably without coupl
   - Keep pointer interaction and cross-panel synchronization in Phase 6.5
   - Add tests for axis bounds/ticks, empty and constant data, mapping, invalid values, unit labels, and quantity separation
 - 6.5 Implement graph interaction and synchronization
+  - Make the SVG chart keyboard focusable and declare its supported keyboard shortcuts
+  - Select the nearest recorded simulation time when the pointer moves within the plot region
+  - Support Left/Right arrow navigation, Home, End, and Escape for keyboard inspection
+  - Draw one shared vertical time guide across all quantity panels
+  - Select the nearest source point independently for position, velocity, and acceleration
+  - Synchronize per-panel markers and SI value readouts from the same selected simulation time
+  - Clear transient pointer selection when the pointer leaves the chart
+  - Publish the selected values through an accessible live status without changing Runtime state
+  - Preserve source order and values; do not sort, interpolate, synthesize, or mutate measurement samples
+  - Add pure tests for nearest-time/point selection, pointer mapping, keyboard navigation, and invalid inputs
 - 6.6 Validate numerical consistency between solver, measurements, and graphs
 
 Exit criteria: displayed values and graphs are derived from the same simulation state and use correct units.

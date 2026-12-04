@@ -66,6 +66,8 @@ describe("CartesianKinematicsChart", () => {
     expect(markup).toContain('data-quantity="velocity"');
     expect(markup).toContain('data-quantity="acceleration"');
     expect(markup).toContain("<path");
+    expect(markup).toContain('tabindex="0"');
+    expect(markup).toContain('aria-keyshortcuts="ArrowLeft ArrowRight Home End Escape"');
   });
 
   it("renders an honest empty state without inventing measurement paths", () => {
