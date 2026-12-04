@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ConstantAccelerationParameters } from "../../src/physics/models/mechanics/constant-acceleration-parameters";
+import type { ConstantAccelerationState } from "../../src/physics/models/mechanics/constant-acceleration-contract";
 import { constantAccelerationSolver } from "../../src/physics/models/mechanics/constant-acceleration-solver";
 import { validateConstantAccelerationInput } from "../../src/physics/models/mechanics/validate-constant-acceleration-input";
 import { createKinematicsGraphData } from "../../src/simulation/graph/kinematics-graph-data";
@@ -26,7 +27,7 @@ function recordScenario(scenario: Scenario) {
   const creation = createKinematicsMeasurementRecorder(scenario.fixedDeltaTimeS);
   if (!creation.valid) throw new Error("Scenario recorder must be valid");
 
-  const states = [];
+  const states: ConstantAccelerationState[] = [];
   for (const stepIndex of scenario.stepIndices) {
     const step = createFixedStepSnapshot(stepIndex, scenario.fixedDeltaTimeS);
     if (!step.valid) throw new Error("Scenario step must be valid");
@@ -175,22 +176,21 @@ describe("solver-to-measurement-to-graph numerical consistency", () => {
 
     expect(recorder.value.append(firstStep.value, firstState.value).valid).toBe(true);
     const beforeRejectedSample = recorder.value.getSeries();
-    expect(recorder.value.append(secondStep.value, invalidState.valid ? invalidState.value : {
+    const invalidMeasurementState: ConstantAccelerationState = {
       timeS: secondStep.value.elapsedTimeS,
       positionM: Number.POSITIVE_INFINITY,
       velocityMPerS: 0,
       accelerationMPerS2: Number.MAX_VALUE,
-    }).valid).toBe(false);
+    };
+    expect(recorder.value.append(secondStep.value, invalidMeasurementState).valid).toBe(false);
     expect(recorder.value.getSeries()).toEqual(beforeRejectedSample);
 
     const chart = createCartesianChartData(createKinematicsGraphData(recorder.value.getSeries()));
-    expect(chart.series.every((series) => series.points).map((points) => points.length)).toEqual([
-      1,
-      1,
-      1,
-    ]);
-    expect(chart.series.every((series) => series.points.every(
-      (point) => Number.isFinite(point.x) && Number.isFinite(point.y),
-    ))).toBe(true);
+    expect(chart.series.map((series) => series.points.length)).toEqual([1, 1, 1]);
+    expect(
+      chart.series.every((series) =>
+        series.points.every((point) => Number.isFinite(point.x) && Number.isFinite(point.y)),
+      ),
+    ).toBe(true);
   });
 });
