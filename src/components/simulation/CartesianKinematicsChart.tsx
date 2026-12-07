@@ -1,4 +1,5 @@
 import {
+  useId,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
@@ -129,6 +130,7 @@ export function CartesianKinematicsChart({
   const plotLeft = CHART_LEFT;
   const plotRight = widthPx - CHART_RIGHT;
   const interactionTimes = getChartInteractionTimes(data);
+  const keyboardInstructionsId = useId();
   const [selectedTimeS, setSelectedTimeS] = useState<number | null>(null);
   const selectedTime =
     selectedTimeS !== null && interactionTimes.includes(selectedTimeS) ? selectedTimeS : null;
@@ -201,16 +203,20 @@ export function CartesianKinematicsChart({
 
   return (
     <div
-      className="block w-full"
+      className="block w-full rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-4"
       data-testid="kinematics-chart"
       role="group"
       aria-label={title}
+      aria-describedby={keyboardInstructionsId}
       tabIndex={0}
       aria-keyshortcuts="ArrowLeft ArrowRight Home End Escape"
       onPointerMove={handlePointerMove}
       onPointerLeave={() => updateSelectedTime(null)}
       onKeyDown={handleKeyDown}
     >
+      <p id={keyboardInstructionsId} className="sr-only">
+        {description} Use the left and right arrow keys to inspect samples, Home and End to jump to the first and last sample, and Escape to clear the selection.
+      </p>
       <SvgSimulationViewport
         widthPx={widthPx}
         heightPx={chartHeight}
@@ -395,12 +401,10 @@ export function CartesianKinematicsChart({
         >
           {labels.time} ({data.xAxis.unitSymbol})
         </text>
-        {selectedSummary.length === 0 ? null : (
-          <g role="status" aria-live="polite" aria-label={selectedSummary}>
-            <title>{selectedSummary}</title>
-          </g>
-        )}
       </SvgSimulationViewport>
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {selectedSummary}
+      </p>
     </div>
   );
 }

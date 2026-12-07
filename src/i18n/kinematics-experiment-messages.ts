@@ -194,7 +194,7 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     chart: {
       title: "Grafik gerak",
       description:
-        "Pilih titik pada grafik untuk melihat sampel pengukuran yang sama pada panel hasil.",
+        "Pilih titik pada grafik untuk melihat sampel pengukuran yang sama pada panel hasil. Gunakan Tab lalu tombol panah kiri/kanan untuk berpindah sampel, Home/End untuk menuju sampel pertama/terakhir, dan Escape untuk menghapus pilihan.",
       emptyMessage: "Belum ada data pengukuran.",
       labels: {
         time: "Waktu",
@@ -420,7 +420,7 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     chart: {
       title: "Motion graphs",
       description:
-        "Select a point on the graph to inspect the same measurement sample in the results panel.",
+        "Select a point on the graph to inspect the same measurement sample in the results panel. Press Tab, then use the left/right arrow keys to move between samples, Home/End to jump to the first/last sample, and Escape to clear the selection.",
       emptyMessage: "No measurement data yet.",
       labels: {
         time: "Time",

@@ -371,7 +371,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
               type="button"
               data-testid="model-glb"
               aria-pressed={model === "glb"}
-              className="min-h-10 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold transition aria-pressed:border-blue-700 aria-pressed:bg-blue-50 aria-pressed:text-blue-800"
+              className="min-h-10 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 aria-pressed:border-blue-700 aria-pressed:bg-blue-50 aria-pressed:text-blue-800"
               onClick={() => handleModelChange("glb")}
             >
               {messages.modelGlbLabel}
@@ -380,7 +380,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
               type="button"
               data-testid="model-glbb"
               aria-pressed={model === "glbb"}
-              className="min-h-10 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold transition aria-pressed:border-blue-700 aria-pressed:bg-blue-50 aria-pressed:text-blue-800"
+              className="min-h-10 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 aria-pressed:border-blue-700 aria-pressed:bg-blue-50 aria-pressed:text-blue-800"
               onClick={() => handleModelChange("glbb")}
             >
               {messages.modelGlbbLabel}
@@ -453,7 +453,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
               type="button"
               data-testid="simulation-start"
               disabled={snapshot.status !== "idle"}
-              className="min-h-11 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
               onClick={() => runtime.start()}
             >
               {messages.startLabel}
@@ -462,7 +462,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
               type="button"
               data-testid="simulation-pause"
               disabled={snapshot.status !== "running"}
-              className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
               onClick={() => runtime.pause()}
             >
               {messages.pauseLabel}
@@ -471,7 +471,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
               type="button"
               data-testid="simulation-resume"
               disabled={snapshot.status !== "paused"}
-              className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
               onClick={() => runtime.resume()}
             >
               {messages.resumeLabel}
@@ -480,7 +480,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
               type="button"
               data-testid="simulation-reset"
               disabled={snapshot.status === "idle" || snapshot.status === "disposed"}
-              className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
               onClick={handleReset}
             >
               {messages.resetLabel}

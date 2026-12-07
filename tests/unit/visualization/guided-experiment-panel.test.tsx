@@ -17,6 +17,7 @@ describe("GuidedExperimentPanel", () => {
     );
 
     expect(markup).toContain("Kecepatan tetap ke arah positif");
+    expect(markup).toContain("focus-visible:outline-2");
     expect(markup).toContain("Bergerak ke arah negatif");
     expect(markup).not.toContain("Percepatan positif dari keadaan diam");
     expect(markup).toContain('data-testid="complete-guided-scenario-glb-constant-positive"');

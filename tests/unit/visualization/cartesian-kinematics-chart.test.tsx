@@ -68,6 +68,9 @@ describe("CartesianKinematicsChart", () => {
     expect(markup).toContain("<path");
     expect(markup).toContain('tabindex="0"');
     expect(markup).toContain('aria-keyshortcuts="ArrowLeft ArrowRight Home End Escape"');
+    expect(markup).toContain("focus-visible:ring-2");
+    expect(markup).toContain("Use the left and right arrow keys");
+    expect(markup).toContain('role="status" aria-live="polite"');
   });
 
   it("renders an honest empty state without inventing measurement paths", () => {
