@@ -69,9 +69,8 @@ test("mobile experiment preview has no horizontal overflow", async ({ page }) =>
   );
   expect(hasHorizontalOverflow).toBe(false);
 });
-test("records fixed-step measurements and syncs graph selection", async ({
-  page,
-}) => {
+
+test("records fixed-step measurements and syncs graph selection", async ({ page }) => {
   await page.goto("/id/labs/gerak-lurus/");
 
   const chart = page.getByTestId("kinematics-chart");
