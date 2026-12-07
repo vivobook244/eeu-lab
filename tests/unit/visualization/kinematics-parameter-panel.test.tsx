@@ -1,11 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import {
-  KinematicsParameterPanel,
-} from "../../../src/components/react/simulation/KinematicsParameterPanel";
-import type {
-  KinematicsParameterPanelMessages,
-} from "../../../src/components/react/simulation/KinematicsParameterPanel";
+import { KinematicsParameterPanel } from "../../../src/components/react/simulation/KinematicsParameterPanel";
+import type { KinematicsParameterPanelMessages } from "../../../src/components/react/simulation/KinematicsParameterPanel";
 
 const messages: KinematicsParameterPanelMessages = {
   eyebrow: "EXPERIMENT PARAMETERS",
@@ -33,7 +29,7 @@ describe("KinematicsParameterPanel", () => {
     expect(markup).toContain("Initial velocity (m/s)");
     expect(markup).toContain("Apply parameters");
     expect(markup).toContain("Restore defaults");
-    expect(markup).not.toContain("name=\"accelerationMPerS2\"");
+    expect(markup).not.toContain('name="accelerationMPerS2"');
   });
 
   it("renders the additional signed acceleration control for GLBB", () => {
@@ -44,7 +40,7 @@ describe("KinematicsParameterPanel", () => {
     expect(markup).toContain("Initial position (m)");
     expect(markup).toContain("Initial velocity (m/s)");
     expect(markup).toContain("Acceleration (m/s²)");
-    expect(markup).toContain("name=\"accelerationMPerS2\"");
+    expect(markup).toContain('name="accelerationMPerS2"');
     expect(markup).toContain('type="number"');
   });
 });
