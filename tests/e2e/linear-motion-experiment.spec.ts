@@ -77,16 +77,14 @@ test("records fixed-step measurements and syncs graph selection", async ({ page 
   const step = page.getByTestId("measurement-step");
   const simulationTime = page.getByTestId("simulation-time");
   const measurementTime = page.getByTestId("measurement-time");
+  const readSimulationTime = async () => Number(await simulationTime.getAttribute("data-value"));
+  const readMeasurementStep = async () => Number(await step.getAttribute("data-value"));
 
   await expect(chart).toBeVisible();
   await expect(step).toHaveAttribute("data-value", "0");
   await page.getByTestId("simulation-start").click();
-  await expect
-    .poll(async () => Number(await simulationTime.getAttribute("data-value")))
-    .toBeGreaterThan(0.2);
-  await expect
-    .poll(async () => Number(await step.getAttribute("data-value")))
-    .toBeGreaterThan(0);
+  await expect.poll(readSimulationTime).toBeGreaterThan(0.2);
+  await expect.poll(readMeasurementStep).toBeGreaterThan(0);
 
   const currentTime = Number(await simulationTime.getAttribute("data-value"));
   const recordedTime = Number(await measurementTime.getAttribute("data-value"));
