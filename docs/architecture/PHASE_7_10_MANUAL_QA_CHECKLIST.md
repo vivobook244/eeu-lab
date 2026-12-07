@@ -40,7 +40,7 @@ Use the guided scenario **“Melambat lalu berbalik arah”** / **“Slow down a
 - [ ] Before the turning point, confirm positive velocity and negative acceleration mean the object is slowing down.
 - [ ] At (t=4\,s), confirm (x=8\,m), (v=0\,m/s), and (a=-1\,m/s^2).
 - [ ] After reversal, at (t=5\,s), confirm (x=7\,m), (v=-1\,m/s), and (a=-1\,m/s^2).
-- [ ] Confirm the position graph reaches a maximum at the turning point and then decreases.
+- [ ] Confirm the position graph reaches a maximum of 8 m at the turning point and then decreases to 7.5 m at 5 s.
 - [ ] Confirm the velocity graph crosses zero and the acceleration remains constant.
 - [ ] Confirm the explanation does not imply that negative acceleration always means slowing down.
 
