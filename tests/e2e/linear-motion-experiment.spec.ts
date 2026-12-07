@@ -1,0 +1,63 @@
+import { expect, test } from "@playwright/test";
+
+test("Indonesian GLB preview runs, pauses, and resets the simulation", async ({ page }) => {
+  await page.goto("/id/labs/gerak-lurus/");
+
+  await expect(page).toHaveTitle("Pratinjau Laboratorium Gerak Lurus — EEU LAB");
+  await expect(page.getByRole("heading", { name: "Eksperimen Gerak Lurus" })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+  await expect(page.getByTestId("simulation-status")).toHaveText("Siap");
+  await expect(page.getByLabel("Kecepatan awal (m/s)")).toHaveValue("2");
+  await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
+  await expect(page.getByTestId("simulation-object")).toBeVisible();
+
+  await page.getByTestId("simulation-start").click();
+  const time = page.getByTestId("simulation-time");
+  await expect.poll(async () => Number(await time.getAttribute("data-value"))).toBeGreaterThan(0);
+
+  await page.getByTestId("simulation-pause").click();
+  await expect(page.getByTestId("simulation-status")).toHaveText("Dijeda");
+  const pausedTime = await time.getAttribute("data-value");
+  await page.waitForTimeout(150);
+  await expect(time).toHaveAttribute("data-value", pausedTime ?? "0");
+
+  await page.getByTestId("simulation-reset").click();
+  await expect(page.getByTestId("simulation-status")).toHaveText("Siap");
+  await expect(time).toHaveAttribute("data-value", "0");
+});
+
+test("GLBB mode exposes acceleration and applies signed initial conditions", async ({ page }) => {
+  await page.goto("/id/labs/gerak-lurus/");
+
+  await page.getByTestId("model-glbb").click();
+  await expect(page.getByLabel("Percepatan (m/s²)")).toHaveValue("1");
+  await page.getByLabel("Kecepatan awal (m/s)").fill("-2");
+  await page.getByLabel("Percepatan (m/s²)").fill("-1.5");
+  await page.getByRole("button", { name: "Terapkan parameter" }).click();
+
+  await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "-2");
+  await expect(page.getByTestId("simulation-acceleration")).toHaveAttribute("data-value", "-1.5");
+  await expect(page.getByTestId("simulation-status")).toHaveText("Siap");
+});
+
+test("English preview exposes localized controls and the GLBB model", async ({ page }) => {
+  await page.goto("/en/labs/linear-motion/");
+
+  await expect(page).toHaveTitle("Linear Motion Laboratory Preview — EEU LAB");
+  await expect(page.getByRole("heading", { name: "Linear Motion Experiment" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start simulation" })).toBeVisible();
+  await page.getByTestId("model-glbb").click();
+  await expect(page.getByLabel("Acceleration (m/s²)")).toHaveValue("1");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+});
+
+test("mobile experiment preview has no horizontal overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/id/labs/gerak-lurus/");
+  await expect(page.getByTestId("simulation-viewport")).toBeVisible();
+
+  const hasHorizontalOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(hasHorizontalOverflow).toBe(false);
+});

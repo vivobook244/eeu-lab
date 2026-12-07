@@ -1,0 +1,81 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteFrame from "@/components/astro/site/SiteFrame.astro";
+import KinematicsExperiment from "@/components/react/simulation/KinematicsExperiment";
+import { locales, type Locale } from "@/i18n/config";
+import { homeMessages } from "@/i18n/messages";
+import { kinematicsExperimentMessages } from "@/i18n/kinematics-experiment-messages";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: {
+      locale,
+      experimentSlug: locale === "id" ? "gerak-lurus" : "linear-motion",
+    },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const messages = kinematicsExperimentMessages[locale];
+const navigation = homeMessages[locale].navigation;
+const footer = homeMessages[locale].footer;
+const slug = locale === "id" ? "gerak-lurus" : "linear-motion";
+const canonicalUrl = new URL(getRelativeLocaleUrl(locale, `labs/${slug}`), Astro.site).toString();
+const alternateUrls = {
+  id: new URL(getRelativeLocaleUrl("id", "labs/gerak-lurus"), Astro.site).toString(),
+  en: new URL(getRelativeLocaleUrl("en", "labs/linear-motion"), Astro.site).toString(),
+};
+const pageTitle =
+  locale === "id"
+    ? "Pratinjau Laboratorium Gerak Lurus — EEU LAB"
+    : "Linear Motion Laboratory Preview — EEU LAB";
+const pageDescription =
+  locale === "id"
+    ? "Pratinjau eksperimen interaktif GLB dan GLBB dengan parameter awal dan simulasi gerak satu dimensi."
+    : "An interactive preview of uniform and uniformly accelerated linear motion with editable initial parameters.";
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  lang={locale}
+  canonicalUrl={canonicalUrl}
+  alternateUrls={alternateUrls}
+  robots="noindex, follow"
+>
+  <SiteFrame
+    locale={locale}
+    navigation={navigation}
+    footer={footer}
+    activePage="labs"
+  >
+    <main class="layout-container layout-section">
+      <nav class="topic-breadcrumb" aria-label={locale === "id" ? "Lokasi halaman" : "Breadcrumb"}>
+        <a href={getRelativeLocaleUrl(locale)}>{locale === "id" ? "Beranda" : "Home"}</a>
+        <span aria-hidden="true">/</span>
+        <a href={getRelativeLocaleUrl(locale, "labs")}>{locale === "id" ? "Laboratorium" : "Laboratories"}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{messages.title}</span>
+      </nav>
+
+      <header class="directory-intro">
+        <p class="directory-eyebrow">{messages.eyebrow}</p>
+        <h1>{messages.title}</h1>
+        <p class="directory-description">{messages.description}</p>
+        <p class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900" role="note">
+          {locale === "id"
+            ? "Ini adalah pratinjau fitur interaktif. Materi, rekaman pengukuran, dan grafik lengkap akan ditambahkan setelah tahap validasi berikutnya."
+            : "This is an interactive feature preview. Learning content, measurement history, and complete graphs will follow after the next validation stages."}
+        </p>
+      </header>
+
+      <KinematicsExperiment client:load locale={locale} messages={messages} />
+    </main>
+  </SiteFrame>
+</BaseLayout>

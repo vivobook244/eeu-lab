@@ -29,6 +29,7 @@ export interface KinematicsParameterPanelProps {
   readonly model: KinematicsParameterModel;
   readonly messages: KinematicsParameterPanelMessages;
   readonly onApply: (parameters: GLBParameters | GLBBParameters) => void;
+  readonly defaultDraft?: KinematicsParameterDraft;
 }
 
 const DEFAULT_DRAFT: KinematicsParameterDraft = {
@@ -42,9 +43,10 @@ export function KinematicsParameterPanel({
   model,
   messages,
   onApply,
+  defaultDraft = DEFAULT_DRAFT,
 }: KinematicsParameterPanelProps) {
   const id = useId();
-  const [draft, setDraft] = useState<KinematicsParameterDraft>({ ...DEFAULT_DRAFT });
+  const [draft, setDraft] = useState<KinematicsParameterDraft>(() => ({ ...defaultDraft }));
   const [errorField, setErrorField] = useState<KinematicsParameterField | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState("");
@@ -89,7 +91,7 @@ export function KinematicsParameterPanel({
   }
 
   function restoreDefaults(): void {
-    setDraft({ ...DEFAULT_DRAFT });
+    setDraft({ ...defaultDraft });
     setErrorField(null);
     setErrorMessage(null);
     setStatusMessage("");

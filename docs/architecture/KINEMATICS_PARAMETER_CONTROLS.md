@@ -1,6 +1,6 @@
 # Kinematics Parameter Controls
 
-**Status:** Implemented — automated validation pending  
+**Status:** VERIFIED  
 **Phase:** 7.5 — Build parameter controls
 
 ## Responsibility
@@ -25,4 +25,4 @@ The panel does not calculate physics, own Runtime lifecycle, start/pause/reset a
 
 ## Verification
 
-Tests cover model-specific field visibility, signed values, empty/non-numeric/non-finite drafts, explicit SI units, and server-rendered accessible form structure.
+Tests cover model-specific field visibility, signed values, empty/non-numeric/non-finite drafts, explicit SI units, caller-supplied default drafts, and server-rendered accessible form structure. Phase 7.5 was verified on 2026-12-07 with 144/144 Vitest tests, a successful production build, 48/48 desktop/mobile Playwright tests, and a successful Vercel status.

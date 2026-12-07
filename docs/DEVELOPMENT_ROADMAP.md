@@ -1,7 +1,7 @@
 # EEU LAB — Development Roadmap
 
 Version: 1.0
-Last updated: 2026-11-29
+Last updated: 2026-12-07
 Repository: https://github.com/vivobook244/eeu-lab
 Working branch: `main`
 
@@ -523,10 +523,22 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Provide apply and restore-default actions without owning Runtime lifecycle or advancing simulation state
   - Test model-specific field visibility, valid signed values, empty/invalid drafts, and accessible server-rendered markup
 - 7.6 Integrate visualization and runtime
+  - Add a bilingual, noindex preview route for the first GLB/GLBB experiment without publishing draft lesson content
+  - Map validated GLB parameters to the constant-acceleration Runtime with acceleration fixed to zero; map GLBB parameters without changing signed SI values
+  - Create a stable Runtime controller from the selected model and applied parameters using an explicit fixed simulation delta
+  - Connect Start, Pause, Resume, and Reset controls to the authoritative Runtime lifecycle
+  - Connect browser animation frames and document visibility through the existing Runtime scheduler; keep wall-clock time out of the Physics Domain
+  - Render the current immutable Runtime snapshot through the React external-store adapter
+  - Render a responsive accessible SVG motion scene with a moving particle, position axis, and velocity direction derived from the same snapshot
+  - Show current time and instantaneous state values as live Runtime readouts; do not add historical measurement recording or graphing in this subphase
+  - Add a homepage and laboratory-directory entry point to the interactive preview while keeping it explicitly labeled as a preview
+  - Add unit, integration, and desktop/mobile E2E coverage for model mapping, initial state, parameter application, lifecycle controls, live motion, localization, and responsive layout
 - 7.7 Integrate measurements and graphs
 - 7.8 Add formulas and concept explanations
 - 7.9 Add guided experiment challenges
 - 7.10 Validate scientific behavior and user experience
+
+Phase 7.6 exit criteria: a learner can open the bilingual GLB/GLBB preview, select a model, apply valid initial conditions, start/pause/resume/reset the simulation, observe the particle move from authoritative Runtime snapshots, and read the corresponding instantaneous SI values. The preview remains noindex until scientific review and complete learning content are approved. Historical measurements and synchronized graphs remain Phase 7.7 scope.
 
 Exit criteria: GLB/GLBB experiments are usable, numerically validated, responsive, and covered by automated tests.
 
