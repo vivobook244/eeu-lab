@@ -69,7 +69,7 @@ test("mobile experiment preview has no horizontal overflow", async ({ page }) =>
   );
   expect(hasHorizontalOverflow).toBe(false);
 });
-test("records fixed-step measurements and synchronizes graph selection with the measurement panel", async ({
+test("records fixed-step measurements and syncs graph selection", async ({
   page,
 }) => {
   await page.goto("/id/labs/gerak-lurus/");
