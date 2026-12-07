@@ -9,7 +9,14 @@ test("Indonesian laboratory directory shows the empty state", async ({ page }) =
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Laboratorium fisika");
   await expect(page.getByText("Laboratorium pertama sedang disiapkan")).toBeVisible();
   await expect(page.getByText("Laboratorium Mekanika", { exact: true })).toHaveCount(0);
-  await expect(page.locator(".laboratory-empty-action")).toHaveAttribute("href", "/id/#principles");
+  await expect(page.getByRole("link", { name: "Pelajari cara belajar EEU LAB" })).toHaveAttribute(
+    "href",
+    "/id/#principles",
+  );
+  await expect(page.getByRole("link", { name: "Coba pratinjau interaktif GLB/GLBB" })).toHaveAttribute(
+    "href",
+    "/id/labs/gerak-lurus/",
+  );
 });
 
 test("English laboratory directory shows the empty state", async ({ page }) => {
@@ -21,7 +28,14 @@ test("English laboratory directory shows the empty state", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Physics laboratories");
   await expect(page.getByText("The first laboratory is being prepared")).toBeVisible();
   await expect(page.getByText("Mechanics Lab", { exact: true })).toHaveCount(0);
-  await expect(page.locator(".laboratory-empty-action")).toHaveAttribute("href", "/en/#principles");
+  await expect(page.getByRole("link", { name: "Explore the EEU LAB learning approach" })).toHaveAttribute(
+    "href",
+    "/en/#principles",
+  );
+  await expect(page.getByRole("link", { name: "Try the interactive GLB/GLBB preview" })).toHaveAttribute(
+    "href",
+    "/en/labs/linear-motion/",
+  );
 });
 
 test("laboratory directory is available from localized navigation", async ({ page }) => {

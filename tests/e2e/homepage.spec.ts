@@ -24,7 +24,7 @@ test("Indonesian homepage renders its learning-led content and language navigati
     page.getByRole("heading", { name: "Lebih dari sekadar melihat animasi" }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Memahami gerak lurus" })).toBeVisible();
-  await expect(page.getByText("SEDANG DIKEMBANGKAN")).toBeVisible();
+  await expect(page.getByText("PRATINJAU INTERAKTIF")).toBeVisible();
   await expect(page.getByRole("link", { name: "Ganti bahasa ke English" })).toHaveAttribute(
     "href",
     "/en/",
@@ -49,7 +49,7 @@ test("English homepage renders its learning-led content and language navigation"
     page.getByRole("heading", { name: "More than watching an animation" }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Understanding linear motion" })).toBeVisible();
-  await expect(page.getByText("IN DEVELOPMENT")).toBeVisible();
+  await expect(page.getByText("INTERACTIVE PREVIEW")).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Switch language to Bahasa Indonesia" }),
   ).toHaveAttribute("href", "/id/");
@@ -65,6 +65,12 @@ test("homepage calls to action navigate to real sections", async ({ page }) => {
   await page.getByRole("link", { name: "Lihat laboratorium pertama" }).click();
   await expect(page).toHaveURL(/#first-lab$/);
   await expect(page.locator("#first-lab")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Coba eksperimen interaktif" })).toHaveAttribute(
+    "href",
+    "/id/labs/gerak-lurus/",
+  );
+  await page.getByRole("link", { name: "Coba eksperimen interaktif" }).click();
+  await expect(page).toHaveURL(/\/id\/labs\/gerak-lurus\/$/);
 });
 
 test("homepage explains planned capabilities without presenting them as live controls", async ({
@@ -75,7 +81,11 @@ test("homepage explains planned capabilities without presenting them as live con
   const capabilities = page.locator("#capabilities");
   await expect(capabilities.getByRole("article")).toHaveCount(3);
   await expect(capabilities.getByText("Variables and initial conditions")).toBeVisible();
-  await expect(page.locator("#first-lab")).toContainText("IN DEVELOPMENT");
+  await expect(page.locator("#first-lab")).toContainText("INTERACTIVE PREVIEW");
+  await expect(page.getByRole("link", { name: "Try the interactive experiment" })).toHaveAttribute(
+    "href",
+    "/en/labs/linear-motion/",
+  );
   await expect(page.getByRole("button")).toHaveCount(0);
 });
 

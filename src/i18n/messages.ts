@@ -63,6 +63,7 @@ export interface HomeMessages {
   capabilities: readonly CapabilityMessage[];
   firstLabEyebrow: string;
   firstLabStatus: string;
+  firstLabAction: string;
   firstLabTitle: string;
   firstLabDescription: string;
   firstLabTopics: readonly string[];
@@ -163,7 +164,8 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       },
     ],
     firstLabEyebrow: "LABORATORIUM PERTAMA",
-    firstLabStatus: "SEDANG DIKEMBANGKAN",
+    firstLabStatus: "PRATINJAU INTERAKTIF",
+    firstLabAction: "Coba eksperimen interaktif",
     firstLabTitle: "Memahami gerak lurus",
     firstLabDescription:
       "Perjalanan awal EEU LAB dimulai dari mekanika. Kamu akan mempelajari bagaimana posisi, kecepatan, dan waktu saling berhubungan melalui gerak lurus.",
@@ -263,7 +265,8 @@ export const homeMessages: Record<Locale, HomeMessages> = {
       },
     ],
     firstLabEyebrow: "THE FIRST LABORATORY",
-    firstLabStatus: "IN DEVELOPMENT",
+    firstLabStatus: "INTERACTIVE PREVIEW",
+    firstLabAction: "Try the interactive experiment",
     firstLabTitle: "Understanding linear motion",
     firstLabDescription:
       "EEU LAB begins with mechanics. Explore how position, velocity, and time relate to one another through linear motion.",
@@ -284,6 +287,7 @@ export interface LaboratoryDirectoryMessages {
   emptyTitle: string;
   emptyDescription: string;
   emptyAction: string;
+  previewAction: string;
   listLabel: string;
 }
 
@@ -299,6 +303,7 @@ export const laboratoryDirectoryMessages: Record<Locale, LaboratoryDirectoryMess
     emptyDescription:
       "Kami sedang menyiapkan model fisika, pengukuran, dan materi pembelajaran agar setiap eksperimen dapat dipelajari dengan benar. Laboratorium akan muncul di sini setelah siap diterbitkan.",
     emptyAction: "Pelajari cara belajar EEU LAB",
+    previewAction: "Coba pratinjau interaktif GLB/GLBB",
     listLabel: "Daftar laboratorium yang tersedia",
   },
   en: {
@@ -312,6 +317,7 @@ export const laboratoryDirectoryMessages: Record<Locale, LaboratoryDirectoryMess
     emptyDescription:
       "We are preparing the physical models, measurements, and learning materials so each experiment can be explored accurately. A laboratory will appear here once it is ready for publication.",
     emptyAction: "Explore the EEU LAB learning approach",
+    previewAction: "Try the interactive GLB/GLBB preview",
     listLabel: "Available physics laboratories",
   },
 };

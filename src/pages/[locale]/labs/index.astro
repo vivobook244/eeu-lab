@@ -26,6 +26,7 @@ const alternateUrls = {
   en: new URL(getRelativeLocaleUrl("en", "labs"), Astro.site).toString(),
 };
 const canonicalUrl = alternateUrls[locale];
+const previewSlug = locale === "id" ? "gerak-lurus" : "linear-motion";
 ---
 
 <BaseLayout
@@ -78,6 +79,12 @@ const canonicalUrl = alternateUrls[locale];
           <p>{messages.emptyDescription}</p>
           <a href={getRelativeLocaleUrl(locale) + "#principles"} class="laboratory-empty-action">
             {messages.emptyAction}
+          </a>
+          <a
+            href={getRelativeLocaleUrl(locale, `labs/${previewSlug}`)}
+            class="laboratory-empty-action mt-3"
+          >
+            {messages.previewAction}
           </a>
         </section>
       )}
