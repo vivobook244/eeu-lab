@@ -7,6 +7,7 @@ export function formatMeasurementValue(value: number, locale: Locale): string {
   }
 
   return new Intl.NumberFormat(locale, {
-    maximumSignificantDigits: 6,
-  }).format(value);
+    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+  }).format(Object.is(value, -0) ? 0 : value);
 }
