@@ -77,8 +77,8 @@ test("records fixed-step measurements and syncs graph selection", async ({ page 
   const step = page.getByTestId("measurement-step");
   const simulationTime = page.getByTestId("simulation-time");
   const measurementTime = page.getByTestId("measurement-time");
-  const readSimulationTime = async () => Number(await simulationTime.getAttribute("data-value"));
-  const readMeasurementStep = async () => Number(await step.getAttribute("data-value"));
+  const readSimulationTime = () => simulationTime.getAttribute("data-value").then(Number);
+  const readMeasurementStep = () => step.getAttribute("data-value").then(Number);
 
   await expect(chart).toBeVisible();
   await expect(step).toHaveAttribute("data-value", "0");
