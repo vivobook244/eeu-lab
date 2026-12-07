@@ -68,7 +68,7 @@ function getQuantityLabel(
 }
 
 function formatTick(value: number, locale: Locale): string {
-  return new Intl.NumberFormat(locale, { maximumFractionDigits: 6 }).format(
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(
     Object.is(value, -0) ? 0 : value,
   );
 }
