@@ -1,6 +1,6 @@
 # Linear Motion Experiment Preview
 
-**Status:** Phase 7.7 measurement and graph integration verified; Phase 7.8 next  
+**Status:** Phase 7.7 measurements/graphs and Phase 7.8 formulas/concepts verified; Phase 7.9 next  
 **Phase:** 7.6 — Integrate visualization and Runtime  
 **Last reviewed:** 2026-12-07
 

@@ -1,6 +1,6 @@
 # Linear Motion Formula and Concept Explanations
 
-**Status:** Phase 7.8 implementation in progress  
+**Status:** Phase 7.8 formula and concept explanations verified  
 **Phase:** 7.8 — Add formulas and concept explanations  
 **Last reviewed:** 2026-12-07
 

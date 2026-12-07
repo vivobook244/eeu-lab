@@ -543,7 +543,7 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Preserve signed SI values, sample step indices, fixed delta, and source order through recorder, graph adapter, and Cartesian chart adapter
   - Verify that Start/Pause/Resume/Reset and model/parameter changes keep the visual state, measurement history, and graph history synchronized
   - Add deterministic unit/integration and desktop/mobile E2E coverage for multi-step frame recording, reset, chart selection synchronization, and GLB/GLBB consistency
-- 7.8 Add formulas and concept explanations
+- 7.8 Add formulas and concept explanations — VERIFIED
   - Add a bilingual concept panel to the interactive linear-motion experiment
   - Display the verified GLB equations for position, constant velocity, and zero acceleration
   - Display the verified GLBB equations for position, velocity, and constant acceleration

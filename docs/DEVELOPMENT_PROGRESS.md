@@ -4581,3 +4581,51 @@ Proceed to Phase 7.8 — add formulas and concept explanations. Keep explanatory
 **Next**
 
 Implement the concept panel and localized messages, then validate model switching, equation correctness, sign interpretation, and responsive behavior before marking Phase 7.8 VERIFIED.
+
+### 2026-12-07 — Phase 7.8 formula and concept explanations verified
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.8 — Add formulas and concept explanations  
+**Status:** VERIFIED
+
+**Work completed**
+
+- Added a responsive concept panel that follows the selected GLB/GLBB model.
+- Displayed the correct model-specific position, velocity, and acceleration equations as selectable text with accessible spoken descriptions.
+- Added symbol definitions and SI units for position, velocity, acceleration, and elapsed time.
+- Explained the positive-axis convention and distinguished position sign from motion direction.
+- Explained the relationship between velocity and acceleration signs, including increasing speed, decreasing speed, and possible direction reversal.
+- Added equivalent Indonesian and English content.
+- Updated the experiment preview notice to reflect that measurement recording, graphs, formulas, and concept explanations are available; full lesson content and scientific review remain pending.
+- Kept the concept panel presentation-only; no solver, Runtime, recorder, or graph calculation was changed.
+
+**Artifacts**
+
+- `src/components/react/simulation/KinematicsConceptPanel.tsx`
+- `src/components/react/simulation/KinematicsExperiment.tsx`
+- `src/i18n/kinematics-experiment-messages.ts`
+- `src/pages/[locale]/labs/[experimentSlug].astro`
+- `tests/unit/visualization/kinematics-concept-panel.test.tsx`
+- `tests/e2e/linear-motion-experiment.spec.ts`
+- `docs/architecture/LINEAR_MOTION_CONCEPT_EXPLANATIONS.md`
+
+**Validation evidence**
+
+- Final GitHub Actions Browser E2E workflow [47760939814](https://github.com/vivobook244/eeu-lab/actions/runs/47760939814): SUCCESS for commit `0c6381c8424207d89009e084ead89a28e539c866`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 101 files.
+- ESLint: PASS.
+- Prettier: PASS.
+- Vitest: 32 test files, 154/154 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 60/60 passed.
+- Vercel commit status: SUCCESS.
+- The temporary formatter-diagnostic workflow step was removed; the final workflow contains only the normal validation steps.
+- No additional branch was created.
+
+**Outcome**
+
+Phase 7.8 acceptance criteria are satisfied. Learners can inspect the correct equations and explanations for either model in Indonesian or English. Formula text remains accessible and selectable, and the preview notice no longer misrepresents the completed measurement/graph features.
+
+**Next**
+
+Proceed to Phase 7.9 — guided experiment challenges. Start with a bounded challenge model and interaction contract; do not introduce accounts, grading, backend persistence, or a separate physics timeline.
