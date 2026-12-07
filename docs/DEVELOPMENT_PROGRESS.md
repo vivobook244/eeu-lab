@@ -4843,3 +4843,27 @@ These items are not claimed as complete by automated tests.
 **Next**
 
 Inspect the deployed Indonesian and English controls, confirm the stop behavior visually, and continue the remaining Phase 7.10 release gates.
+
+
+### 2026-12-07 — Phase 7.10 manual QA checklist prepared
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.10 — Scientific behavior and user-experience validation  
+**Status:** IN PROGRESS — manual review not yet performed
+
+**Work completed**
+
+- Added `docs/architecture/PHASE_7_10_MANUAL_QA_CHECKLIST.md` with explicit desktop/mobile visual checks, GLB/GLBB behavior checks, analytical reversal reference values, optional travelled-distance checks, keyboard-only checks, actual screen-reader checks, and bilingual subject-matter review.
+- Corrected the preview architecture document's stale phase status: Phases 7.7, 7.8, and 7.9 are verified; Phase 7.10 remains in progress.
+- Confirmed the localized route source explicitly sets `robots="noindex, follow"`; the preview remains non-indexable pending release approval.
+- Confirmed the current HEAD Browser E2E job builds the production site and runs desktop/mobile Chromium tests successfully; Vercel commit status is successful.
+
+**Limitations / outstanding evidence**
+
+- The live preview routes could not be loaded in this review environment, so no visual inspection is claimed.
+- No actual screen reader session or external subject-matter reviewer approval has been performed.
+- Automated browser tests do not replace these manual release gates.
+
+**Next**
+
+Perform the checklist against the deployed Indonesian and English routes, capture evidence, resolve any defects, and record reviewer sign-off. Keep Phase 7.10 open and do not start Phase 8 until all release gates are satisfied.
