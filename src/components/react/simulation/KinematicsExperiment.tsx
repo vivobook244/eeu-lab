@@ -33,6 +33,14 @@ import {
 } from "../../simulation/CartesianKinematicsChart";
 import { formatMeasurementValue } from "./format-measurement-value";
 import {
+  GuidedExperimentPanel,
+  type GuidedExperimentPanelMessages,
+} from "./GuidedExperimentPanel";
+import {
+  type GuidedKinematicsScenario,
+  type GuidedKinematicsScenarioId,
+} from "./guided-kinematics-scenarios";
+import {
   KinematicsConceptPanel,
   type KinematicsConceptPanelMessages,
 } from "./KinematicsConceptPanel";
@@ -99,6 +107,7 @@ export interface KinematicsExperimentMessages {
   readonly parameterPanel: KinematicsParameterPanelMessages;
   readonly measurementPanel: KinematicsMeasurementPanelMessages;
   readonly conceptPanel: KinematicsConceptPanelMessages;
+  readonly guidedPanel: GuidedExperimentPanelMessages;
   readonly chart: {
     readonly title: string;
     readonly description: string;
@@ -164,6 +173,14 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
   });
   const [selectedMeasurementTimeS, setSelectedMeasurementTimeS] = useState<number | null>(null);
   const [runtimeError, setRuntimeError] = useState<string | null>(null);
+  const [parameterDraftOverride, setParameterDraftOverride] =
+    useState<KinematicsParameterDraft | null>(null);
+  const [parameterPanelVersion, setParameterPanelVersion] = useState(0);
+  const [activeGuidedScenarioId, setActiveGuidedScenarioId] =
+    useState<GuidedKinematicsScenarioId | null>(null);
+  const [completedGuidedScenarioIds, setCompletedGuidedScenarioIds] = useState<
+    GuidedKinematicsScenarioId[]
+  >([]);
 
   const handleSchedulerError = useCallback(() => {
     setRuntimeError(messages.runtimeErrorMessage);
@@ -236,6 +253,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
       setMeasurementSeries(nextRecorder.getSeries());
       setSelectedMeasurementTimeS(null);
       setRuntime(result.value);
+      setActiveGuidedScenarioId(null);
       setRuntimeError(null);
     },
     [model, messages.invalidParametersMessage, messages.runtimeErrorMessage],
@@ -250,7 +268,58 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
     setSelectedMeasurementTimeS(null);
     setRuntime(nextRuntime);
     setModel(nextModel);
+    setParameterDraftOverride(null);
+    setActiveGuidedScenarioId(null);
     setRuntimeError(null);
+  }
+
+
+  function handleLoadGuidedScenario(scenario: GuidedKinematicsScenario): void {
+    const parameters =
+      scenario.model === "glb"
+        ? mapGLBParametersToConstantAcceleration(scenario.parameters)
+        : mapGLBBParametersToConstantAcceleration(scenario.parameters);
+    const result = createConstantAccelerationRuntimeController(parameters, FIXED_DELTA_TIME_S);
+
+    if (!result.valid) {
+      setRuntimeError(messages.runtimeErrorMessage);
+      return;
+    }
+
+    const nextRecorder = createRecorderForSnapshot(result.value.getSnapshot());
+    recorderRef.current = nextRecorder;
+    setMeasurementSeries(nextRecorder.getSeries());
+    setSelectedMeasurementTimeS(null);
+    setRuntime(result.value);
+    setModel(scenario.model);
+    setParameterDraftOverride(
+      scenario.model === "glb"
+        ? {
+            initialPositionM: String(scenario.parameters.initialPositionM),
+            initialVelocityMPerS: String(scenario.parameters.velocityMPerS),
+            accelerationMPerS2: "0",
+          }
+        : {
+            initialPositionM: String(scenario.parameters.initialPositionM),
+            initialVelocityMPerS: String(scenario.parameters.initialVelocityMPerS),
+            accelerationMPerS2: String(scenario.parameters.accelerationMPerS2),
+          },
+    );
+    setParameterPanelVersion((version) => version + 1);
+    setActiveGuidedScenarioId(scenario.id);
+    setRuntimeError(null);
+  }
+
+  function handleToggleGuidedScenarioCompletion(
+    scenarioId: GuidedKinematicsScenarioId,
+    completed: boolean,
+  ): void {
+    setCompletedGuidedScenarioIds((current) => {
+      if (completed) {
+        return current.includes(scenarioId) ? current : [...current, scenarioId];
+      }
+      return current.filter((id) => id !== scenarioId);
+    });
   }
 
   function handleReset(): void {
@@ -325,9 +394,9 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <KinematicsParameterPanel
-          key={model}
+          key={`${model}-${parameterPanelVersion}`}
           model={model}
-          defaultDraft={defaultDraft}
+          defaultDraft={parameterDraftOverride ?? defaultDraft}
           messages={messages.parameterPanel}
           onApply={handleApply}
         />
@@ -430,6 +499,15 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
       </div>
 
       <KinematicsConceptPanel model={model} messages={messages.conceptPanel} />
+
+      <GuidedExperimentPanel
+        model={model}
+        messages={messages.guidedPanel}
+        activeScenarioId={activeGuidedScenarioId}
+        completedScenarioIds={completedGuidedScenarioIds}
+        onLoadScenario={handleLoadGuidedScenario}
+        onToggleCompletion={handleToggleGuidedScenarioCompletion}
+      />
 
       <div
         className="grid gap-6 xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]"

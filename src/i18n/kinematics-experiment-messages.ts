@@ -30,6 +30,75 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     invalidParametersMessage: "Parameter tidak sesuai dengan model gerak yang dipilih.",
     measurementRecorderErrorMessage:
       "Pengukuran tidak dapat diselaraskan dengan langkah simulasi. Simulasi dijeda untuk menjaga konsistensi data.",
+    guidedPanel: {
+      eyebrow: "EKSPERIMEN TERBIMBING",
+      title: "Tantangan pengamatan",
+      description:
+        "Pilih skenario, terapkan pengaturannya, lalu ikuti langkah dan amati visualisasi, pengukuran, serta grafik. Tandai pengamatan selesai setelah kamu memeriksanya sendiri.",
+      stepsLabel: "Langkah eksperimen",
+      observationLabel: "Pertanyaan pengamatan",
+      loadScenarioLabel: "Gunakan pengaturan ini",
+      loadedScenarioLabel: "Pengaturan diterapkan",
+      completeObservationLabel: "Saya sudah mengamati hasilnya",
+      completedObservationLabel: "Pengamatan ditandai selesai",
+      scenarios: {
+        "glb-constant-positive": {
+          title: "Kecepatan tetap ke arah positif",
+          objective: "Amati bagaimana posisi berubah ketika benda bergerak dengan kecepatan konstan.",
+          steps: [
+            "Gunakan posisi awal 0 m dan kecepatan 2 m/s.",
+            "Mulai simulasi dan biarkan benda bergerak beberapa saat.",
+            "Bandingkan grafik posisi, kecepatan, dan percepatan.",
+          ],
+          observationPrompt:
+            "Mengapa grafik posisi bertambah secara teratur sementara grafik kecepatan tetap mendatar?",
+        },
+        "glb-negative-velocity": {
+          title: "Bergerak ke arah negatif",
+          objective: "Bedakan tanda posisi awal dari arah gerak benda.",
+          steps: [
+            "Gunakan posisi awal 5 m dan kecepatan -2 m/s.",
+            "Jalankan simulasi dan amati arah partikel pada sumbu.",
+            "Periksa perubahan posisi dan tanda kecepatan pada panel pengukuran.",
+          ],
+          observationPrompt:
+            "Mengapa benda bergerak ke arah negatif meskipun posisi awalnya positif?",
+        },
+        "glbb-positive-acceleration": {
+          title: "Percepatan positif dari keadaan diam",
+          objective: "Amati pertambahan kecepatan ketika percepatan searah sumbu positif.",
+          steps: [
+            "Gunakan posisi awal 0 m, kecepatan awal 0 m/s, dan percepatan 1 m/s².",
+            "Mulai simulasi dan perhatikan arah serta gerak partikel.",
+            "Bandingkan kemiringan grafik kecepatan dengan perubahan posisi.",
+          ],
+          observationPrompt:
+            "Bagaimana kecepatan berubah dari keadaan diam, dan mengapa grafik posisi tidak lagi berupa garis lurus?",
+        },
+        "glbb-slow-reverse": {
+          title: "Melambat lalu berbalik arah",
+          objective: "Amati benda yang mula-mula bergerak positif dengan percepatan negatif.",
+          steps: [
+            "Gunakan posisi awal 0 m, kecepatan awal 4 m/s, dan percepatan -1 m/s².",
+            "Jalankan simulasi cukup lama hingga kecepatan berubah tanda.",
+            "Periksa saat kecepatan mendekati nol dan setelah arah gerak berbalik.",
+          ],
+          observationPrompt:
+            "Mengapa percepatan tetap negatif ketika benda akhirnya bergerak ke arah negatif?",
+        },
+        "glbb-negative-speed-increase": {
+          title: "Kelajuan bertambah ke arah negatif",
+          objective: "Amati gerak ketika kecepatan dan percepatan sama-sama bertanda negatif.",
+          steps: [
+            "Gunakan posisi awal 0 m, kecepatan awal -2 m/s, dan percepatan -1 m/s².",
+            "Jalankan simulasi dan amati arah partikel.",
+            "Periksa bagaimana besar kecepatan berubah pada setiap sampel.",
+          ],
+          observationPrompt:
+            "Mengapa kelajuan bertambah ketika kecepatan dan percepatan memiliki tanda yang sama?",
+        },
+      },
+    },
     conceptPanel: {
       eyebrow: "RUMUS DAN KONSEP",
       title: "Memahami model gerak",
@@ -186,6 +255,75 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     invalidParametersMessage: "The parameters do not match the selected motion model.",
     measurementRecorderErrorMessage:
       "Measurement samples could not be aligned with the simulation steps. The simulation was paused to preserve data consistency.",
+    guidedPanel: {
+      eyebrow: "GUIDED EXPERIMENTS",
+      title: "Observation challenges",
+      description:
+        "Choose a scenario, apply its setup, then follow the steps and inspect the visualization, measurements, and graphs. Mark an observation complete after you have checked it yourself.",
+      stepsLabel: "Experiment steps",
+      observationLabel: "Observation prompt",
+      loadScenarioLabel: "Use this setup",
+      loadedScenarioLabel: "Setup applied",
+      completeObservationLabel: "I have observed the result",
+      completedObservationLabel: "Observation marked complete",
+      scenarios: {
+        "glb-constant-positive": {
+          title: "Constant velocity in the positive direction",
+          objective: "Observe how position changes when an object moves at constant velocity.",
+          steps: [
+            "Use an initial position of 0 m and a velocity of 2 m/s.",
+            "Start the simulation and let the object move for a while.",
+            "Compare the position, velocity, and acceleration graphs.",
+          ],
+          observationPrompt:
+            "Why does the position graph increase steadily while the velocity graph remains flat?",
+        },
+        "glb-negative-velocity": {
+          title: "Moving in the negative direction",
+          objective: "Distinguish the sign of the initial position from the direction of motion.",
+          steps: [
+            "Use an initial position of 5 m and a velocity of -2 m/s.",
+            "Run the simulation and observe the particle on the axis.",
+            "Check the position changes and velocity sign in the measurement panel.",
+          ],
+          observationPrompt:
+            "Why does the object move in the negative direction even though its initial position is positive?",
+        },
+        "glbb-positive-acceleration": {
+          title: "Positive acceleration from rest",
+          objective: "Observe velocity increasing when acceleration points along the positive axis.",
+          steps: [
+            "Use an initial position of 0 m, an initial velocity of 0 m/s, and an acceleration of 1 m/s².",
+            "Start the simulation and observe the particle's direction and motion.",
+            "Compare the velocity graph's slope with the change in position.",
+          ],
+          observationPrompt:
+            "How does velocity change from rest, and why is the position graph no longer a straight line?",
+        },
+        "glbb-slow-reverse": {
+          title: "Slowing down and then reversing direction",
+          objective: "Observe an object initially moving positively with negative acceleration.",
+          steps: [
+            "Use an initial position of 0 m, an initial velocity of 4 m/s, and an acceleration of -1 m/s².",
+            "Run the simulation long enough for velocity to change sign.",
+            "Inspect when velocity approaches zero and after the direction reverses.",
+          ],
+          observationPrompt:
+            "Why does acceleration remain negative after the object starts moving in the negative direction?",
+        },
+        "glbb-negative-speed-increase": {
+          title: "Increasing speed in the negative direction",
+          objective: "Observe motion when velocity and acceleration are both negative.",
+          steps: [
+            "Use an initial position of 0 m, an initial velocity of -2 m/s, and an acceleration of -1 m/s².",
+            "Run the simulation and observe the particle's direction.",
+            "Inspect how the magnitude of velocity changes in each sample.",
+          ],
+          observationPrompt:
+            "Why does speed increase when velocity and acceleration have the same sign?",
+        },
+      },
+    },
     conceptPanel: {
       eyebrow: "FORMULAS AND CONCEPTS",
       title: "Understanding the motion model",

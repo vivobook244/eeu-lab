@@ -74,6 +74,35 @@ test("concept panel switches between the GLB and GLBB equations", async ({ page 
   await expect(concepts).toContainText("Percepatan negatif tidak selalu berarti benda melambat.");
 });
 
+test("guided scenarios load model presets and allow learner-owned observation checks", async ({ page }) => {
+  await page.goto("/id/labs/gerak-lurus/");
+
+  const guided = page.getByTestId("guided-experiment-panel");
+  await expect(guided).toContainText("Kecepatan tetap ke arah positif");
+  await expect(guided).not.toContainText("Percepatan positif dari keadaan diam");
+
+  await guided.getByTestId("load-guided-scenario-glb-negative-velocity").click();
+  await expect(page.locator('input[name="initialPositionM"]')).toHaveValue("5");
+  await expect(page.locator('input[name="initialVelocityMPerS"]')).toHaveValue("-2");
+  await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "-2");
+  await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
+  await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "0");
+
+  const completed = guided.getByTestId("complete-guided-scenario-glb-negative-velocity");
+  await expect(completed).toBeEnabled();
+  await completed.check();
+  await expect(completed).toBeChecked();
+
+  await guided.getByTestId("load-guided-scenario-glbb-slow-reverse").click();
+  await expect(guided).toContainText("Melambat lalu berbalik arah");
+  await expect(page.locator('input[name="initialVelocityMPerS"]')).toHaveValue("4");
+  await expect(page.locator('input[name="accelerationMPerS2"]')).toHaveValue("-1");
+  await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "4");
+  await expect(page.getByTestId("simulation-acceleration")).toHaveAttribute("data-value", "-1");
+  await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
+  await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "0");
+});
+
 test("mobile experiment preview has no horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/id/labs/gerak-lurus/");
