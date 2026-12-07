@@ -27,6 +27,8 @@ The expected states are derived directly from the verified constant-acceleration
 - [x] Verify model switching and scenario loading clear the prior run history and synchronize visible parameter drafts.
 - [x] Verify Indonesian/English concept and challenge copy have matching scenario coverage and scientific meaning.
 - [x] Verify keyboard operation, accessible names, focus behavior, and observation self-check semantics.
+- [x] Provide visible focus indicators for chart, model selector, simulation controls, guided scenario buttons, and completion checkboxes.
+- [x] Provide chart keyboard instructions, arrow/Home/End/Escape navigation, and a polite live region outside the SVG for selected sample values.
 - [x] Verify desktop/mobile layout and no horizontal overflow.
 - [x] Verify both preview routes retain `noindex, follow`.
 
@@ -49,7 +51,9 @@ The expected states are derived directly from the verified constant-acceleration
 
 ## Validation evidence
 
-- GitHub Actions Browser E2E workflow [47764657318](https://github.com/vivobook244/eeu-lab/actions/runs/47764657318): SUCCESS for commit `39e68c4e6a1a5a4dc6e961078d6a72c978f1fe7c`.
+- GitHub Actions Browser E2E workflow [47767265632](https://github.com/vivobook244/eeu-lab/actions/runs/47767265632): SUCCESS for commit `062e5bab7953fdd017a0ce200f5f17adc360f9b3`.
+- Accessibility improvements add consistent visible keyboard focus, explicit chart keyboard instructions, and a polite live region for the selected sample.
+- Playwright verifies chart focus, keyboard navigation to first/next/last sample, Escape behavior, and synchronized measurement panel updates.
 - Astro diagnostics: 0 errors, 0 warnings, and 0 hints.
 - ESLint and Prettier: PASS.
 - Vitest: 35 test files, 166/166 tests passed.

@@ -4771,3 +4771,34 @@ Add deterministic analytical tests for each guided scenario and its turning/reve
 **Next**
 
 Complete the manual visual/accessibility review and subject-matter review. Do not mark Phase 7.10 VERIFIED or remove noindex based only on automated Chromium tests.
+
+### 2026-12-07 — Phase 7.10 keyboard accessibility follow-up
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.10 — Validate scientific behavior and user experience  
+**Status:** IN PROGRESS — automated keyboard checks passed; manual screen-reader review pending
+
+**Accessibility improvements**
+
+- Added consistent visible focus indicators to the chart, model selector, simulation controls, guided scenario buttons, and observation checkboxes.
+- Added explicit keyboard instructions for chart interaction, including ArrowLeft/ArrowRight, Home, End, and Escape.
+- Moved selected graph sample announcements to a polite live region outside the SVG to improve assistive-technology interoperability.
+- Added browser regression checks for chart focus, keyboard navigation across samples, Escape behavior, and synchronization with the measurement panel.
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E workflow [47767265632](https://github.com/vivobook244/eeu-lab/actions/runs/47767265632): SUCCESS for commit `062e5bab7953fdd017a0ce200f5f17adc360f9b3`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints.
+- ESLint and Prettier: PASS.
+- Vitest: 35 test files, 166/166 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 64/64 passed.
+- Vercel commit status: SUCCESS.
+
+**Still outstanding**
+
+- Actual screen-reader testing with NVDA/VoiceOver/TalkBack and spoken equation review.
+- Manual visual review at desktop and narrow mobile widths.
+- Subject-matter reviewer sign-off for the Indonesian and English learning content.
+
+These items are not claimed as complete by automated tests.
