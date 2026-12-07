@@ -25,6 +25,11 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Diagnose guided challenge documentation formatting
+        run: |
+          npx prettier --write docs/architecture/GUIDED_LINEAR_MOTION_CHALLENGES.md
+          git diff -- docs/architecture/GUIDED_LINEAR_MOTION_CHALLENGES.md
+
       - name: Build production site
         run: npm run build
 
