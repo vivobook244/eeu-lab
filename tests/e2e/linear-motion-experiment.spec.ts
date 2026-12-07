@@ -17,8 +17,9 @@ test("Indonesian GLB preview runs, pauses, and resets the simulation", async ({ 
   await page.getByTestId("simulation-start").click();
   const time = page.getByTestId("simulation-time");
   await expect.poll(async () => Number(await time.getAttribute("data-value"))).toBeGreaterThan(0);
+  const position = page.getByTestId("simulation-position");
   await expect
-    .poll(async () => Number(await page.getByTestId("simulation-position").getAttribute("data-value")))
+    .poll(async () => Number(await position.getAttribute("data-value")))
     .toBeGreaterThan(0);
 
   await page.getByTestId("simulation-pause").click();
