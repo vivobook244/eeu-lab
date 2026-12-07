@@ -544,12 +544,26 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Verify that Start/Pause/Resume/Reset and model/parameter changes keep the visual state, measurement history, and graph history synchronized
   - Add deterministic unit/integration and desktop/mobile E2E coverage for multi-step frame recording, reset, chart selection synchronization, and GLB/GLBB consistency
 - 7.8 Add formulas and concept explanations
+  - Add a bilingual concept panel to the interactive linear-motion experiment
+  - Display the verified GLB equations for position, constant velocity, and zero acceleration
+  - Display the verified GLBB equations for position, velocity, and constant acceleration
+  - Define every symbol with its SI unit: position (m), velocity (m/s), acceleration (m/s²), and elapsed time (s)
+  - Explain the positive-axis convention and distinguish position sign from motion direction
+  - Explain how velocity and acceleration signs jointly determine whether speed increases, decreases, or reverses
+  - Keep equations as selectable accessible text with spoken descriptions; do not use image-only formulas or add a math-rendering dependency without a demonstrated need
+  - Derive the displayed model from the existing GLB/GLBB selector without changing solver, Runtime, measurement, or graph state
+  - Localize all formulas, symbol definitions, and explanations in Indonesian and English
+  - Update the experiment preview notice so it no longer claims measurement history and graphs are still forthcoming
+  - Add unit and desktop/mobile E2E coverage for model-specific equations, sign explanations, localization, and responsive presentation
+  - Record the scientific source-of-truth and presentation boundaries in `docs/architecture/LINEAR_MOTION_CONCEPT_EXPLANATIONS.md`
 - 7.9 Add guided experiment challenges
 - 7.10 Validate scientific behavior and user experience
 
 Phase 7.6 exit criteria: a learner can open the bilingual GLB/GLBB preview, select a model, apply valid initial conditions, start/pause/resume/reset the simulation, observe the particle move from authoritative Runtime snapshots, and read the corresponding instantaneous SI values. The preview remains noindex until scientific review and complete learning content are approved. Historical measurements and synchronized graphs remain Phase 7.7 scope.
 
 Phase 7.7 exit criteria: every committed fixed-step Runtime snapshot, including catch-up steps, is recorded in order with validated provenance; the measurement panel and position/velocity/acceleration graph derive from the same immutable series; chart selection displays the exact selected sample; reset/model/parameter changes clear the run history; and desktop/mobile E2E plus unit/integration tests pass.
+
+Phase 7.8 exit criteria: the selected GLB/GLBB model displays its correct position, velocity, and acceleration equations; every symbol is defined with an SI unit; sign explanations distinguish position, velocity, and acceleration correctly; Indonesian and English explanations are equivalent; formulas remain selectable and accessible text; and automated unit/desktop/mobile tests pass without changing Physics Domain or Runtime behavior.
 
 Exit criteria: GLB/GLBB experiments are usable, numerically validated, responsive, and covered by automated tests.
 

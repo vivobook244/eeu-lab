@@ -30,6 +30,86 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     invalidParametersMessage: "Parameter tidak sesuai dengan model gerak yang dipilih.",
     measurementRecorderErrorMessage:
       "Pengukuran tidak dapat diselaraskan dengan langkah simulasi. Simulasi dijeda untuk menjaga konsistensi data.",
+    conceptPanel: {
+      eyebrow: "RUMUS DAN KONSEP",
+      title: "Memahami model gerak",
+      description:
+        "Gunakan persamaan berikut untuk menghubungkan kondisi awal, waktu, dan keadaan gerak. Semua besaran menggunakan satuan SI.",
+      glb: {
+        title: "Gerak Lurus Beraturan (GLB)",
+        summary:
+          "Benda bergerak pada satu garis dengan kecepatan tetap. Karena kecepatannya tidak berubah, percepatannya selalu nol.",
+        equationsTitle: "Persamaan gerak",
+        equations: [
+          {
+            label: "Posisi",
+            expression: "x(t) = x₀ + v × t",
+            accessibleExpression:
+              "Posisi pada waktu t sama dengan posisi awal ditambah kecepatan konstan dikali waktu.",
+          },
+          {
+            label: "Kecepatan",
+            expression: "v(t) = v",
+            accessibleExpression: "Kecepatan pada waktu t sama dengan kecepatan konstan.",
+          },
+          {
+            label: "Percepatan",
+            expression: "a(t) = 0",
+            accessibleExpression: "Percepatan pada setiap waktu sama dengan nol.",
+          },
+        ],
+        symbolsTitle: "Arti simbol",
+        symbols: [
+          { symbol: "x₀", meaning: "Posisi awal", unit: "m" },
+          { symbol: "v", meaning: "Kecepatan konstan", unit: "m/s" },
+          { symbol: "t", meaning: "Waktu yang telah berlalu", unit: "s" },
+          { symbol: "a", meaning: "Percepatan, selalu nol pada GLB", unit: "m/s²" },
+        ],
+        interpretationTitle: "Cara membaca arah gerak",
+        interpretations: [
+          "Kecepatan positif menunjukkan gerak ke arah sumbu positif; kecepatan negatif menunjukkan arah sebaliknya.",
+          "Posisi negatif tidak otomatis berarti benda bergerak ke arah negatif. Arah gerak ditentukan oleh tanda kecepatan.",
+        ],
+      },
+      glbb: {
+        title: "Gerak Lurus Berubah Beraturan (GLBB)",
+        summary:
+          "Benda bergerak pada satu garis dengan percepatan konstan. Kecepatan berubah secara teratur seiring waktu.",
+        equationsTitle: "Persamaan gerak",
+        equations: [
+          {
+            label: "Posisi",
+            expression: "x(t) = x₀ + v₀ × t + ½ × a × t²",
+            accessibleExpression:
+              "Posisi pada waktu t sama dengan posisi awal ditambah kecepatan awal dikali waktu ditambah setengah percepatan dikali waktu kuadrat.",
+          },
+          {
+            label: "Kecepatan",
+            expression: "v(t) = v₀ + a × t",
+            accessibleExpression:
+              "Kecepatan pada waktu t sama dengan kecepatan awal ditambah percepatan dikali waktu.",
+          },
+          {
+            label: "Percepatan",
+            expression: "a(t) = a",
+            accessibleExpression: "Percepatan pada setiap waktu sama dengan percepatan konstan.",
+          },
+        ],
+        symbolsTitle: "Arti simbol",
+        symbols: [
+          { symbol: "x₀", meaning: "Posisi awal", unit: "m" },
+          { symbol: "v₀", meaning: "Kecepatan awal", unit: "m/s" },
+          { symbol: "a", meaning: "Percepatan konstan", unit: "m/s²" },
+          { symbol: "t", meaning: "Waktu yang telah berlalu", unit: "s" },
+        ],
+        interpretationTitle: "Cara membaca arah gerak",
+        interpretations: [
+          "Tanda kecepatan menunjukkan arah gerak; tanda percepatan menunjukkan arah perubahan kecepatan.",
+          "Jika kecepatan dan percepatan searah, kelajuan bertambah. Jika berlawanan arah, kelajuan berkurang dan benda dapat berbalik arah.",
+          "Percepatan negatif tidak selalu berarti benda melambat. Perhatikan tanda kecepatan dan percepatan bersama-sama.",
+        ],
+      },
+    },
     measurementPanel: {
       eyebrow: "HASIL PENGUKURAN",
       title: "Pengukuran saat ini",
@@ -106,6 +186,86 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     invalidParametersMessage: "The parameters do not match the selected motion model.",
     measurementRecorderErrorMessage:
       "Measurement samples could not be aligned with the simulation steps. The simulation was paused to preserve data consistency.",
+    conceptPanel: {
+      eyebrow: "FORMULAS AND CONCEPTS",
+      title: "Understanding the motion model",
+      description:
+        "Use these equations to connect initial conditions, elapsed time, and the state of motion. All quantities use SI units.",
+      glb: {
+        title: "Uniform Linear Motion (ULM)",
+        summary:
+          "The object moves along a straight line at constant velocity. Because velocity does not change, acceleration is always zero.",
+        equationsTitle: "Equations of motion",
+        equations: [
+          {
+            label: "Position",
+            expression: "x(t) = x₀ + v × t",
+            accessibleExpression:
+              "Position at time t equals initial position plus constant velocity multiplied by time.",
+          },
+          {
+            label: "Velocity",
+            expression: "v(t) = v",
+            accessibleExpression: "Velocity at time t equals the constant velocity.",
+          },
+          {
+            label: "Acceleration",
+            expression: "a(t) = 0",
+            accessibleExpression: "Acceleration is zero at every time.",
+          },
+        ],
+        symbolsTitle: "Symbol definitions",
+        symbols: [
+          { symbol: "x₀", meaning: "Initial position", unit: "m" },
+          { symbol: "v", meaning: "Constant velocity", unit: "m/s" },
+          { symbol: "t", meaning: "Elapsed time", unit: "s" },
+          { symbol: "a", meaning: "Acceleration, always zero in ULM", unit: "m/s²" },
+        ],
+        interpretationTitle: "Interpreting motion direction",
+        interpretations: [
+          "Positive velocity indicates motion along the positive axis; negative velocity indicates the opposite direction.",
+          "A negative position does not automatically mean the object moves in the negative direction. Motion direction is determined by velocity sign.",
+        ],
+      },
+      glbb: {
+        title: "Uniformly Accelerated Motion (UAM)",
+        summary:
+          "The object moves along a straight line with constant acceleration. Velocity changes steadily over time.",
+        equationsTitle: "Equations of motion",
+        equations: [
+          {
+            label: "Position",
+            expression: "x(t) = x₀ + v₀ × t + ½ × a × t²",
+            accessibleExpression:
+              "Position at time t equals initial position plus initial velocity times time plus one half acceleration times time squared.",
+          },
+          {
+            label: "Velocity",
+            expression: "v(t) = v₀ + a × t",
+            accessibleExpression:
+              "Velocity at time t equals initial velocity plus acceleration multiplied by time.",
+          },
+          {
+            label: "Acceleration",
+            expression: "a(t) = a",
+            accessibleExpression: "Acceleration is constant at every time.",
+          },
+        ],
+        symbolsTitle: "Symbol definitions",
+        symbols: [
+          { symbol: "x₀", meaning: "Initial position", unit: "m" },
+          { symbol: "v₀", meaning: "Initial velocity", unit: "m/s" },
+          { symbol: "a", meaning: "Constant acceleration", unit: "m/s²" },
+          { symbol: "t", meaning: "Elapsed time", unit: "s" },
+        ],
+        interpretationTitle: "Interpreting motion direction",
+        interpretations: [
+          "Velocity sign indicates the direction of motion; acceleration sign indicates the direction in which velocity changes.",
+          "When velocity and acceleration point in the same direction, speed increases. When they point in opposite directions, speed decreases and the object may reverse direction.",
+          "Negative acceleration does not always mean an object is slowing down. Consider velocity and acceleration signs together.",
+        ],
+      },
+    },
     measurementPanel: {
       eyebrow: "MEASUREMENTS",
       title: "Current measurement",

@@ -33,6 +33,10 @@ import {
 } from "../../simulation/CartesianKinematicsChart";
 import { formatMeasurementValue } from "./format-measurement-value";
 import {
+  KinematicsConceptPanel,
+  type KinematicsConceptPanelMessages,
+} from "./KinematicsConceptPanel";
+import {
   KinematicsParameterPanel,
   type KinematicsParameterPanelMessages,
 } from "./KinematicsParameterPanel";
@@ -94,6 +98,7 @@ export interface KinematicsExperimentMessages {
   readonly measurementRecorderErrorMessage: string;
   readonly parameterPanel: KinematicsParameterPanelMessages;
   readonly measurementPanel: KinematicsMeasurementPanelMessages;
+  readonly conceptPanel: KinematicsConceptPanelMessages;
   readonly chart: {
     readonly title: string;
     readonly description: string;
@@ -423,6 +428,8 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
           ) : null}
         </div>
       </div>
+
+      <KinematicsConceptPanel model={model} messages={messages.conceptPanel} />
 
       <div
         className="grid gap-6 xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]"

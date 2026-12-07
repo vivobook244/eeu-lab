@@ -55,9 +55,23 @@ test("English preview exposes localized controls and the GLBB model", async ({ p
   const title = page.getByRole("heading", { level: 1, name: "Linear Motion Experiment" });
   await expect(title).toBeVisible();
   await expect(page.getByRole("button", { name: "Start simulation" })).toBeVisible();
+  await expect(page.getByTestId("kinematics-concept-panel")).toContainText("FORMULAS AND CONCEPTS");
   await page.getByTestId("model-glbb").click();
   await expect(page.locator('input[name="accelerationMPerS2"]')).toHaveValue("1");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+});
+
+test("concept panel switches between the GLB and GLBB equations", async ({ page }) => {
+  await page.goto("/id/labs/gerak-lurus/");
+
+  const concepts = page.getByTestId("kinematics-concept-panel");
+  await expect(concepts).toContainText("x(t) = x₀ + v × t");
+  await expect(concepts).toContainText("a(t) = 0");
+
+  await page.getByTestId("model-glbb").click();
+  await expect(concepts).toContainText("x(t) = x₀ + v₀ × t + ½ × a × t²");
+  await expect(concepts).toContainText("v(t) = v₀ + a × t");
+  await expect(concepts).toContainText("Percepatan negatif tidak selalu berarti benda melambat.");
 });
 
 test("mobile experiment preview has no horizontal overflow", async ({ page }) => {

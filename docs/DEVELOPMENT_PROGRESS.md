@@ -4552,3 +4552,32 @@ Phase 7.7 acceptance criteria are satisfied. Every committed fixed-step sample i
 **Next**
 
 Proceed to Phase 7.8 — add formulas and concept explanations. Keep explanatory content grounded in the existing GLB/GLBB model contracts and localized UI messages; do not alter the authoritative solver or Runtime behavior unless a separately tested defect is found.
+
+### 2026-12-07 — Phase 7.8 formula and concept explanations started
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.8 — Add formulas and concept explanations  
+**Status:** IN PROGRESS
+
+**Scope agreed**
+
+- Add a bilingual, model-aware concept panel to the interactive experiment.
+- Present the existing verified GLB and GLBB equations, symbol definitions, SI units, and coordinate-sign interpretation.
+- Explain the difference between velocity direction and acceleration direction, including when speed increases, decreases, or reverses.
+- Keep formulas selectable and accessible as text; do not add an equation-rendering dependency or duplicate physics calculations.
+- Keep the concept panel presentation-only and derive its selected model from the existing GLB/GLBB selector.
+- Update the preview notice to reflect that measurement recording and graphs are already implemented while full lesson content and scientific review remain pending.
+
+**Scientific sources**
+
+- `docs/architecture/GLB_SCIENTIFIC_MODEL.md`
+- `docs/architecture/GLBB_SCIENTIFIC_MODEL.md`
+- `docs/physics/CONSTANT_ACCELERATION_MODEL.md`
+
+**Validation**
+
+- Pending implementation, unit tests, desktop/mobile E2E, and the complete quality gate.
+
+**Next**
+
+Implement the concept panel and localized messages, then validate model switching, equation correctness, sign interpretation, and responsive behavior before marking Phase 7.8 VERIFIED.
