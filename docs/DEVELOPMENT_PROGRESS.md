@@ -7,15 +7,16 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-07
 - Active branch: `main`
 - Current phase: Phase 7 — First Simulation: Linear Motion (in progress)
-- Current subphase: 7.6 — Integrate visualization and runtime (NOT STARTED; Phase 7.5 verified)
+- Current subphase: 7.7 — Integrate measurements and graphs (NOT STARTED; Phase 7.6 verified)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
-- Phase 7.5 status: VERIFIED on commit `04d77a1f708cda61f596833c95263de7f4a1685d`
+- Phase 7.5 status: VERIFIED
+- Phase 7.6 status: VERIFIED on commit `2ffba2cf7bde775e95394efecd3e13fc8537aba8`
 - Overall project status: IN PROGRESS
-- Latest verified checkpoint commit: `04d77a1f708cda61f596833c95263de7f4a1685d`
-- Latest implementation commit: `9e50a3afc9c3b77fa0df49f91bb11b67d93acd23`
-- Latest GitHub Actions run: `47740107311` — SUCCESS; Astro diagnostics, ESLint, Prettier, 144 Vitest tests, production build, and 48 desktop/mobile Playwright tests passed; Vercel status SUCCESS.
-- Next planned work: Begin Phase 7.6 — integrate the GLB/GLBB parameter controls, simulation Runtime, and visualization. Keep Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
+- Latest verified checkpoint commit: `2ffba2cf7bde775e95394efecd3e13fc8537aba8`
+- Latest implementation commit: `2ffba2cf7bde775e95394efecd3e13fc8537aba8`
+- Latest GitHub Actions run: `47744291348` — SUCCESS; Astro diagnostics, ESLint, Prettier, 149 Vitest tests, production build, and 56 desktop/mobile Playwright tests passed; Vercel status SUCCESS.
+- Next planned work: Begin Phase 7.7 — integrate the measurement recorder and synchronized graphs using authoritative Runtime samples. Keep Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 
 ## Status definitions
 
@@ -4456,3 +4457,53 @@ Phase 7.5 acceptance criteria are satisfied. The GLB/GLBB parameter panel and it
 **Next**
 
 Proceed to Phase 7.6 — integrate visualization and Runtime. Start with a source-level audit of the existing Runtime, React adapter, SVG visualization, parameter panel, and localized simulation routes before making integration changes.
+### 2026-12-07 — Phase 7.6 GLB/GLBB visualization and Runtime integration verified
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.6 — Integrate visualization and Runtime  
+**Status:** VERIFIED
+
+**Work completed**
+
+- Added localized experiment preview routes: `/id/labs/gerak-lurus/` and `/en/labs/linear-motion/`.
+- Kept draft lesson and lab content unpublished; the experiment preview is explicitly labeled and uses `noindex, follow` until scientific review and full learning content are approved.
+- Added pure parameter adapters. GLB maps to the shared constant-acceleration Runtime with acceleration fixed to zero; GLBB preserves signed initial position, velocity, and acceleration.
+- Connected the experiment to the existing framework-independent Runtime using a fixed simulation step of `1/60 s`.
+- Connected Start, Pause, Resume, and Reset controls to the Runtime lifecycle and reused the browser-frame scheduler and external-store snapshot adapter.
+- Added a responsive SVG scene whose particle and velocity direction are derived from the same immutable Runtime snapshot. The camera follows the object after it travels beyond the initial visible range.
+- Added live SI readouts for time, position, velocity, and acceleration.
+- Added bilingual entry points from the homepage and laboratory directory.
+- Kept historical measurement recording and synchronized graphs out of this subphase; they remain Phase 7.7 scope.
+
+**Artifacts**
+
+- `src/components/react/simulation/KinematicsExperiment.tsx`
+- `src/components/simulation/LinearMotionScene.tsx`
+- `src/simulation/runtime/kinematics-runtime-parameters.ts`
+- `src/i18n/kinematics-experiment-messages.ts`
+- `src/pages/[locale]/labs/[experimentSlug].astro`
+- `docs/architecture/LINEAR_MOTION_EXPERIMENT_PREVIEW.md`
+- `tests/unit/simulation/kinematics-runtime-parameters.test.ts`
+- `tests/unit/visualization/linear-motion-scene.test.tsx`
+- `tests/e2e/linear-motion-experiment.spec.ts`
+
+**Validation evidence**
+
+- Final GitHub Actions Browser E2E workflow [47744291348](https://github.com/vivobook244/eeu-lab/actions/runs/47744291348): SUCCESS for commit `2ffba2cf7bde775e95394efecd3e13fc8537aba8`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 99 files.
+- ESLint: PASS.
+- Prettier: PASS; all matched files use the configured code style.
+- Vitest: 31 test files, 149/149 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 56/56 passed, including model switching, parameter application, lifecycle controls, localized routes, and mobile overflow.
+- Vercel commit status: SUCCESS.
+- No additional branch was created.
+
+**Outcome**
+
+Phase 7.6 acceptance criteria are satisfied. A learner can open the bilingual GLB/GLBB preview, change model and initial conditions, run/pause/resume/reset the simulation, observe particle motion, and read the corresponding instantaneous SI values.
+
+**Next**
+
+Proceed to Phase 7.7 — integrate the measurement recorder and synchronized graphs from authoritative Runtime samples. Do not calculate a separate physics timeline in React or derive graph samples from wall-clock time.
+
