@@ -1,6 +1,6 @@
 # Phase 7.10 — Manual QA and Review Checklist
 
-**Status:** NOT STARTED — manual evidence and reviewer sign-off are required  
+**Status:** IN PROGRESS — checklist prepared; manual execution, evidence, and reviewer sign-off are pending  
 **Scope:** GLB/GLBB linear-motion preview, Indonesian and English routes  
 **Routes:**
 
