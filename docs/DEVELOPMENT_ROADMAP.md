@@ -556,7 +556,7 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Update the experiment preview notice so it no longer claims measurement history and graphs are still forthcoming
   - Add unit and desktop/mobile E2E coverage for model-specific equations, sign explanations, localization, and responsive presentation
   - Record the scientific source-of-truth and presentation boundaries in `docs/architecture/LINEAR_MOTION_CONCEPT_EXPLANATIONS.md`
-- 7.9 Add guided experiment challenges
+- 7.9 Add guided experiment challenges — VERIFIED
   - Define a small bilingual set of guided scenarios for GLB and GLBB using verified model assumptions
   - Include positive and negative GLB velocity scenarios to distinguish position sign from motion direction
   - Include GLBB scenarios for positive acceleration, increasing speed, decreasing speed, and direction reversal
@@ -569,6 +569,15 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Add tests for scenario definitions, preset loading, model switching, reset/history consistency, localization, and desktop/mobile interaction
   - Document scenario assumptions, completion semantics, and non-goals in `docs/architecture/GUIDED_LINEAR_MOTION_CHALLENGES.md`
 - 7.10 Validate scientific behavior and user experience
+  - Audit all guided scenario presets against the analytical GLB/GLBB equations and verified scientific specifications
+  - Add cross-layer tests for representative times, including the GLBB zero-velocity turning point and post-reversal state
+  - Verify solver, Runtime, measurement samples, graph points, and displayed SI units remain consistent for positive and negative quantities
+  - Review all Indonesian/English equations, symbol definitions, sign explanations, scenario steps, and observation prompts for scientific accuracy and equivalent meaning
+  - Verify model switching, parameter application, challenge loading, observation self-checks, pause/resume/reset, and measurement-history isolation
+  - Review keyboard navigation, focus visibility, accessible names, status announcements, checkbox semantics, and responsive layouts
+  - Verify the preview routes remain `noindex, follow` and that incomplete lesson content is not accidentally published
+  - Run desktop/mobile browser tests and document a manual scientific/accessibility review checklist with known limitations
+  - Record validation evidence and release-blocking defects in `docs/architecture/LINEAR_MOTION_SCIENTIFIC_UX_VALIDATION.md`
 
 Phase 7.6 exit criteria: a learner can open the bilingual GLB/GLBB preview, select a model, apply valid initial conditions, start/pause/resume/reset the simulation, observe the particle move from authoritative Runtime snapshots, and read the corresponding instantaneous SI values. The preview remains noindex until scientific review and complete learning content are approved. Historical measurements and synchronized graphs remain Phase 7.7 scope.
 
@@ -577,6 +586,8 @@ Phase 7.7 exit criteria: every committed fixed-step Runtime snapshot, including 
 Phase 7.8 exit criteria: the selected GLB/GLBB model displays its correct position, velocity, and acceleration equations; every symbol is defined with an SI unit; sign explanations distinguish position, velocity, and acceleration correctly; Indonesian and English explanations are equivalent; formulas remain selectable and accessible text; and automated unit/desktop/mobile tests pass without changing Physics Domain or Runtime behavior.
 
 Phase 7.9 exit criteria: learners can load a documented GLB/GLBB scenario into the existing experiment, follow ordered instructions, observe the same authoritative Runtime/measurement/graph state, and mark their own observations complete. Scenario parameters and explanations are bilingual and scientifically consistent; loading a scenario resets the run history; controls are accessible and responsive; and unit/integration/desktop/mobile E2E tests pass. No automatic grading, learner accounts, backend persistence, or separate simulation clock is introduced.
+
+Phase 7.10 exit criteria: every built-in scenario and model explanation agrees with analytical reference results and the verified scientific specifications; Runtime, measurement, graph, and UI values remain consistent for signed quantities and direction reversal; bilingual content has been reviewed for scientific parity; desktop/mobile and accessibility checks pass; preview routes remain safely noindex; and remaining limitations are explicitly documented before Phase 7 is closed.
 
 Exit criteria: GLB/GLBB experiments are usable, numerically validated, responsive, and covered by automated tests.
 

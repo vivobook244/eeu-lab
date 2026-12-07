@@ -4659,3 +4659,77 @@ Proceed to Phase 7.9 — guided experiment challenges. Start with a bounded chal
 **Next**
 
 Implement scenario definitions and the guided experiment panel, then verify preset loading, model switching, history reset, observation completion, localization, and responsive accessibility.
+
+### 2026-12-07 — Phase 7.9 guided experiment challenges verified
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.9 — Add guided experiment challenges  
+**Status:** VERIFIED
+
+**Work completed**
+
+- Added five bilingual guided scenarios: two GLB challenges and three GLBB challenges.
+- Covered constant positive velocity, negative-direction motion from positive position, positive acceleration from rest, slowing down and reversing direction, and increasing speed in the negative direction.
+- Added scenario objectives, ordered experiment steps, and observation prompts.
+- Added model-aware scenario selection with parameter preset loading through the existing experiment model/parameter flow.
+- Loading a scenario creates a fresh Runtime, resets measurement/graph history to its initial time-zero sample, and updates the visible parameter drafts.
+- Added learner-owned observation completion checkboxes. Completion is a self-check only; it does not assign grades or assert scientific correctness.
+- Kept completion state in the active session without accounts, backend, database, or persistent learner records.
+- Added unit and desktop/mobile E2E coverage for scenario definitions, model filtering, preset loading, model switching, and observation completion.
+
+**Artifacts**
+
+- `src/components/react/simulation/guided-kinematics-scenarios.ts`
+- `src/components/react/simulation/GuidedExperimentPanel.tsx`
+- `src/components/react/simulation/KinematicsExperiment.tsx`
+- `src/i18n/kinematics-experiment-messages.ts`
+- `tests/unit/visualization/guided-experiment-panel.test.tsx`
+- `tests/unit/visualization/guided-kinematics-scenarios.test.ts`
+- `tests/e2e/linear-motion-experiment.spec.ts`
+- `docs/architecture/GUIDED_LINEAR_MOTION_CHALLENGES.md`
+
+**Validation evidence**
+
+- Final GitHub Actions Browser E2E workflow [47762633162](https://github.com/vivobook244/eeu-lab/actions/runs/47762633162): SUCCESS for commit `3042ee25268a7261b6eba8144e58a3e10e306530`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 105 files.
+- ESLint: PASS.
+- Prettier: PASS.
+- Vitest: 34 test files, 158/158 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 62/62 passed.
+- Vercel commit status: SUCCESS.
+- The temporary formatter-diagnostic workflow step was removed from the final commit.
+- No additional branch was created.
+
+**Outcome**
+
+Phase 7.9 acceptance criteria are satisfied. Learners can choose a model-specific scenario, apply its preset to the authoritative experiment, follow guided instructions, inspect the existing measurements/graphs, and mark their own observations complete.
+
+**Next**
+
+Proceed to Phase 7.10 — scientific behavior and user-experience validation. Validate every scenario against analytical reference states, audit the solver-to-graph/UI pipeline, review bilingual scientific explanations, and complete the accessibility/responsive checklist before closing Phase 7.
+
+### 2026-12-07 — Phase 7.10 scientific and UX validation started
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.10 — Validate scientific behavior and user experience  
+**Status:** IN PROGRESS
+
+**Scope agreed**
+
+- Validate all five guided scenario presets against the verified GLB/GLBB equations.
+- Add analytical reference checks for signed position/velocity/acceleration, including the GLBB turning point and post-reversal state.
+- Verify that solver output, Runtime snapshots, recorder samples, graph series, and UI readouts preserve the same SI values and source times.
+- Review Indonesian and English formulas, symbol definitions, sign explanations, scenario steps, and observation prompts for scientific accuracy and language parity.
+- Audit model switching, parameter application, scenario loading, history reset, pause/resume/reset, and observation self-check behavior.
+- Review keyboard operation, focus visibility, accessible labels/status, checkbox semantics, and desktop/mobile responsive behavior.
+- Keep the experiment routes `noindex, follow` until full learning content and scientific review are approved.
+- Document manual review items and remaining limitations rather than claiming unperformed accessibility or scientific sign-off.
+
+**Validation**
+
+- Pending analytical scenario tests, cross-layer audit, accessibility/responsive review, and the final quality gate.
+
+**Next**
+
+Add deterministic analytical tests for each guided scenario and its turning/reversal behavior, then inspect the live preview and complete the documented manual review checklist.
