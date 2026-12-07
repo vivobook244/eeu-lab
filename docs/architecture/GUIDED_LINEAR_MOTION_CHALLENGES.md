@@ -12,13 +12,13 @@ These challenges are learning prompts, not graded assessments. The learner obser
 
 ## Scenario set
 
-| Scenario ID | Model | Initial conditions | Learning focus |
-| --- | --- | --- | --- |
-| `glb-constant-positive` | GLB | (x_0=0\,m, v=2\,m/s) | Constant positive velocity and linear position graph |
-| `glb-negative-velocity` | GLB | (x_0=5\,m, v=-2\,m/s) | Negative direction from a positive initial position |
-| `glbb-positive-acceleration` | GLBB | (x_0=0\,m, v_0=0\,m/s, a=1\,m/s^2) | Increasing positive velocity from rest |
-| `glbb-slow-reverse` | GLBB | (x_0=0\,m, v_0=4\,m/s, a=-1\,m/s^2) | Deceleration, zero velocity, and direction reversal |
-| `glbb-negative-speed-increase` | GLBB | (x_0=0\,m, v_0=-2\,m/s, a=-1\,m/s^2) | Increasing speed in the negative direction |
+| Scenario ID                    | Model | Initial conditions                   | Learning focus                                        |
+| ------------------------------ | ----- | ------------------------------------ | ----------------------------------------------------- |
+| `glb-constant-positive`        | GLB   | (x_0=0\,m, v=2\,m/s)                 | Constant positive velocity and linear position graph |
+| `glb-negative-velocity`        | GLB   | (x_0=5\,m, v=-2\,m/s)                | Negative direction from a positive initial position  |
+| `glbb-positive-acceleration`   | GLBB  | (x_0=0\,m, v_0=0\,m/s, a=1\,m/s^2)   | Increasing positive velocity from rest               |
+| `glbb-slow-reverse`            | GLBB  | (x_0=0\,m, v_0=4\,m/s, a=-1\,m/s^2)  | Deceleration, zero velocity, and direction reversal  |
+| `glbb-negative-speed-increase` | GLBB  | (x_0=0\,m, v_0=-2\,m/s, a=-1\,m/s^2) | Increasing speed in the negative direction           |
 
 Each scenario includes a learning objective, ordered experiment steps, and an observation prompt in Indonesian and English.
 
