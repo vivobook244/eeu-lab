@@ -4629,3 +4629,33 @@ Phase 7.8 acceptance criteria are satisfied. Learners can inspect the correct eq
 **Next**
 
 Proceed to Phase 7.9 — guided experiment challenges. Start with a bounded challenge model and interaction contract; do not introduce accounts, grading, backend persistence, or a separate physics timeline.
+
+### 2026-12-07 — Phase 7.9 guided experiment challenges started
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.9 — Add guided experiment challenges  
+**Status:** IN PROGRESS
+
+**Scope agreed**
+
+- Add a small set of bilingual, model-aware guided scenarios for GLB and GLBB.
+- Include positive/negative velocity, positive acceleration, increasing/decreasing speed, and direction-reversal observations.
+- Give each scenario an objective, validated parameter preset, ordered steps, and observation prompts.
+- Load presets through the existing experiment model/parameter flow and reset Runtime, measurements, and graphs together.
+- Keep challenge instructions connected to the current authoritative simulation and recorded measurements; do not create a parallel clock or solver.
+- Allow learners to mark their own observations complete. This is a self-check, not automatic grading.
+- Keep progress session-local; do not add accounts, a backend, a database, or learner-profile persistence.
+
+**Scientific sources**
+
+- `docs/architecture/GLB_SCIENTIFIC_MODEL.md`
+- `docs/architecture/GLBB_SCIENTIFIC_MODEL.md`
+- `docs/architecture/LINEAR_MOTION_CONCEPT_EXPLANATIONS.md`
+
+**Validation**
+
+- Pending challenge model, UI implementation, unit/integration tests, desktop/mobile E2E, and the complete quality gate.
+
+**Next**
+
+Implement scenario definitions and the guided experiment panel, then verify preset loading, model switching, history reset, observation completion, localization, and responsive accessibility.
