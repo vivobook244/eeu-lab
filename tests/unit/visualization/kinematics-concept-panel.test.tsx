@@ -34,6 +34,17 @@ describe("KinematicsConceptPanel", () => {
     expect(markup).toContain('aria-label="');
   });
 
+  it("keeps formula, symbol, and interpretation coverage aligned across locales", () => {
+    for (const model of ["glb", "glbb"] as const) {
+      const indonesian = kinematicsExperimentMessages.id.conceptPanel[model];
+      const english = kinematicsExperimentMessages.en.conceptPanel[model];
+
+      expect(indonesian.equations).toHaveLength(english.equations.length);
+      expect(indonesian.symbols).toHaveLength(english.symbols.length);
+      expect(indonesian.interpretations).toHaveLength(english.interpretations.length);
+    }
+  });
+
   it("provides localized English formulas and symbol descriptions", () => {
     const markup = renderToStaticMarkup(
       <KinematicsConceptPanel

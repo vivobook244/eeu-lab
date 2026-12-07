@@ -25,6 +25,19 @@ describe("GuidedExperimentPanel", () => {
     );
   });
 
+  it("keeps guided scenario coverage and step counts aligned across locales", () => {
+    const indonesian = kinematicsExperimentMessages.id.guidedPanel.scenarios;
+    const english = kinematicsExperimentMessages.en.guidedPanel.scenarios;
+    const scenarioIds = Object.keys(indonesian).sort();
+
+    expect(scenarioIds).toEqual(Object.keys(english).sort());
+    for (const scenarioId of scenarioIds as (keyof typeof indonesian)[]) {
+      expect(indonesian[scenarioId].steps).toHaveLength(english[scenarioId].steps.length);
+      expect(indonesian[scenarioId].title.length).toBeGreaterThan(0);
+      expect(english[scenarioId].title.length).toBeGreaterThan(0);
+    }
+  });
+
   it("shows GLBB scenarios and keeps inactive completion checks disabled", () => {
     const markup = renderToStaticMarkup(
       <GuidedExperimentPanel
