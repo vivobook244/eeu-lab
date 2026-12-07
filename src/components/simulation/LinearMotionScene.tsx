@@ -44,7 +44,8 @@ export function LinearMotionScene({ state, locale, messages }: LinearMotionScene
   const velocityOffsetM =
     state.velocityMPerS === 0
       ? 0
-      : Math.sign(state.velocityMPerS) * Math.min(2, Math.max(0.35, Math.abs(state.velocityMPerS) * 0.2));
+      : Math.sign(state.velocityMPerS) *
+        Math.min(2, Math.max(0.35, Math.abs(state.velocityMPerS) * 0.2));
   const velocityTip = mapperResult.value.worldToScreen({
     xM: visiblePositionM + velocityOffsetM,
     yM: 0,
@@ -55,7 +56,10 @@ export function LinearMotionScene({ state, locale, messages }: LinearMotionScene
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50" data-testid="simulation-viewport">
+    <div
+      className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50"
+      data-testid="simulation-viewport"
+    >
       <SvgSimulationViewport
         widthPx={800}
         heightPx={240}

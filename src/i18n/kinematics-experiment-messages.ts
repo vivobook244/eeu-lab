@@ -5,7 +5,8 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
   id: {
     eyebrow: "PRATINJAU EKSPERIMEN",
     title: "Eksperimen Gerak Lurus",
-    description: "Pilih model gerak, atur kondisi awal, lalu jalankan simulasi untuk melihat perubahan posisi dan kecepatan benda.",
+    description:
+      "Pilih model gerak, atur kondisi awal, lalu jalankan simulasi untuk melihat perubahan posisi dan kecepatan benda.",
     modelSelectorLabel: "Pilih model gerak",
     modelGlbLabel: "GLB",
     modelGlbbLabel: "GLBB",
@@ -24,12 +25,14 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     pauseLabel: "Jeda",
     resumeLabel: "Lanjutkan",
     resetLabel: "Reset simulasi",
-    runtimeErrorMessage: "Simulasi dihentikan karena perhitungan tidak dapat dilanjutkan. Periksa parameter lalu coba lagi.",
+    runtimeErrorMessage:
+      "Simulasi dihentikan karena perhitungan tidak dapat dilanjutkan. Periksa parameter lalu coba lagi.",
     invalidParametersMessage: "Parameter tidak sesuai dengan model gerak yang dipilih.",
     parameterPanel: {
       eyebrow: "KONDISI AWAL",
       title: "Parameter eksperimen",
-      description: "Atur kondisi awal sebelum menjalankan simulasi. Semua nilai menggunakan satuan SI.",
+      description:
+        "Atur kondisi awal sebelum menjalankan simulasi. Semua nilai menggunakan satuan SI.",
       initialPositionLabel: "Posisi awal",
       initialVelocityLabel: "Kecepatan awal",
       accelerationLabel: "Percepatan",
@@ -53,7 +56,8 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
   en: {
     eyebrow: "EXPERIMENT PREVIEW",
     title: "Linear Motion Experiment",
-    description: "Choose a motion model, set its initial conditions, and run the simulation to observe changes in the object's position and velocity.",
+    description:
+      "Choose a motion model, set its initial conditions, and run the simulation to observe changes in the object's position and velocity.",
     modelSelectorLabel: "Choose a motion model",
     modelGlbLabel: "ULM",
     modelGlbbLabel: "UAM",
@@ -72,12 +76,14 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     pauseLabel: "Pause",
     resumeLabel: "Resume",
     resetLabel: "Reset simulation",
-    runtimeErrorMessage: "The simulation stopped because the calculation could not continue. Check the parameters and try again.",
+    runtimeErrorMessage:
+      "The simulation stopped because the calculation could not continue. Check the parameters and try again.",
     invalidParametersMessage: "The parameters do not match the selected motion model.",
     parameterPanel: {
       eyebrow: "INITIAL CONDITIONS",
       title: "Experiment parameters",
-      description: "Set the initial conditions before starting the simulation. All values use SI units.",
+      description:
+        "Set the initial conditions before starting the simulation. All values use SI units.",
       initialPositionLabel: "Initial position",
       initialVelocityLabel: "Initial velocity",
       accelerationLabel: "Acceleration",
@@ -91,7 +97,8 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     },
     scene: {
       title: "One-dimensional motion visualization",
-      description: "The object's position and velocity direction update from the simulation snapshot.",
+      description:
+        "The object's position and velocity direction update from the simulation snapshot.",
       objectLabel: "Moving object",
       velocityVectorLabel: "Velocity direction",
       axisLabel: "Position (m)",

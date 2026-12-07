@@ -4,16 +4,22 @@ test("Indonesian GLB preview runs, pauses, and resets the simulation", async ({ 
   await page.goto("/id/labs/gerak-lurus/");
 
   await expect(page).toHaveTitle("Pratinjau Laboratorium Gerak Lurus — EEU LAB");
-  await expect(page.getByRole("heading", { name: "Eksperimen Gerak Lurus" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Eksperimen Gerak Lurus" })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
   await expect(page.getByTestId("simulation-status")).toHaveText("Siap");
   await expect(page.getByLabel("Kecepatan awal (m/s)")).toHaveValue("2");
+  await page.getByLabel("Kecepatan awal (m/s)").fill("4");
+  await page.getByRole("button", { name: "Terapkan parameter" }).click();
+  await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "4");
   await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
   await expect(page.getByTestId("simulation-object")).toBeVisible();
 
   await page.getByTestId("simulation-start").click();
   const time = page.getByTestId("simulation-time");
   await expect.poll(async () => Number(await time.getAttribute("data-value"))).toBeGreaterThan(0);
+  await expect
+    .poll(async () => Number(await page.getByTestId("simulation-position").getAttribute("data-value")))
+    .toBeGreaterThan(0);
 
   await page.getByTestId("simulation-pause").click();
   await expect(page.getByTestId("simulation-status")).toHaveText("Dijeda");
@@ -44,7 +50,7 @@ test("English preview exposes localized controls and the GLBB model", async ({ p
   await page.goto("/en/labs/linear-motion/");
 
   await expect(page).toHaveTitle("Linear Motion Laboratory Preview — EEU LAB");
-  await expect(page.getByRole("heading", { name: "Linear Motion Experiment" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Linear Motion Experiment" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Start simulation" })).toBeVisible();
   await page.getByTestId("model-glbb").click();
   await expect(page.getByLabel("Acceleration (m/s²)")).toHaveValue("1");

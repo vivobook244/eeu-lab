@@ -49,17 +49,14 @@ const pageDescription =
   alternateUrls={alternateUrls}
   robots="noindex, follow"
 >
-  <SiteFrame
-    locale={locale}
-    navigation={navigation}
-    footer={footer}
-    activePage="labs"
-  >
+  <SiteFrame locale={locale} navigation={navigation} footer={footer} activePage="labs">
     <main class="layout-container layout-section">
       <nav class="topic-breadcrumb" aria-label={locale === "id" ? "Lokasi halaman" : "Breadcrumb"}>
         <a href={getRelativeLocaleUrl(locale)}>{locale === "id" ? "Beranda" : "Home"}</a>
         <span aria-hidden="true">/</span>
-        <a href={getRelativeLocaleUrl(locale, "labs")}>{locale === "id" ? "Laboratorium" : "Laboratories"}</a>
+        <a href={getRelativeLocaleUrl(locale, "labs")}>
+          {locale === "id" ? "Laboratorium" : "Laboratories"}
+        </a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{messages.title}</span>
       </nav>
@@ -68,7 +65,10 @@ const pageDescription =
         <p class="directory-eyebrow">{messages.eyebrow}</p>
         <h1>{messages.title}</h1>
         <p class="directory-description">{messages.description}</p>
-        <p class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900" role="note">
+        <p
+          class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900"
+          role="note"
+        >
           {locale === "id"
             ? "Ini adalah pratinjau fitur interaktif. Materi, rekaman pengukuran, dan grafik lengkap akan ditambahkan setelah tahap validasi berikutnya."
             : "This is an interactive feature preview. Learning content, measurement history, and complete graphs will follow after the next validation stages."}

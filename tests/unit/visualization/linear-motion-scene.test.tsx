@@ -1,6 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { LinearMotionScene, type LinearMotionSceneMessages } from "../../../src/components/simulation/LinearMotionScene";
+import {
+  LinearMotionScene,
+  type LinearMotionSceneMessages,
+} from "../../../src/components/simulation/LinearMotionScene";
 
 const messages: LinearMotionSceneMessages = {
   title: "Linear motion",

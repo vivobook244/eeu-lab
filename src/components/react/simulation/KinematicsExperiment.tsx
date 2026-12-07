@@ -12,13 +12,19 @@ import {
   mapGLBParametersToConstantAcceleration,
   mapGLBBParametersToConstantAcceleration,
 } from "../../../simulation/runtime/kinematics-runtime-parameters";
-import { LinearMotionScene, type LinearMotionSceneMessages } from "../../simulation/LinearMotionScene";
+import {
+  LinearMotionScene,
+  type LinearMotionSceneMessages,
+} from "../../simulation/LinearMotionScene";
 import { formatMeasurementValue } from "./format-measurement-value";
 import {
   KinematicsParameterPanel,
   type KinematicsParameterPanelMessages,
 } from "./KinematicsParameterPanel";
-import type { KinematicsParameterDraft, KinematicsParameterModel } from "./kinematics-parameter-validation";
+import type {
+  KinematicsParameterDraft,
+  KinematicsParameterModel,
+} from "./kinematics-parameter-validation";
 import { useConstantAccelerationRuntimeScheduler } from "./use-constant-acceleration-runtime-scheduler";
 import { useConstantAccelerationRuntimeSnapshot } from "./use-constant-acceleration-runtime-snapshot";
 
@@ -75,7 +81,9 @@ export interface KinematicsExperimentProps {
   readonly messages: KinematicsExperimentMessages;
 }
 
-function createRuntime(parameters: ConstantAccelerationParameters): ConstantAccelerationRuntimeController {
+function createRuntime(
+  parameters: ConstantAccelerationParameters,
+): ConstantAccelerationRuntimeController {
   const result = createConstantAccelerationRuntimeController(parameters, FIXED_DELTA_TIME_S);
 
   if (!result.valid) {
@@ -85,7 +93,9 @@ function createRuntime(parameters: ConstantAccelerationParameters): ConstantAcce
   return result.value;
 }
 
-function createInitialRuntime(model: KinematicsParameterModel): ConstantAccelerationRuntimeController {
+function createInitialRuntime(
+  model: KinematicsParameterModel,
+): ConstantAccelerationRuntimeController {
   return model === "glb"
     ? createRuntime(mapGLBParametersToConstantAcceleration(GLB_DEFAULT_PARAMETERS))
     : createRuntime(mapGLBBParametersToConstantAcceleration(GLBB_DEFAULT_PARAMETERS));
@@ -152,7 +162,9 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
           <div>
             <p className="text-xs font-bold tracking-[0.14em] text-blue-700">{messages.eyebrow}</p>
             <h2 className="mt-1 text-lg font-bold text-slate-950">{messages.title}</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{messages.description}</p>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+              {messages.description}
+            </p>
           </div>
           <span
             className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-800"
@@ -166,7 +178,11 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
 
         <div className="grid gap-2">
           <p className="text-sm font-semibold text-slate-700">{messages.modelSelectorLabel}</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={messages.modelSelectorLabel}>
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label={messages.modelSelectorLabel}
+          >
             <button
               type="button"
               data-testid="model-glb"
@@ -209,7 +225,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl bg-slate-50 p-3">
               <dt className="text-xs font-medium text-slate-600">{messages.timeLabel}</dt>
-              <dd className="mt-1 text-lg font-bold tabular-nums text-slate-950">
+              <dd className="mt-1 text-lg font-bold text-slate-950 tabular-nums">
                 <output data-testid="simulation-time" data-value={snapshot.step.elapsedTimeS}>
                   {formatMeasurementValue(snapshot.step.elapsedTimeS, locale)} s
                 </output>
@@ -217,7 +233,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
             </div>
             <div className="rounded-xl bg-slate-50 p-3">
               <dt className="text-xs font-medium text-slate-600">{messages.positionLabel}</dt>
-              <dd className="mt-1 text-lg font-bold tabular-nums text-slate-950">
+              <dd className="mt-1 text-lg font-bold text-slate-950 tabular-nums">
                 <output data-testid="simulation-position" data-value={snapshot.state.positionM}>
                   {formatMeasurementValue(snapshot.state.positionM, locale)} m
                 </output>
@@ -225,7 +241,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
             </div>
             <div className="rounded-xl bg-slate-50 p-3">
               <dt className="text-xs font-medium text-slate-600">{messages.velocityLabel}</dt>
-              <dd className="mt-1 text-lg font-bold tabular-nums text-slate-950">
+              <dd className="mt-1 text-lg font-bold text-slate-950 tabular-nums">
                 <output data-testid="simulation-velocity" data-value={snapshot.state.velocityMPerS}>
                   {formatMeasurementValue(snapshot.state.velocityMPerS, locale)} m/s
                 </output>
@@ -233,15 +249,22 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
             </div>
             <div className="rounded-xl bg-slate-50 p-3">
               <dt className="text-xs font-medium text-slate-600">{messages.accelerationLabel}</dt>
-              <dd className="mt-1 text-lg font-bold tabular-nums text-slate-950">
-                <output data-testid="simulation-acceleration" data-value={snapshot.state.accelerationMPerS2}>
+              <dd className="mt-1 text-lg font-bold text-slate-950 tabular-nums">
+                <output
+                  data-testid="simulation-acceleration"
+                  data-value={snapshot.state.accelerationMPerS2}
+                >
                   {formatMeasurementValue(snapshot.state.accelerationMPerS2, locale)} m/s²
                 </output>
               </dd>
             </div>
           </dl>
 
-          <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4" role="group" aria-label={messages.currentStateLabel}>
+          <div
+            className="flex flex-wrap gap-2 border-t border-slate-100 pt-4"
+            role="group"
+            aria-label={messages.currentStateLabel}
+          >
             <button
               type="button"
               data-testid="simulation-start"

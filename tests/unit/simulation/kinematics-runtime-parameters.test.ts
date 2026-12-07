@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { mapGLBParametersToConstantAcceleration, mapGLBBParametersToConstantAcceleration } from "../../../src/simulation/runtime/kinematics-runtime-parameters";
+import {
+  mapGLBParametersToConstantAcceleration,
+  mapGLBBParametersToConstantAcceleration,
+} from "../../../src/simulation/runtime/kinematics-runtime-parameters";
 
 describe("kinematics Runtime parameter adapters", () => {
   it("maps GLB velocity and fixes acceleration to zero", () => {
