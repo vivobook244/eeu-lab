@@ -3,6 +3,7 @@
 **Status:** NOT STARTED — manual evidence and reviewer sign-off are required  
 **Scope:** GLB/GLBB linear-motion preview, Indonesian and English routes  
 **Routes:**
+
 - Indonesian: https://eeu-lab.vercel.app/id/labs/gerak-lurus/
 - English: https://eeu-lab.vercel.app/en/labs/linear-motion/
 
@@ -93,6 +94,7 @@ Reviewer name/role, date, language(s), and findings must be recorded. Do not mar
 ## 6. Evidence and release decision
 
 For each completed section, record:
+
 - Date and reviewer
 - Device/OS/browser and viewport (where applicable)
 - Route and language
