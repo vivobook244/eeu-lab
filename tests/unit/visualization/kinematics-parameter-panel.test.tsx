@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { KinematicsParameterPanel } from "../../../src/components/react/simulation/KinematicsParameterPanel";
-import type { KinematicsParameterPanelMessages } from "../../../src/components/react/simulation/KinematicsParameterPanel";
+import { KinematicsParameterPanel } from
+  "../../../src/components/react/simulation/KinematicsParameterPanel";
+import type { KinematicsParameterPanelMessages } from
+  "../../../src/components/react/simulation/KinematicsParameterPanel";
 
 const messages: KinematicsParameterPanelMessages = {
   eyebrow: "EXPERIMENT PARAMETERS",
