@@ -17,6 +17,11 @@ describe("formatMeasurementValue", () => {
     expect(formatMeasurementValue(5, "en")).toBe("5");
   });
 
+  it("rounds displayed values at the second decimal place", () => {
+    expect(formatMeasurementValue(1.234, "id")).toBe("1,23");
+    expect(formatMeasurementValue(1.235, "en")).toBe("1.24");
+  });
+
   it("normalizes negative zero and marks non-finite values as unavailable", () => {
     expect(formatMeasurementValue(-0, "id")).toBe("0");
     expect(formatMeasurementValue(Number.NaN, "en")).toBe("—");
