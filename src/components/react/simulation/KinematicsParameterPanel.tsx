@@ -96,7 +96,8 @@ export function KinematicsParameterPanel({
 
     let maxTravelDistanceM: number | null = null;
     if (distanceLimitEnabled) {
-      const parsedDistance = distanceLimitDraft.trim() === "" ? Number.NaN : Number(distanceLimitDraft);
+      const parsedDistance =
+        distanceLimitDraft.trim() === "" ? Number.NaN : Number(distanceLimitDraft);
       if (!Number.isFinite(parsedDistance) || parsedDistance <= 0) {
         setErrorField(null);
         setErrorMessage(messages.invalidDistanceLimitMessage);
@@ -217,7 +218,10 @@ export function KinematicsParameterPanel({
           </label>
           {distanceLimitEnabled ? (
             <div className="grid gap-2 sm:max-w-xs">
-              <label htmlFor={`${id}-distance-limit`} className="text-sm font-semibold text-slate-700">
+              <label
+                htmlFor={`${id}-distance-limit`}
+                className="text-sm font-semibold text-slate-700"
+              >
                 {messages.distanceLimitLabel} (m)
               </label>
               <input

@@ -248,8 +248,7 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
         );
         const toleranceM =
           Number.EPSILON * Math.max(1, this.maxTravelDistanceM, nextTravelledDistanceM) * 8;
-        distanceLimitReached =
-          nextTravelledDistanceM + toleranceM >= this.maxTravelDistanceM;
+        distanceLimitReached = nextTravelledDistanceM + toleranceM >= this.maxTravelDistanceM;
       }
 
       nextSnapshot = createSnapshot(

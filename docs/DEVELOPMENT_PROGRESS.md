@@ -16,10 +16,16 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Phase 7.10 — Scientific and UX validation: IN PROGRESS; deployed visual review, actual assistive-technology review, and subject-matter sign-off remain outstanding
 - Overall project status: IN PROGRESS
 - Latest checkpoint commit: `464686813619462cb1a089058631c5aa47bebf1d` — keyboard accessibility checkpoint documentation
-- Latest implementation commit before optional distance-boundary follow-up: `3bdf8df07590f3bc05d56f03676bd0cb3e573f8a`
-- Latest full quality-gate run before optional distance-boundary follow-up: `47773299391` — SUCCESS; Astro diagnostics, ESLint, Prettier, 171/171 Vitest tests, production build, and 64/64 desktop/mobile Playwright tests passed.
-- Latest checkpoint commit workflow: `47767589000` — SUCCESS; production build and Playwright smoke-test job passed. Vercel commit status: SUCCESS.
-- Next planned work: Complete manual desktop/mobile inspection, actual screen-reader/equation review, and subject-matter sign-off. Do not close Phase 7.10 or begin Phase 8 until the release gates are satisfied. Keep preview routes `noindex, follow`.
+- Latest implementation commit before optional distance-boundary follow-up:
+  `3bdf8df07590f3bc05d56f03676bd0cb3e573f8a`
+- Latest full quality-gate run before optional distance-boundary follow-up: `47773299391` — SUCCESS;
+  Astro diagnostics, ESLint, Prettier, 171/171 Vitest tests, production build, and 64/64
+  desktop/mobile Playwright tests passed.
+- Latest checkpoint commit workflow: `47767589000` — SUCCESS; production build and Playwright
+  smoke-test job passed. Vercel commit status: SUCCESS.
+- Next planned work: Complete manual desktop/mobile inspection, actual screen-reader/equation review,
+  and subject-matter sign-off. Do not close Phase 7.10 or begin Phase 8 until the release gates are
+  satisfied. Keep preview routes `noindex, follow`.
 
 ## Status definitions
 
@@ -4805,7 +4811,6 @@ Complete the manual visual/accessibility review and subject-matter review. Do no
 - Subject-matter reviewer sign-off for the Indonesian and English learning content.
 
 These items are not claimed as complete by automated tests.
-
 
 ### 2026-12-07 — Optional travel-distance boundary implemented
 

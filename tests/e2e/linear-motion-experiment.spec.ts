@@ -34,27 +34,32 @@ test("Indonesian GLB preview runs, pauses, and resets the simulation", async ({ 
   await expect(time).toHaveAttribute("data-value", "0");
 });
 
-test("optional travel-distance limit stops the run and reset restores the experiment", async ({ page }) => {
-  await page.goto("/id/labs/gerak-lurus/");
+test(
+  "optional travel-distance limit stops the run and reset restores the experiment",
+  async ({ page }) => {
+    await page.goto("/id/labs/gerak-lurus/");
 
-  await page.getByRole("checkbox", { name: "Aktifkan batas jarak" }).check();
-  const distanceInput = page.getByLabel("Jarak tempuh maksimum (m)");
-  await expect(distanceInput).toHaveValue("10");
-  await distanceInput.fill("1");
-  await page.getByRole("button", { name: "Terapkan parameter" }).click();
+    await page.getByRole("checkbox", { name: "Aktifkan batas jarak" }).check();
+    const distanceInput = page.getByLabel("Jarak tempuh maksimum (m)");
+    await expect(distanceInput).toHaveValue("10");
+    await distanceInput.fill("1");
+    await page.getByRole("button", { name: "Terapkan parameter" }).click();
 
-  await page.getByTestId("simulation-start").click();
-  await expect(page.getByTestId("simulation-status")).toHaveText("Batas jarak tercapai");
-  await expect(page.getByTestId("simulation-position")).toHaveAttribute("data-value", "1");
-  const completedTime = await page.getByTestId("simulation-time").getAttribute("data-value");
-  await page.waitForTimeout(150);
-  await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", completedTime ?? "0");
+    await page.getByTestId("simulation-start").click();
+    await expect(page.getByTestId("simulation-status")).toHaveText("Batas jarak tercapai");
+    await expect(page.getByTestId("simulation-position")).toHaveAttribute("data-value", "1");
+    const completedTime = await page.getByTestId("simulation-time").getAttribute("data-value");
+    await page.waitForTimeout(150);
+    await expect(page.getByTestId("simulation-time")).toHaveAttribute(
+      "data-value",
+      completedTime ?? "0",
+    );
 
-  await page.getByTestId("simulation-reset").click();
-  await expect(page.getByTestId("simulation-status")).toHaveText("Siap");
-  await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
-});
-
+    await page.getByTestId("simulation-reset").click();
+    await expect(page.getByTestId("simulation-status")).toHaveText("Siap");
+    await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
+  },
+);
 test("GLBB mode exposes acceleration and applies signed initial conditions", async ({ page }) => {
   await page.goto("/id/labs/gerak-lurus/");
 
