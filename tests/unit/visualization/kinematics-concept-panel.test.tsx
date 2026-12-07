@@ -1,8 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import {
-  KinematicsConceptPanel,
-} from "../../../src/components/react/simulation/KinematicsConceptPanel";
+import { KinematicsConceptPanel } from "../../../src/components/react/simulation/KinematicsConceptPanel";
 import { kinematicsExperimentMessages } from "../../../src/i18n/kinematics-experiment-messages";
 
 describe("KinematicsConceptPanel", () => {
