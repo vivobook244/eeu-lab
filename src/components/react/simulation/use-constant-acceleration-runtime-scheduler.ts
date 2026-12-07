@@ -3,7 +3,10 @@ import {
   createRuntimeFrameScheduler,
   type RuntimeFrameSchedulerError,
 } from "../../../simulation/runtime/runtime-frame-scheduler";
-import type { ConstantAccelerationRuntimeController } from "../../../simulation/runtime/constant-acceleration-runtime";
+import type {
+  ConstantAccelerationRuntimeController,
+  ConstantAccelerationRuntimeSnapshot,
+} from "../../../simulation/runtime/constant-acceleration-runtime";
 
 function createBrowserFrameHost() {
   return {
@@ -22,17 +25,30 @@ function createBrowserFrameHost() {
 export function useConstantAccelerationRuntimeScheduler(
   runtime: ConstantAccelerationRuntimeController,
   onError?: (error: RuntimeFrameSchedulerError) => void,
+  onAdvance?: (snapshots: readonly ConstantAccelerationRuntimeSnapshot[]) => void,
 ): void {
   const onErrorRef = useRef(onError);
+  const onAdvanceRef = useRef(onAdvance);
 
   useEffect(() => {
     onErrorRef.current = onError;
   }, [onError]);
 
   useEffect(() => {
-    const scheduler = createRuntimeFrameScheduler(runtime, createBrowserFrameHost(), (error) => {
-      onErrorRef.current?.(error);
-    });
+    onAdvanceRef.current = onAdvance;
+  }, [onAdvance]);
+
+  useEffect(() => {
+    const scheduler = createRuntimeFrameScheduler(
+      runtime,
+      createBrowserFrameHost(),
+      (error) => {
+        onErrorRef.current?.(error);
+      },
+      (snapshots) => {
+        onAdvanceRef.current?.(snapshots);
+      },
+    );
     return () => scheduler.dispose();
   }, [runtime]);
 }

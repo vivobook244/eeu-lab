@@ -86,6 +86,25 @@ describe("createRuntimeFrameScheduler", () => {
     expect(host.pendingFrameCount).toBe(0);
   });
 
+  it("forwards every fixed-step snapshot produced during one animation frame", () => {
+    const creation = createConstantAccelerationRuntimeController(parameters, 0.25);
+    if (!creation.valid) throw new Error("Test fixture must produce a valid Runtime controller");
+    const runtime = creation.value;
+    const host = new FakeFrameHost();
+    const onAdvance = vi.fn();
+    const scheduler = createRuntimeFrameScheduler(runtime, host, undefined, onAdvance);
+
+    runtime.start();
+    host.flushFrame(1000);
+    host.flushFrame(1750);
+
+    expect(onAdvance).toHaveBeenCalledTimes(1);
+    const snapshots = onAdvance.mock.calls[0]?.[0];
+    expect(snapshots?.map((snapshot) => snapshot.step.stepIndex)).toEqual([1, 2, 3]);
+    expect(snapshots?.map((snapshot) => snapshot.state.timeS)).toEqual([0.25, 0.5, 0.75]);
+    scheduler.dispose();
+  });
+
   it("resets the timestamp baseline across pause and resume", () => {
     const runtime = createRuntime();
     const host = new FakeFrameHost();

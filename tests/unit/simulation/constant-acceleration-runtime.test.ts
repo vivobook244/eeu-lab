@@ -51,6 +51,7 @@ describe("createConstantAccelerationRuntimeController", () => {
       valid: true,
       stepsAdvanced: 0,
       snapshot,
+      advancedSnapshots: [],
     });
   });
 
@@ -98,6 +99,7 @@ describe("createConstantAccelerationRuntimeController", () => {
       valid: true,
       stepsAdvanced: 0,
       snapshot: runningSnapshot,
+      advancedSnapshots: [],
     });
     expect(controller.getSnapshot()).toBe(runningSnapshot);
 
@@ -115,6 +117,27 @@ describe("createConstantAccelerationRuntimeController", () => {
         accelerationMPerS2: 1,
       });
     }
+  });
+
+  it("returns every immutable fixed-step snapshot when a frame advances multiple steps", () => {
+    const controller = createController(0.25, 4);
+    controller.start();
+
+    const result = controller.advanceFrame(0.75);
+
+    expect(result.valid).toBe(true);
+    if (!result.valid) return;
+
+    expect(result.stepsAdvanced).toBe(3);
+    expect(result.advancedSnapshots.map((snapshot) => snapshot.step.stepIndex)).toEqual([1, 2, 3]);
+    expect(result.advancedSnapshots.map((snapshot) => snapshot.step.elapsedTimeS)).toEqual([
+      0.25,
+      0.5,
+      0.75,
+    ]);
+    expect(result.snapshot).toBe(result.advancedSnapshots[2]);
+    expect(Object.isFrozen(result.advancedSnapshots)).toBe(true);
+    expect(result.advancedSnapshots.every((snapshot) => Object.isFrozen(snapshot.state))).toBe(true);
   });
 
   it("caps work per frame and processes retained backlog on later frames", () => {
@@ -164,6 +187,7 @@ describe("createConstantAccelerationRuntimeController", () => {
       valid: true,
       stepsAdvanced: 0,
       snapshot: pausedSnapshot,
+      advancedSnapshots: [],
     });
 
     controller.resume();

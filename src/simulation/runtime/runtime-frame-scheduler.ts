@@ -1,6 +1,7 @@
 import type {
   ConstantAccelerationRuntimeAdvanceResult,
   ConstantAccelerationRuntimeController,
+  ConstantAccelerationRuntimeSnapshot,
 } from "./constant-acceleration-runtime";
 
 export interface RuntimeFrameSchedulerHost {
@@ -21,11 +22,16 @@ export interface RuntimeFrameScheduler {
   dispose(): void;
 }
 
+export type RuntimeFrameAdvanceHandler = (
+  snapshots: readonly ConstantAccelerationRuntimeSnapshot[],
+) => void;
+
 /** Bridges an injected animation-frame/visibility host to the Runtime. */
 export function createRuntimeFrameScheduler(
   runtime: ConstantAccelerationRuntimeController,
   host: RuntimeFrameSchedulerHost,
   onError?: (error: RuntimeFrameSchedulerError) => void,
+  onAdvance?: RuntimeFrameAdvanceHandler,
 ): RuntimeFrameScheduler {
   let frameId: number | null = null;
   let previousTimestampMs: number | null = null;
@@ -76,6 +82,9 @@ export function createRuntimeFrameScheduler(
         runtime.pause();
         onError?.({ source: "runtime-advance", result: advance });
         return;
+      }
+      if (advance.stepsAdvanced > 0) {
+        onAdvance?.(advance.advancedSnapshots);
       }
     }
 

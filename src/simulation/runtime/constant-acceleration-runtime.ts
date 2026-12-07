@@ -53,6 +53,7 @@ export type ConstantAccelerationRuntimeAdvanceResult =
       readonly valid: true;
       readonly stepsAdvanced: number;
       readonly snapshot: ConstantAccelerationRuntimeSnapshot;
+      readonly advancedSnapshots: readonly ConstantAccelerationRuntimeSnapshot[];
     }
   | {
       readonly valid: false;
@@ -86,6 +87,8 @@ export type ConstantAccelerationRuntimeCreationResult =
       readonly valid: false;
       readonly issues: readonly ConstantAccelerationRuntimeCreationIssue[];
     };
+
+const EMPTY_ADVANCED_SNAPSHOTS: readonly ConstantAccelerationRuntimeSnapshot[] = Object.freeze([]);
 
 function createSnapshot(
   status: SimulationLifecycleStatus,
@@ -163,6 +166,7 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
         valid: true,
         stepsAdvanced: 0,
         snapshot: this.snapshot,
+        advancedSnapshots: EMPTY_ADVANCED_SNAPSHOTS,
       };
     }
 
@@ -185,10 +189,12 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
         valid: true,
         stepsAdvanced: 0,
         snapshot: this.snapshot,
+        advancedSnapshots: EMPTY_ADVANCED_SNAPSHOTS,
       };
     }
 
     let nextSnapshot = this.snapshot;
+    const advancedSnapshots: ConstantAccelerationRuntimeSnapshot[] = [];
 
     for (let offset = 1; offset <= advance.value.stepsToRun; offset += 1) {
       const stepValidation = createFixedStepSnapshot(
@@ -222,6 +228,7 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
       }
 
       nextSnapshot = createSnapshot("running", stepValidation.value, solverResult.value);
+      advancedSnapshots.push(nextSnapshot);
     }
 
     this.loopState = advance.value.state;
@@ -232,6 +239,7 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
       valid: true,
       stepsAdvanced: advance.value.stepsToRun,
       snapshot: this.snapshot,
+      advancedSnapshots: Object.freeze(advancedSnapshots),
     };
   };
 
