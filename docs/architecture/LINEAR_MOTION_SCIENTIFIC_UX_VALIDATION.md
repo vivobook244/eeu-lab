@@ -30,6 +30,7 @@ The expected states are derived directly from the verified constant-acceleration
 - [x] Provide visible focus indicators for chart, model selector, simulation controls, guided scenario buttons, and completion checkboxes.
 - [x] Provide chart keyboard instructions, arrow/Home/End/Escape navigation, and a polite live region outside the SVG for selected sample values.
 - [x] Verify desktop/mobile layout and no horizontal overflow.
+- [x] Format learner-facing measurement readouts and chart labels to at most two decimal places, localized with decimal commas in Indonesian and decimal points in English, without rounding solver or recorded values.
 - [x] Verify both preview routes retain `noindex, follow`.
 
 ## Manual review checklist
