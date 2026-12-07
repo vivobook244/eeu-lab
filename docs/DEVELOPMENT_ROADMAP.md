@@ -533,7 +533,7 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Show current time and instantaneous state values as live Runtime readouts; do not add historical measurement recording or graphing in this subphase
   - Add a homepage and laboratory-directory entry point to the interactive preview while keeping it explicitly labeled as a preview
   - Add unit, integration, and desktop/mobile E2E coverage for model mapping, initial state, parameter application, lifecycle controls, live motion, localization, and responsive layout
-- 7.7 Integrate measurements and graphs
+- 7.7 Integrate measurements and graphs — VERIFIED
   - Expose every committed fixed-step Runtime snapshot produced during a browser frame; do not reduce multi-step frames to only the final state
   - Forward fixed-step snapshots from the scheduler adapter to the measurement recorder without introducing wall-clock time into the Physics Domain
   - Seed a time-zero measurement from the initial Runtime snapshot and reset the recorder whenever the model, applied parameters, or simulation reset changes the run
@@ -548,6 +548,8 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
 - 7.10 Validate scientific behavior and user experience
 
 Phase 7.6 exit criteria: a learner can open the bilingual GLB/GLBB preview, select a model, apply valid initial conditions, start/pause/resume/reset the simulation, observe the particle move from authoritative Runtime snapshots, and read the corresponding instantaneous SI values. The preview remains noindex until scientific review and complete learning content are approved. Historical measurements and synchronized graphs remain Phase 7.7 scope.
+
+Phase 7.7 exit criteria: every committed fixed-step Runtime snapshot, including catch-up steps, is recorded in order with validated provenance; the measurement panel and position/velocity/acceleration graph derive from the same immutable series; chart selection displays the exact selected sample; reset/model/parameter changes clear the run history; and desktop/mobile E2E plus unit/integration tests pass.
 
 Exit criteria: GLB/GLBB experiments are usable, numerically validated, responsive, and covered by automated tests.
 
