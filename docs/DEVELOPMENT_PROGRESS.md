@@ -4,20 +4,18 @@ This file is append-only in practice: add new dated entries and preserve earlier
 
 ## Current snapshot
 
-- Last updated: 2026-12-04
+- Last updated: 2026-12-07
 - Active branch: `main`
-- Current phase: Phase 6 — Measurement and Graphing (in progress)
-- Current subphase: 6.3 — Implement time-series data collection (IMPLEMENTED; automated validation pending)
+- Current phase: Phase 7 — First Simulation: Linear Motion (in progress)
+- Current subphase: 7.6 — Integrate visualization and runtime (NOT STARTED; Phase 7.5 verified)
 - Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
 - Phase 1 status: VERIFIED
+- Phase 7.5 status: VERIFIED on commit `04d77a1f708cda61f596833c95263de7f4a1685d`
 - Overall project status: IN PROGRESS
-- Phase 1.1 status: VERIFIED (committed npm lockfile `a5fc2ae`; `npm ci`, production quality gate, Astro build, and browser tests passed; local dev-server test waived in favor of the Vercel deployment)
-- Latest phase artifact commit: `94be4ba10334463eda94a0f767746e7d5312f9d3`
-- Latest implementation commit: `a813aea8854fc778e4e94f186d743c85c019ddca`
-- Latest formatting commit: `020a3b6920ffefbbde9d715a44ae1506f1895c8d`
-- Latest documentation formatting commit: `9a0b0c5cfa1bd17b579eec179925fe3f4e254b07`
-- Next planned work: Validate Phase 6.3 measurement recorder, then proceed to Phase 6.4 if green. Retain Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
-
+- Latest verified checkpoint commit: `04d77a1f708cda61f596833c95263de7f4a1685d`
+- Latest implementation commit: `9e50a3afc9c3b77fa0df49f91bb11b67d93acd23`
+- Latest GitHub Actions run: `47740107311` — SUCCESS; Astro diagnostics, ESLint, Prettier, 144 Vitest tests, production build, and 48 desktop/mobile Playwright tests passed; Vercel status SUCCESS.
+- Next planned work: Begin Phase 7.6 — integrate the GLB/GLBB parameter controls, simulation Runtime, and visualization. Keep Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
 ## Status definitions
 
 - NOT STARTED — work has not begun.
@@ -4418,3 +4416,43 @@ Proceed to Phase 7.5 — build parameter controls.
 **Next**
 
 Run the complete quality gate. Fix any failure before marking Phase 7.5 VERIFIED or proceeding to Phase 7.6.
+
+### 2026-12-07 — Phase 7.5 GLB/GLBB parameter controls verified
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.5 — Build parameter controls  
+**Status:** VERIFIED
+
+**Work completed**
+
+- Corrected Prettier formatting in the parameter-panel component test without changing component behavior.
+- Preserved the model-specific controls: GLB exposes initial position and initial velocity; GLBB additionally exposes signed acceleration.
+- Kept numeric drafts as strings, validated submissions through the existing GLB/GLBB domain validators, and retained SI labels, accessible field labels, inline validation feedback, apply, and restore-default actions.
+- Removed the temporary CI formatter-diagnostic step after confirming the exact canonical Prettier output.
+
+**Artifacts**
+
+- `tests/unit/visualization/kinematics-parameter-panel.test.tsx`
+- `.github/workflows/browser-e2e.yml` — temporary diagnostic step removed; normal validation workflow restored.
+- `docs/DEVELOPMENT_PROGRESS.md`
+
+**Validation evidence**
+
+- Final GitHub Actions Browser E2E workflow [47740107311](https://github.com/vivobook244/eeu-lab/actions/runs/47740107311): SUCCESS for commit `04d77a1f708cda61f596833c95263de7f4a1685d`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 91 files.
+- ESLint: PASS.
+- Prettier: PASS; all matched files use the configured code style.
+- Vitest: 29 test files, 144/144 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 48/48 passed.
+- Vercel commit status: SUCCESS.
+- No additional branch was created.
+
+**Outcome**
+
+Phase 7.5 acceptance criteria are satisfied. The GLB/GLBB parameter panel and its validation tests are verified. The panel intentionally remains independent of Runtime lifecycle and simulation progression; end-to-end integration is the scope of Phase 7.6.
+
+**Next**
+
+Proceed to Phase 7.6 — integrate visualization and Runtime. Start with a source-level audit of the existing Runtime, React adapter, SVG visualization, parameter panel, and localized simulation routes before making integration changes.
+
