@@ -4507,3 +4507,48 @@ Phase 7.6 acceptance criteria are satisfied. A learner can open the bilingual GL
 **Next**
 
 Proceed to Phase 7.7 — integrate the measurement recorder and synchronized graphs from authoritative Runtime samples. Do not calculate a separate physics timeline in React or derive graph samples from wall-clock time.
+
+### 2026-12-07 — Phase 7.7 measurement and graph integration verified
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.7 — Integrate measurements and graphs  
+**Status:** VERIFIED
+
+**Work completed**
+
+- Extended the Runtime advance result to expose every committed fixed-step snapshot, including catch-up steps within one browser frame.
+- Forwarded those snapshots through the browser scheduler to the framework-independent measurement recorder.
+- Seeded the recorder from the initial time-zero snapshot and reset measurement history on model changes, applied parameters, and simulation reset.
+- Integrated the measurement panel and three quantity-specific graph series from the same immutable recorded sample series.
+- Synchronized chart pointer/keyboard selection with the exact measurement sample shown in the panel.
+- Added bilingual UI coverage and desktop/mobile E2E coverage for fixed-step recording, graph series, sample selection, and reset.
+- Corrected the E2E selectors to target the acceleration input directly and made the sample synchronization assertion deterministic by pausing before comparing the final recorded time.
+
+**Artifacts**
+
+- `src/simulation/runtime/constant-acceleration-runtime.ts`
+- `src/simulation/runtime/runtime-frame-scheduler.ts`
+- `src/components/react/simulation/KinematicsExperiment.tsx`
+- `src/components/react/simulation/KinematicsMeasurementPanel.tsx`
+- `src/components/simulation/CartesianKinematicsChart.tsx`
+- `tests/e2e/linear-motion-experiment.spec.ts`
+- `docs/architecture/LINEAR_MOTION_EXPERIMENT_PREVIEW.md`
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E workflow [47759468882](https://github.com/vivobook244/eeu-lab/actions/runs/47759468882): SUCCESS for commit `6203eae4a16ced65761faee432a3cccf70657794`.
+- Astro diagnostics: 0 errors and 0 warnings.
+- ESLint: PASS.
+- Prettier: PASS.
+- Vitest: 31 test files, 151/151 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 58/58 passed.
+- No additional branch was created.
+
+**Outcome**
+
+Phase 7.7 acceptance criteria are satisfied. Every committed fixed-step sample is recorded in order, and the measurement panel and graph derive from the same series. The final paused simulation time and latest recorded sample are verified to match. The preview remains `noindex, follow` pending scientific review and complete learning content.
+
+**Next**
+
+Proceed to Phase 7.8 — add formulas and concept explanations. Keep explanatory content grounded in the existing GLB/GLBB model contracts and localized UI messages; do not alter the authoritative solver or Runtime behavior unless a separately tested defect is found.
