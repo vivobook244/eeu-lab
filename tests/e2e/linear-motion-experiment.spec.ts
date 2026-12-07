@@ -37,9 +37,10 @@ test("GLBB mode exposes acceleration and applies signed initial conditions", asy
   await page.goto("/id/labs/gerak-lurus/");
 
   await page.getByTestId("model-glbb").click();
-  await expect(page.getByLabel("Percepatan (m/s²)")).toHaveValue("1");
+  const accelerationInput = page.locator('input[name="accelerationMPerS2"]');
+  await expect(accelerationInput).toHaveValue("1");
   await page.getByLabel("Kecepatan awal (m/s)").fill("-2");
-  await page.getByLabel("Percepatan (m/s²)").fill("-1.5");
+  await accelerationInput.fill("-1.5");
   await page.getByRole("button", { name: "Terapkan parameter" }).click();
 
   await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "-2");
@@ -55,7 +56,7 @@ test("English preview exposes localized controls and the GLBB model", async ({ p
   await expect(title).toBeVisible();
   await expect(page.getByRole("button", { name: "Start simulation" })).toBeVisible();
   await page.getByTestId("model-glbb").click();
-  await expect(page.getByLabel("Acceleration (m/s²)")).toHaveValue("1");
+  await expect(page.locator('input[name="accelerationMPerS2"]')).toHaveValue("1");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
 });
 
@@ -79,16 +80,18 @@ test("records fixed-step measurements and syncs graph selection", async ({ page 
   const measurementTime = page.getByTestId("measurement-time");
   const readSimulationTime = () => simulationTime.getAttribute("data-value").then(Number);
   const readMeasurementStep = () => step.getAttribute("data-value").then(Number);
+  const readMeasurementTime = () => measurementTime.getAttribute("data-value").then(Number);
 
   await expect(chart).toBeVisible();
   await expect(step).toHaveAttribute("data-value", "0");
   await page.getByTestId("simulation-start").click();
   await expect.poll(readSimulationTime).toBeGreaterThan(0.2);
+  await page.getByTestId("simulation-pause").click();
+  await expect(page.getByTestId("simulation-status")).toHaveText("Dijeda");
   await expect.poll(readMeasurementStep).toBeGreaterThan(0);
 
-  const currentTime = Number(await simulationTime.getAttribute("data-value"));
-  const recordedTime = Number(await measurementTime.getAttribute("data-value"));
-  expect(recordedTime).toBeCloseTo(currentTime, 8);
+  const currentTime = await readSimulationTime();
+  await expect.poll(readMeasurementTime).toBe(currentTime);
   await expect(chart.locator('[data-quantity="position"]')).toBeVisible();
   await expect(chart.locator('[data-quantity="velocity"]')).toBeVisible();
   await expect(chart.locator('[data-quantity="acceleration"]')).toBeVisible();
