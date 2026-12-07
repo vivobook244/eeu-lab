@@ -7,16 +7,19 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Last updated: 2026-12-07
 - Active branch: `main`
 - Current phase: Phase 7 — First Simulation: Linear Motion (in progress)
-- Current subphase: 7.7 — Integrate measurements and graphs (NOT STARTED; Phase 7.6 verified)
-- Phase 3.8 responsive layout validation: VERIFIED; Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review remain independent pending items
-- Phase 1 status: VERIFIED
-- Phase 7.5 status: VERIFIED
-- Phase 7.6 status: VERIFIED on commit `2ffba2cf7bde775e95394efecd3e13fc8537aba8`
+- Current subphase: Phase 7.10 — Scientific behavior and UX validation (IN PROGRESS; automated checks passed, manual review pending)
+- Phase 7.5 — Parameter controls: VERIFIED
+- Phase 7.6 — Visualization/runtime integration: VERIFIED
+- Phase 7.7 — Measurement and graph integration: VERIFIED
+- Phase 7.8 — Formula and concept explanations: VERIFIED
+- Phase 7.9 — Guided experiment challenges: VERIFIED
+- Phase 7.10 — Scientific and UX validation: IN PROGRESS; deployed visual review, actual assistive-technology review, and subject-matter sign-off remain outstanding
 - Overall project status: IN PROGRESS
-- Latest verified checkpoint commit: `2ffba2cf7bde775e95394efecd3e13fc8537aba8`
-- Latest implementation commit: `2ffba2cf7bde775e95394efecd3e13fc8537aba8`
-- Latest GitHub Actions run: `47744291348` — SUCCESS; Astro diagnostics, ESLint, Prettier, 149 Vitest tests, production build, and 56 desktop/mobile Playwright tests passed; Vercel status SUCCESS.
-- Next planned work: Begin Phase 7.7 — integrate the measurement recorder and synchronized graphs using authoritative Runtime samples. Keep Phase 3.4 homepage owner visual review and Phase 3.6 positive topic-page review as independent pending items.
+- Latest checkpoint commit: `464686813619462cb1a089058631c5aa47bebf1d` — keyboard accessibility checkpoint documentation
+- Latest implementation commit: `062e5bab7953fdd017a0ce200f5f17adc360f9b3`
+- Latest full quality-gate run: `47767265632` — SUCCESS; Astro diagnostics, ESLint, Prettier, 166/166 Vitest tests, production build, and 64/64 desktop/mobile Playwright tests passed.
+- Latest checkpoint commit workflow: `47767589000` — SUCCESS; production build and Playwright smoke-test job passed. Vercel commit status: SUCCESS.
+- Next planned work: Complete manual desktop/mobile inspection, actual screen-reader/equation review, and subject-matter sign-off. Do not close Phase 7.10 or begin Phase 8 until the release gates are satisfied. Keep preview routes `noindex, follow`.
 
 ## Status definitions
 
