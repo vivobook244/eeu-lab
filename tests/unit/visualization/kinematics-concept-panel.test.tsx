@@ -1,12 +1,17 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { KinematicsConceptPanel } from "../../../src/components/react/simulation/KinematicsConceptPanel";
+import {
+  KinematicsConceptPanel,
+} from "../../../src/components/react/simulation/KinematicsConceptPanel";
 import { kinematicsExperimentMessages } from "../../../src/i18n/kinematics-experiment-messages";
 
 describe("KinematicsConceptPanel", () => {
   it("shows the GLB equations and explains constant velocity", () => {
     const markup = renderToStaticMarkup(
-      <KinematicsConceptPanel model="glb" messages={kinematicsExperimentMessages.id.conceptPanel} />,
+      <KinematicsConceptPanel
+        model="glb"
+        messages={kinematicsExperimentMessages.id.conceptPanel}
+      />,
     );
 
     expect(markup).toContain("x(t) = x₀ + v × t");
@@ -33,7 +38,10 @@ describe("KinematicsConceptPanel", () => {
 
   it("provides localized English formulas and symbol descriptions", () => {
     const markup = renderToStaticMarkup(
-      <KinematicsConceptPanel model="glbb" messages={kinematicsExperimentMessages.en.conceptPanel} />,
+      <KinematicsConceptPanel
+        model="glbb"
+        messages={kinematicsExperimentMessages.en.conceptPanel}
+      />,
     );
 
     expect(markup).toContain("FORMULAS AND CONCEPTS");

@@ -70,7 +70,7 @@ export function KinematicsConceptPanel({
               {content.equations.map((equation) => (
                 <div
                   key={equation.label}
-                  className="grid gap-1 rounded-xl bg-slate-50 p-3 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-center"
+                  className="grid gap-1 rounded-xl bg-slate-50 p-3 sm:grid-cols-[7rem_1fr] sm:items-center"
                 >
                   <dt className="text-sm font-medium text-slate-600">{equation.label}</dt>
                   <dd className="min-w-0">
