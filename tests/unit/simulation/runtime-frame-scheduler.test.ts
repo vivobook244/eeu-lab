@@ -4,6 +4,7 @@ import {
   createRuntimeFrameScheduler,
   type RuntimeFrameSchedulerError,
   type RuntimeFrameSchedulerHost,
+  type RuntimeFrameAdvanceHandler,
 } from "../../../src/simulation/runtime/runtime-frame-scheduler";
 
 const parameters = {
@@ -91,7 +92,7 @@ describe("createRuntimeFrameScheduler", () => {
     if (!creation.valid) throw new Error("Test fixture must produce a valid Runtime controller");
     const runtime = creation.value;
     const host = new FakeFrameHost();
-    const onAdvance = vi.fn();
+    const onAdvance = vi.fn<RuntimeFrameAdvanceHandler>();
     const scheduler = createRuntimeFrameScheduler(runtime, host, undefined, onAdvance);
 
     runtime.start();
