@@ -69,3 +69,40 @@ test("mobile experiment preview has no horizontal overflow", async ({ page }) =>
   );
   expect(hasHorizontalOverflow).toBe(false);
 });
+test("records fixed-step measurements and synchronizes graph selection with the measurement panel", async ({
+  page,
+}) => {
+  await page.goto("/id/labs/gerak-lurus/");
+
+  const chart = page.getByTestId("kinematics-chart");
+  const step = page.getByTestId("measurement-step");
+  const simulationTime = page.getByTestId("simulation-time");
+  const measurementTime = page.getByTestId("measurement-time");
+
+  await expect(chart).toBeVisible();
+  await expect(step).toHaveAttribute("data-value", "0");
+  await page.getByTestId("simulation-start").click();
+  await expect
+    .poll(async () => Number(await simulationTime.getAttribute("data-value")))
+    .toBeGreaterThan(0.2);
+  await expect
+    .poll(async () => Number(await step.getAttribute("data-value")))
+    .toBeGreaterThan(0);
+
+  const currentTime = Number(await simulationTime.getAttribute("data-value"));
+  const recordedTime = Number(await measurementTime.getAttribute("data-value"));
+  expect(recordedTime).toBeCloseTo(currentTime, 8);
+  await expect(chart.locator('[data-quantity="position"]')).toBeVisible();
+  await expect(chart.locator('[data-quantity="velocity"]')).toBeVisible();
+  await expect(chart.locator('[data-quantity="acceleration"]')).toBeVisible();
+
+  await chart.focus();
+  await page.keyboard.press("Home");
+  await expect(step).toHaveAttribute("data-value", "0");
+  await expect(measurementTime).toHaveAttribute("data-value", "0");
+
+  await page.getByTestId("simulation-reset").click();
+  await expect(step).toHaveAttribute("data-value", "0");
+  await expect(page.getByTestId("measurement-position")).toHaveAttribute("data-value", "0");
+});
+

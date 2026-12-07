@@ -1,6 +1,6 @@
 # Linear Motion Experiment Preview
 
-**Status:** Phase 7.6 implementation baseline  
+**Status:** Phase 7.7 measurement and graph integration in progress  
 **Phase:** 7.6 — Integrate visualization and Runtime  
 **Last reviewed:** 2026-12-07
 
@@ -35,6 +35,14 @@ Provide the first learner-accessible GLB/GLBB experiment preview. The route is l
 - The velocity vector is omitted for zero velocity rather than rendering a zero-length arrow.
 - Current time, position, velocity, and acceleration are instantaneous Runtime readouts. They are not a historical measurement series.
 
-## Deliberate Phase 7.7 boundary
+## Measurement and graph integration — Phase 7.7
 
-This preview does not yet include a measurement recorder, time-series history, synchronized graph selection, or position/velocity/acceleration charts. Those remain Phase 7.7 acceptance criteria and must be connected to the same authoritative Runtime samples rather than recalculated in React.
+- The Runtime returns every immutable fixed-step snapshot committed during a frame, including all catch-up steps.
+- The browser scheduler forwards those snapshots to the measurement recorder; React does not infer samples from render frequency.
+- The recorder is seeded with the initial time-zero Runtime snapshot and reset when the model, applied parameters, or simulation run is reset.
+- The measurement panel and all three quantity-specific graph series derive from the same immutable recorded sample series.
+- Chart pointer/keyboard selection is reported to the experiment island so the measurement panel can inspect the exact selected source sample.
+- A frame that advances multiple fixed steps must record every step in order; no intermediate sample may be dropped.
+- Recorder provenance/timebase failures pause the simulation and surface an explicit error rather than displaying inconsistent data.
+
+Historical measurement recording and synchronized graphs are being integrated in Phase 7.7. Formula explanations and guided experiments remain later phases.

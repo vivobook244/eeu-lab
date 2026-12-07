@@ -36,6 +36,7 @@ export interface CartesianKinematicsChartProps {
   readonly description: string;
   readonly emptyMessage: string;
   readonly labels: CartesianKinematicsChartLabels;
+  readonly onSelectedTimeChange?: (timeS: number | null) => void;
   readonly widthPx?: number;
   readonly panelHeightPx?: number;
 }
@@ -97,6 +98,7 @@ export function CartesianKinematicsChart({
   description,
   emptyMessage,
   labels,
+  onSelectedTimeChange,
   widthPx = 720,
   panelHeightPx = 172,
 }: CartesianKinematicsChartProps) {
@@ -135,13 +137,18 @@ export function CartesianKinematicsChart({
       ? null
       : mapNumericValueToRange(selectedTime, xScale, plotLeft, plotRight);
 
+  function updateSelectedTime(timeS: number | null): void {
+    setSelectedTimeS(timeS);
+    onSelectedTimeChange?.(timeS);
+  }
+
   function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
     const screenYPx = ((event.clientY - rect.top) / rect.height) * chartHeight;
     const firstPlotTop = CHART_TOP + 34;
     const lastPlotBottom = CHART_TOP + data.series.length * panelHeightPx - 24;
     if (screenYPx < firstPlotTop || screenYPx > lastPlotBottom) {
-      setSelectedTimeS(null);
+      updateSelectedTime(null);
       return;
     }
 
@@ -154,7 +161,7 @@ export function CartesianKinematicsChart({
       plotRight,
       xScale,
     );
-    setSelectedTimeS(
+    updateSelectedTime(
       pointerTimeS === null ? null : getNearestChartTime(interactionTimes, pointerTimeS),
     );
   }
@@ -171,7 +178,7 @@ export function CartesianKinematicsChart({
       return;
     }
     event.preventDefault();
-    setSelectedTimeS(getKeyboardSelectedTime(interactionTimes, selectedTime, key));
+    updateSelectedTime(getKeyboardSelectedTime(interactionTimes, selectedTime, key));
   }
 
   const selectedSummary =
@@ -195,12 +202,13 @@ export function CartesianKinematicsChart({
   return (
     <div
       className="block w-full"
+      data-testid="kinematics-chart"
       role="group"
       aria-label={title}
       tabIndex={0}
       aria-keyshortcuts="ArrowLeft ArrowRight Home End Escape"
       onPointerMove={handlePointerMove}
-      onPointerLeave={() => setSelectedTimeS(null)}
+      onPointerLeave={() => updateSelectedTime(null)}
       onKeyDown={handleKeyDown}
     >
       <SvgSimulationViewport

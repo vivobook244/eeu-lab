@@ -76,7 +76,13 @@ export function KinematicsMeasurementPanel({
         {sample ? (
           <p className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600">
             {messages.stepLabel}{" "}
-            <span className="font-semibold text-slate-950 tabular-nums">{sample.stepIndex}</span>
+            <span
+              className="font-semibold text-slate-950 tabular-nums"
+              data-testid="measurement-step"
+              data-value={sample.stepIndex}
+            >
+              {sample.stepIndex}
+            </span>
           </p>
         ) : null}
       </header>
@@ -91,9 +97,13 @@ export function KinematicsMeasurementPanel({
             >
               <dt className="text-xs font-medium text-slate-600">{measurement.label}</dt>
               <dd className="mt-2 flex flex-wrap items-baseline gap-x-1.5">
-                <span className="text-xl font-semibold tracking-tight text-slate-950 tabular-nums">
+                <output
+                  className="text-xl font-semibold tracking-tight text-slate-950 tabular-nums"
+                  data-testid={`measurement-${measurement.quantity}`}
+                  data-value={measurement.value}
+                >
                   {formatMeasurementValue(measurement.value, locale)}
-                </span>
+                </output>
                 <span className="text-xs font-medium text-slate-500">{measurement.unit}</span>
               </dd>
             </div>

@@ -534,6 +534,15 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Add a homepage and laboratory-directory entry point to the interactive preview while keeping it explicitly labeled as a preview
   - Add unit, integration, and desktop/mobile E2E coverage for model mapping, initial state, parameter application, lifecycle controls, live motion, localization, and responsive layout
 - 7.7 Integrate measurements and graphs
+  - Expose every committed fixed-step Runtime snapshot produced during a browser frame; do not reduce multi-step frames to only the final state
+  - Forward fixed-step snapshots from the scheduler adapter to the measurement recorder without introducing wall-clock time into the Physics Domain
+  - Seed a time-zero measurement from the initial Runtime snapshot and reset the recorder whenever the model, applied parameters, or simulation reset changes the run
+  - Append every fixed-step sample in order and pause with an explicit error if recorder provenance/timebase validation fails
+  - Derive the measurement panel and position/velocity/acceleration graph series from the same immutable recorded sample series
+  - Update the measurement panel with the latest sample during playback and with the exact selected sample during chart pointer/keyboard inspection
+  - Preserve signed SI values, sample step indices, fixed delta, and source order through recorder, graph adapter, and Cartesian chart adapter
+  - Verify that Start/Pause/Resume/Reset and model/parameter changes keep the visual state, measurement history, and graph history synchronized
+  - Add deterministic unit/integration and desktop/mobile E2E coverage for multi-step frame recording, reset, chart selection synchronization, and GLB/GLBB consistency
 - 7.8 Add formulas and concept explanations
 - 7.9 Add guided experiment challenges
 - 7.10 Validate scientific behavior and user experience

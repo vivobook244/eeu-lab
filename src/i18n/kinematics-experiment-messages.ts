@@ -28,6 +28,31 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     runtimeErrorMessage:
       "Simulasi dihentikan karena perhitungan tidak dapat dilanjutkan. Periksa parameter lalu coba lagi.",
     invalidParametersMessage: "Parameter tidak sesuai dengan model gerak yang dipilih.",
+    measurementRecorderErrorMessage:
+      "Pengukuran tidak dapat diselaraskan dengan langkah simulasi. Simulasi dijeda untuk menjaga konsistensi data.",
+    measurementPanel: {
+      eyebrow: "HASIL PENGUKURAN",
+      title: "Pengukuran saat ini",
+      stepLabel: "Langkah",
+      timeLabel: "Waktu",
+      positionLabel: "Posisi",
+      velocityLabel: "Kecepatan",
+      accelerationLabel: "Percepatan",
+      emptyTitle: "Belum ada pengukuran",
+      emptyDescription: "Jalankan simulasi untuk mulai merekam hasil pengukuran.",
+    },
+    chart: {
+      title: "Grafik gerak",
+      description:
+        "Pilih titik pada grafik untuk melihat sampel pengukuran yang sama pada panel hasil.",
+      emptyMessage: "Belum ada data pengukuran.",
+      labels: {
+        time: "Waktu",
+        position: "Posisi",
+        velocity: "Kecepatan",
+        acceleration: "Percepatan",
+      },
+    },
     parameterPanel: {
       eyebrow: "KONDISI AWAL",
       title: "Parameter eksperimen",
@@ -79,6 +104,31 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
     runtimeErrorMessage:
       "The simulation stopped because the calculation could not continue. Check the parameters and try again.",
     invalidParametersMessage: "The parameters do not match the selected motion model.",
+    measurementRecorderErrorMessage:
+      "Measurement samples could not be aligned with the simulation steps. The simulation was paused to preserve data consistency.",
+    measurementPanel: {
+      eyebrow: "MEASUREMENTS",
+      title: "Current measurement",
+      stepLabel: "Step",
+      timeLabel: "Time",
+      positionLabel: "Position",
+      velocityLabel: "Velocity",
+      accelerationLabel: "Acceleration",
+      emptyTitle: "No measurements yet",
+      emptyDescription: "Run the simulation to start recording measurements.",
+    },
+    chart: {
+      title: "Motion graphs",
+      description:
+        "Select a point on the graph to inspect the same measurement sample in the results panel.",
+      emptyMessage: "No measurement data yet.",
+      labels: {
+        time: "Time",
+        position: "Position",
+        velocity: "Velocity",
+        acceleration: "Acceleration",
+      },
+    },
     parameterPanel: {
       eyebrow: "INITIAL CONDITIONS",
       title: "Experiment parameters",

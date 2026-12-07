@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import type { Locale } from "../../../i18n/config";
 import type { GLBParameters } from "../../../physics/models/mechanics/glb-contract";
 import type { GLBBParameters } from "../../../physics/models/mechanics/glbb-contract";
@@ -6,6 +6,7 @@ import type { ConstantAccelerationParameters } from "../../../physics/models/mec
 import {
   createConstantAccelerationRuntimeController,
   type ConstantAccelerationRuntimeController,
+  type ConstantAccelerationRuntimeSnapshot,
   type SimulationLifecycleStatus,
 } from "../../../simulation/runtime/constant-acceleration-runtime";
 import {
@@ -13,14 +14,32 @@ import {
   mapGLBBParametersToConstantAcceleration,
 } from "../../../simulation/runtime/kinematics-runtime-parameters";
 import {
+  createKinematicsMeasurementRecorder,
+  type KinematicsMeasurementRecorder,
+} from "../../../simulation/measurement/kinematics-measurement-recorder";
+import type {
+  KinematicsMeasurementSample,
+  KinematicsMeasurementSeries,
+} from "../../../simulation/measurement/kinematics-measurement";
+import { createKinematicsGraphData } from "../../../simulation/graph/kinematics-graph-data";
+import { createCartesianChartData } from "../../../visualization/cartesian-chart-data";
+import {
   LinearMotionScene,
   type LinearMotionSceneMessages,
 } from "../../simulation/LinearMotionScene";
+import {
+  CartesianKinematicsChart,
+  type CartesianKinematicsChartLabels,
+} from "../../simulation/CartesianKinematicsChart";
 import { formatMeasurementValue } from "./format-measurement-value";
 import {
   KinematicsParameterPanel,
   type KinematicsParameterPanelMessages,
 } from "./KinematicsParameterPanel";
+import {
+  KinematicsMeasurementPanel,
+  type KinematicsMeasurementPanelMessages,
+} from "./KinematicsMeasurementPanel";
 import type {
   KinematicsParameterDraft,
   KinematicsParameterModel,
@@ -72,7 +91,15 @@ export interface KinematicsExperimentMessages {
   readonly resetLabel: string;
   readonly runtimeErrorMessage: string;
   readonly invalidParametersMessage: string;
+  readonly measurementRecorderErrorMessage: string;
   readonly parameterPanel: KinematicsParameterPanelMessages;
+  readonly measurementPanel: KinematicsMeasurementPanelMessages;
+  readonly chart: {
+    readonly title: string;
+    readonly description: string;
+    readonly emptyMessage: string;
+    readonly labels: CartesianKinematicsChartLabels;
+  };
   readonly scene: LinearMotionSceneMessages;
 }
 
@@ -101,18 +128,78 @@ function createInitialRuntime(
     : createRuntime(mapGLBBParametersToConstantAcceleration(GLBB_DEFAULT_PARAMETERS));
 }
 
+function createRecorderForSnapshot(
+  snapshot: ConstantAccelerationRuntimeSnapshot,
+): KinematicsMeasurementRecorder {
+  const result = createKinematicsMeasurementRecorder(FIXED_DELTA_TIME_S);
+  if (!result.valid) {
+    throw new Error("The built-in fixed delta must create a valid measurement recorder");
+  }
+
+  const initialSample = result.value.append(snapshot.step, snapshot.state);
+  if (!initialSample.valid) {
+    throw new Error("The initial Runtime snapshot must be recordable");
+  }
+
+  return result.value;
+}
+
 /** Interactive GLB/GLBB preview driven by the framework-independent Simulation Runtime. */
 export function KinematicsExperiment({ locale, messages }: KinematicsExperimentProps) {
   const [model, setModel] = useState<KinematicsParameterModel>("glb");
   const [runtime, setRuntime] = useState(() => createInitialRuntime("glb"));
+  const recorderRef = useRef<KinematicsMeasurementRecorder | null>(null);
+  if (recorderRef.current === null) {
+    recorderRef.current = createRecorderForSnapshot(runtime.getSnapshot());
+  }
+  const [measurementSeries, setMeasurementSeries] = useState<KinematicsMeasurementSeries>(() => {
+    const recorder = recorderRef.current;
+    if (recorder === null) throw new Error("The measurement recorder must be initialized");
+    return recorder.getSeries();
+  });
+  const [selectedMeasurementTimeS, setSelectedMeasurementTimeS] = useState<number | null>(null);
   const [runtimeError, setRuntimeError] = useState<string | null>(null);
 
   const handleSchedulerError = useCallback(() => {
     setRuntimeError(messages.runtimeErrorMessage);
   }, [messages.runtimeErrorMessage]);
 
-  useConstantAccelerationRuntimeScheduler(runtime, handleSchedulerError);
+  const handleRuntimeAdvance = useCallback(
+    (advancedSnapshots: readonly ConstantAccelerationRuntimeSnapshot[]) => {
+      const recorder = recorderRef.current;
+      if (recorder === null || advancedSnapshots.length === 0) return;
+
+      for (const advancedSnapshot of advancedSnapshots) {
+        const appendResult = recorder.append(advancedSnapshot.step, advancedSnapshot.state);
+        if (!appendResult.valid) {
+          runtime.pause();
+          setRuntimeError(messages.measurementRecorderErrorMessage);
+          return;
+        }
+      }
+
+      setMeasurementSeries(recorder.getSeries());
+    },
+    [runtime, messages.measurementRecorderErrorMessage],
+  );
+
+  useConstantAccelerationRuntimeScheduler(runtime, handleSchedulerError, handleRuntimeAdvance);
   const snapshot = useConstantAccelerationRuntimeSnapshot(runtime);
+
+  const graphData = useMemo(
+    () => createCartesianChartData(createKinematicsGraphData(measurementSeries)),
+    [measurementSeries],
+  );
+  const selectedMeasurementSample = useMemo<KinematicsMeasurementSample | null>(() => {
+    const samples = measurementSeries.samples;
+    if (samples.length === 0) return null;
+    if (selectedMeasurementTimeS === null) return samples[samples.length - 1] ?? null;
+    return (
+      samples.find((sample) => sample.timeS === selectedMeasurementTimeS) ??
+      samples[samples.length - 1] ??
+      null
+    );
+  }, [measurementSeries, selectedMeasurementTimeS]);
 
   const handleApply = useCallback(
     (parameters: GLBParameters | GLBBParameters) => {
@@ -139,6 +226,10 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
         return;
       }
 
+      const nextRecorder = createRecorderForSnapshot(result.value.getSnapshot());
+      recorderRef.current = nextRecorder;
+      setMeasurementSeries(nextRecorder.getSeries());
+      setSelectedMeasurementTimeS(null);
       setRuntime(result.value);
       setRuntimeError(null);
     },
@@ -147,9 +238,31 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
 
   function handleModelChange(nextModel: KinematicsParameterModel): void {
     if (nextModel === model) return;
-    setRuntime(createInitialRuntime(nextModel));
+    const nextRuntime = createInitialRuntime(nextModel);
+    const nextRecorder = createRecorderForSnapshot(nextRuntime.getSnapshot());
+    recorderRef.current = nextRecorder;
+    setMeasurementSeries(nextRecorder.getSeries());
+    setSelectedMeasurementTimeS(null);
+    setRuntime(nextRuntime);
     setModel(nextModel);
     setRuntimeError(null);
+  }
+
+  function handleReset(): void {
+    runtime.reset();
+    const recorder = recorderRef.current;
+    if (recorder === null) return;
+
+    recorder.reset();
+    const resetSnapshot = runtime.getSnapshot();
+    const appendResult = recorder.append(resetSnapshot.step, resetSnapshot.state);
+    if (!appendResult.valid) {
+      setRuntimeError(messages.measurementRecorderErrorMessage);
+      return;
+    }
+
+    setMeasurementSeries(recorder.getSeries());
+    setSelectedMeasurementTimeS(null);
   }
 
   const statusLabel = messages.statusLabels[snapshot.status];
@@ -297,7 +410,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
               data-testid="simulation-reset"
               disabled={snapshot.status === "idle" || snapshot.status === "disposed"}
               className="min-h-11 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-              onClick={() => runtime.reset()}
+              onClick={handleReset}
             >
               {messages.resetLabel}
             </button>
@@ -308,6 +421,28 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
               {runtimeError}
             </p>
           ) : null}
+        </div>
+      </div>
+
+      <div
+        className="grid gap-6 xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]"
+        data-testid="measurement-graph-section"
+      >
+        <KinematicsMeasurementPanel
+          sample={selectedMeasurementSample}
+          locale={locale}
+          messages={messages.measurementPanel}
+        />
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+          <CartesianKinematicsChart
+            data={graphData}
+            locale={locale}
+            title={messages.chart.title}
+            description={messages.chart.description}
+            emptyMessage={messages.chart.emptyMessage}
+            labels={messages.chart.labels}
+            onSelectedTimeChange={setSelectedMeasurementTimeS}
+          />
         </div>
       </div>
     </section>
