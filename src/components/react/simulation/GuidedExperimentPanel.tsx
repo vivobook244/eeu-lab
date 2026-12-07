@@ -108,7 +108,7 @@ export function GuidedExperimentPanel({
                 <label className="flex items-start gap-2 text-sm leading-5 text-slate-600">
                   <input
                     type="checkbox"
-                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 focus:ring-blue-600"
+                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-blue-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
                     data-testid={`complete-guided-scenario-${scenario.id}`}
                     checked={isCompleted}
                     disabled={!isActive && !isCompleted}

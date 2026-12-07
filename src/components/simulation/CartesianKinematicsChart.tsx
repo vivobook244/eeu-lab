@@ -215,7 +215,8 @@ export function CartesianKinematicsChart({
       onKeyDown={handleKeyDown}
     >
       <p id={keyboardInstructionsId} className="sr-only">
-        {description} Use the left and right arrow keys to inspect samples, Home and End to jump to the first and last sample, and Escape to clear the selection.
+        {description} Use the left and right arrow keys to inspect samples, Home and End to jump to
+        the first and last sample, and Escape to clear the selection.
       </p>
       <SvgSimulationViewport
         widthPx={widthPx}

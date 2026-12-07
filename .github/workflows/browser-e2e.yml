@@ -25,11 +25,6 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Diagnose accessibility component formatting
-        run: |
-          npx prettier --write src/components/react/simulation/GuidedExperimentPanel.tsx src/components/simulation/CartesianKinematicsChart.tsx
-          git diff -- src/components/react/simulation/GuidedExperimentPanel.tsx src/components/simulation/CartesianKinematicsChart.tsx
-
       - name: Build production site
         run: npm run build
 
