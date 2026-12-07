@@ -1,6 +1,6 @@
 # Linear Motion Experiment Preview
 
-**Status:** Phase 7.7 measurement and graph integration in progress  
+**Status:** Phase 7.7 measurement and graph integration verified; Phase 7.8 next  
 **Phase:** 7.6 — Integrate visualization and Runtime  
 **Last reviewed:** 2026-12-07
 
@@ -14,7 +14,7 @@ Provide the first learner-accessible GLB/GLBB experiment preview. The route is l
 - English: `/en/labs/linear-motion/`
 - The homepage and laboratory directory link to the preview.
 - The preview uses the shared Astro layout and site frame.
-- The preview label explicitly communicates that historical measurements, graphs, and learning content are still being completed.
+- The preview remains explicitly labeled as an experiment preview; full lesson content and scientific review are still pending.
 
 ## State and Runtime ownership
 
@@ -45,4 +45,4 @@ Provide the first learner-accessible GLB/GLBB experiment preview. The route is l
 - A frame that advances multiple fixed steps must record every step in order; no intermediate sample may be dropped.
 - Recorder provenance/timebase failures pause the simulation and surface an explicit error rather than displaying inconsistent data.
 
-Historical measurement recording and synchronized graphs are being integrated in Phase 7.7. Formula explanations and guided experiments remain later phases.
+Historical measurement recording and synchronized graphs are implemented and verified in Phase 7.7. Formula explanations begin in Phase 7.8; guided experiments remain Phase 7.9.
