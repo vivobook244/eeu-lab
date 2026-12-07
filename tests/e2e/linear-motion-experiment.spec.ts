@@ -94,6 +94,8 @@ test("guided scenarios load model presets and allow learner-owned observation ch
   await expect(completed).toBeEnabled();
   await completed.check();
   await expect(completed).toBeChecked();
+  await guided.getByTestId("load-guided-scenario-glb-negative-velocity").click();
+  await expect(completed).not.toBeChecked();
 
   await page.getByTestId("model-glbb").click();
   await guided.getByTestId("load-guided-scenario-glbb-slow-reverse").click();
@@ -104,6 +106,25 @@ test("guided scenarios load model presets and allow learner-owned observation ch
   await expect(page.getByTestId("simulation-acceleration")).toHaveAttribute("data-value", "-1");
   await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
   await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "0");
+});
+
+test("English guided challenge controls are keyboard accessible", async ({ page }) => {
+  await page.goto("/en/labs/linear-motion/");
+
+  const guided = page.getByTestId("guided-experiment-panel");
+  const loadButton = guided.getByTestId("load-guided-scenario-glb-constant-positive");
+  await expect(loadButton).toHaveAccessibleName("Use this setup");
+  await loadButton.focus();
+  await expect(loadButton).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  await expect(page.locator('input[name="initialVelocityMPerS"]')).toHaveValue("2");
+  const completed = guided.getByTestId("complete-guided-scenario-glb-constant-positive");
+  await expect(completed).toHaveAccessibleName("I have observed the result");
+  await completed.focus();
+  await page.keyboard.press("Space");
+  await expect(completed).toBeChecked();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
 });
 
 test("mobile experiment preview has no horizontal overflow", async ({ page }) => {

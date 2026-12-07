@@ -303,6 +303,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
     );
     setParameterPanelVersion((version) => version + 1);
     setActiveGuidedScenarioId(scenario.id);
+    setCompletedGuidedScenarioIds((current) => current.filter((id) => id !== scenario.id));
     setRuntimeError(null);
   }
 
