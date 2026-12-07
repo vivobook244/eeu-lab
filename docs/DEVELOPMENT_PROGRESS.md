@@ -4844,7 +4844,6 @@ These items are not claimed as complete by automated tests.
 
 Inspect the deployed Indonesian and English controls, confirm the stop behavior visually, and continue the remaining Phase 7.10 release gates.
 
-
 ### 2026-12-07 — Phase 7.10 manual QA checklist prepared
 
 **Phase:** 7 — First Simulation: Linear Motion  
