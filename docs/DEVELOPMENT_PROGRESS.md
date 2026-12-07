@@ -4455,4 +4455,3 @@ Phase 7.5 acceptance criteria are satisfied. The GLB/GLBB parameter panel and it
 **Next**
 
 Proceed to Phase 7.6 — integrate visualization and Runtime. Start with a source-level audit of the existing Runtime, React adapter, SVG visualization, parameter panel, and localized simulation routes before making integration changes.
-
