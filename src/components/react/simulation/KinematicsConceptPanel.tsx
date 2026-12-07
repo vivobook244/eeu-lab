@@ -76,7 +76,7 @@ export function KinematicsConceptPanel({
                   <dd className="min-w-0">
                     <code
                       aria-label={equation.accessibleExpression}
-                      className="break-words text-sm font-semibold text-slate-950"
+                      className="text-sm font-semibold break-words text-slate-950"
                     >
                       {equation.expression}
                     </code>
