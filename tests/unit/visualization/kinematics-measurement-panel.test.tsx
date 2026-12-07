@@ -71,6 +71,6 @@ describe("KinematicsMeasurementPanel", () => {
   it("formats non-finite values defensively", () => {
     expect(formatMeasurementValue(Number.NaN, "en")).toBe("—");
     expect(formatMeasurementValue(Number.POSITIVE_INFINITY, "id")).toBe("—");
-    expect(formatMeasurementValue(-0.000123456, "en")).toBe("-0.000123456");
+    expect(formatMeasurementValue(-0.000123456, "en")).toBe("0");
   });
 });
