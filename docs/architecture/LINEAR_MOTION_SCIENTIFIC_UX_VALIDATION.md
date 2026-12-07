@@ -10,14 +10,12 @@ Verify that the linear-motion preview teaches the intended one-dimensional GLB/G
 
 ## Analytical scenario reference matrix
 
-| Scenario | Reference time | Expected position | Expected velocity | Expected acceleration |
-| --- | --- | --- | --- | --- |
-| GLB positive velocity | 3 s | 6 m | 2 m/s | 0 m/s² |
-| GLB negative velocity | 2 s | 1 m | -2 m/s | 0 m/s² |
-| GLBB positive acceleration | 3 s | 4.5 m | 3 m/s | 1 m/s² |
-| GLBB slow/reverse | 4 s | 8 m | 0 m/s | -1 m/s² |
-| GLBB after reversal | 5 s | 7.5 m | -1 m/s | -1 m/s² |
-| GLBB negative speed increase | 2 s | -6 m | -4 m/s | -1 m/s² |
+- **GLB positive velocity at 3 s:** position 6 m, velocity 2 m/s, acceleration 0 m/s².
+- **GLB negative velocity at 2 s:** position 1 m, velocity -2 m/s, acceleration 0 m/s².
+- **GLBB positive acceleration at 3 s:** position 4.5 m, velocity 3 m/s, acceleration 1 m/s².
+- **GLBB slow/reverse at 4 s:** position 8 m, velocity 0 m/s, acceleration -1 m/s².
+- **GLBB after reversal at 5 s:** position 7.5 m, velocity -1 m/s, acceleration -1 m/s².
+- **GLBB negative speed increase at 2 s:** position -6 m, velocity -4 m/s, acceleration -1 m/s².
 
 The expected states are derived directly from the verified constant-acceleration equations and the scenario presets. The zero-velocity point at 4 s in the slow/reverse scenario is a turning point; acceleration remains negative on both sides of that point.
 
