@@ -25,6 +25,11 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Diagnose concept panel formatting
+        run: |
+          npx prettier --write src/components/react/simulation/KinematicsConceptPanel.tsx tests/unit/visualization/kinematics-concept-panel.test.tsx
+          git diff -- src/components/react/simulation/KinematicsConceptPanel.tsx tests/unit/visualization/kinematics-concept-panel.test.tsx
+
       - name: Build production site
         run: npm run build
 
