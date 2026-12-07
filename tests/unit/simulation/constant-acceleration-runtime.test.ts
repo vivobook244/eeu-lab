@@ -356,9 +356,7 @@ describe("createConstantAccelerationRuntimeController", () => {
   });
 
   it("rejects a non-positive configured travel-distance limit", () => {
-    expect(
-      createConstantAccelerationRuntimeController(defaultParameters, 1 / 60, 8, 0),
-    ).toEqual({
+    expect(createConstantAccelerationRuntimeController(defaultParameters, 1 / 60, 8, 0)).toEqual({
       valid: false,
       issues: [
         {

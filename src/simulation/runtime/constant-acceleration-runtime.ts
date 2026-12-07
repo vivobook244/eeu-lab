@@ -332,8 +332,7 @@ function calculateStepTravelDistance(
       previous.velocityMPerS * turningTimeS +
       0.5 * acceleration * turningTimeS * turningTimeS;
     return (
-      Math.abs(turningPositionM - previous.positionM) +
-      Math.abs(next.positionM - turningPositionM)
+      Math.abs(turningPositionM - previous.positionM) + Math.abs(next.positionM - turningPositionM)
     );
   }
 
