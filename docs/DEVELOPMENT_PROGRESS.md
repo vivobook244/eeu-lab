@@ -4457,6 +4457,7 @@ Phase 7.5 acceptance criteria are satisfied. The GLB/GLBB parameter panel and it
 **Next**
 
 Proceed to Phase 7.6 — integrate visualization and Runtime. Start with a source-level audit of the existing Runtime, React adapter, SVG visualization, parameter panel, and localized simulation routes before making integration changes.
+
 ### 2026-12-07 — Phase 7.6 GLB/GLBB visualization and Runtime integration verified
 
 **Phase:** 7 — First Simulation: Linear Motion  
@@ -4506,4 +4507,3 @@ Phase 7.6 acceptance criteria are satisfied. A learner can open the bilingual GL
 **Next**
 
 Proceed to Phase 7.7 — integrate the measurement recorder and synchronized graphs from authoritative Runtime samples. Do not calculate a separate physics timeline in React or derive graph samples from wall-clock time.
-
