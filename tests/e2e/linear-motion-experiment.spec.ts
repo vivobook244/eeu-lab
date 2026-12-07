@@ -74,7 +74,9 @@ test("concept panel switches between the GLB and GLBB equations", async ({ page 
   await expect(concepts).toContainText("Percepatan negatif tidak selalu berarti benda melambat.");
 });
 
-test("guided scenarios load model presets and allow learner-owned observation checks", async ({ page }) => {
+test("guided scenarios load model presets and allow learner-owned observation checks", async ({
+  page,
+}) => {
   await page.goto("/id/labs/gerak-lurus/");
 
   const guided = page.getByTestId("guided-experiment-panel");
@@ -93,6 +95,7 @@ test("guided scenarios load model presets and allow learner-owned observation ch
   await completed.check();
   await expect(completed).toBeChecked();
 
+  await page.getByTestId("model-glbb").click();
   await guided.getByTestId("load-guided-scenario-glbb-slow-reverse").click();
   await expect(guided).toContainText("Melambat lalu berbalik arah");
   await expect(page.locator('input[name="initialVelocityMPerS"]')).toHaveValue("4");

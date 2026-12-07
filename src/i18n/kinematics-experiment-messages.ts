@@ -44,7 +44,8 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
       scenarios: {
         "glb-constant-positive": {
           title: "Kecepatan tetap ke arah positif",
-          objective: "Amati bagaimana posisi berubah ketika benda bergerak dengan kecepatan konstan.",
+          objective:
+            "Amati bagaimana posisi berubah ketika benda bergerak dengan kecepatan konstan.",
           steps: [
             "Gunakan posisi awal 0 m dan kecepatan 2 m/s.",
             "Mulai simulasi dan biarkan benda bergerak beberapa saat.",
@@ -291,7 +292,8 @@ export const kinematicsExperimentMessages: Record<Locale, KinematicsExperimentMe
         },
         "glbb-positive-acceleration": {
           title: "Positive acceleration from rest",
-          objective: "Observe velocity increasing when acceleration points along the positive axis.",
+          objective:
+            "Observe velocity increasing when acceleration points along the positive axis.",
           steps: [
             "Use an initial position of 0 m, an initial velocity of 0 m/s, and an acceleration of 1 m/s².",
             "Start the simulation and observe the particle's direction and motion.",

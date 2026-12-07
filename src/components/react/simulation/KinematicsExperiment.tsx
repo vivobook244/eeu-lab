@@ -32,10 +32,7 @@ import {
   type CartesianKinematicsChartLabels,
 } from "../../simulation/CartesianKinematicsChart";
 import { formatMeasurementValue } from "./format-measurement-value";
-import {
-  GuidedExperimentPanel,
-  type GuidedExperimentPanelMessages,
-} from "./GuidedExperimentPanel";
+import { GuidedExperimentPanel, type GuidedExperimentPanelMessages } from "./GuidedExperimentPanel";
 import {
   type GuidedKinematicsScenario,
   type GuidedKinematicsScenarioId,
@@ -272,7 +269,6 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
     setActiveGuidedScenarioId(null);
     setRuntimeError(null);
   }
-
 
   function handleLoadGuidedScenario(scenario: GuidedKinematicsScenario): void {
     const parameters =

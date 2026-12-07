@@ -22,7 +22,19 @@ describe("guided kinematics scenarios", () => {
       expect(Number.isFinite(scenario.parameters.initialVelocityMPerS)).toBe(true);
       expect(Number.isFinite(scenario.parameters.accelerationMPerS2)).toBe(true);
     }
-    expect(glbbScenarios.some((scenario) => scenario.parameters.initialVelocityMPerS > 0 && scenario.parameters.accelerationMPerS2 < 0)).toBe(true);
-    expect(glbbScenarios.some((scenario) => scenario.parameters.initialVelocityMPerS < 0 && scenario.parameters.accelerationMPerS2 < 0)).toBe(true);
+    expect(
+      glbbScenarios.some(
+        (scenario) =>
+          scenario.parameters.initialVelocityMPerS > 0 &&
+          scenario.parameters.accelerationMPerS2 < 0,
+      ),
+    ).toBe(true);
+    expect(
+      glbbScenarios.some(
+        (scenario) =>
+          scenario.parameters.initialVelocityMPerS < 0 &&
+          scenario.parameters.accelerationMPerS2 < 0,
+      ),
+    ).toBe(true);
   });
 });

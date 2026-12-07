@@ -16,9 +16,7 @@ export type GuidedKinematicsScenario =
     }
   | {
       readonly id:
-        | "glbb-positive-acceleration"
-        | "glbb-slow-reverse"
-        | "glbb-negative-speed-increase";
+        "glbb-positive-acceleration" | "glbb-slow-reverse" | "glbb-negative-speed-increase";
       readonly model: "glbb";
       readonly parameters: GLBBParameters;
     };

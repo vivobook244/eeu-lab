@@ -23,7 +23,9 @@ export interface GuidedExperimentPanelMessages {
   readonly loadedScenarioLabel: string;
   readonly completeObservationLabel: string;
   readonly completedObservationLabel: string;
-  readonly scenarios: Readonly<Record<GuidedKinematicsScenarioId, GuidedExperimentScenarioMessages>>;
+  readonly scenarios: Readonly<
+    Record<GuidedKinematicsScenarioId, GuidedExperimentScenarioMessages>
+  >;
 }
 
 export interface GuidedExperimentPanelProps {
@@ -88,7 +90,9 @@ export function GuidedExperimentPanel({
               </div>
 
               <div className="rounded-lg bg-slate-50 p-3">
-                <h4 className="text-sm font-semibold text-slate-800">{messages.observationLabel}</h4>
+                <h4 className="text-sm font-semibold text-slate-800">
+                  {messages.observationLabel}
+                </h4>
                 <p className="mt-1 text-sm leading-6 text-slate-600">{copy.observationPrompt}</p>
               </div>
 

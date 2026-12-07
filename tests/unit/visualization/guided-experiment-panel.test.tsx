@@ -20,7 +20,9 @@ describe("GuidedExperimentPanel", () => {
     expect(markup).toContain("Bergerak ke arah negatif");
     expect(markup).not.toContain("Percepatan positif dari keadaan diam");
     expect(markup).toContain('data-testid="complete-guided-scenario-glb-constant-positive"');
-    expect(markup).not.toContain('data-testid="complete-guided-scenario-glb-constant-positive" disabled=""');
+    expect(markup).not.toContain(
+      'data-testid="complete-guided-scenario-glb-constant-positive" disabled=""',
+    );
   });
 
   it("shows GLBB scenarios and keeps inactive completion checks disabled", () => {
@@ -38,6 +40,8 @@ describe("GuidedExperimentPanel", () => {
     expect(markup).toContain("Positive acceleration from rest");
     expect(markup).toContain("Slowing down and then reversing direction");
     expect(markup).toContain("Increasing speed in the negative direction");
-    expect(markup).toContain('data-testid="complete-guided-scenario-glbb-slow-reverse" disabled=""');
+    expect(markup).toContain(
+      'data-testid="complete-guided-scenario-glbb-slow-reverse" disabled=""',
+    );
   });
 });

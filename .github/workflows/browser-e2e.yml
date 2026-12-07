@@ -25,11 +25,6 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Diagnose guided challenge formatting
-        run: |
-          npx prettier --write src/components/react/simulation/guided-kinematics-scenarios.ts src/components/react/simulation/GuidedExperimentPanel.tsx src/components/react/simulation/KinematicsExperiment.tsx src/i18n/kinematics-experiment-messages.ts tests/e2e/linear-motion-experiment.spec.ts tests/unit/visualization/guided-experiment-panel.test.tsx tests/unit/visualization/guided-kinematics-scenarios.test.ts
-          git diff -- src/components/react/simulation/guided-kinematics-scenarios.ts src/components/react/simulation/GuidedExperimentPanel.tsx src/components/react/simulation/KinematicsExperiment.tsx src/i18n/kinematics-experiment-messages.ts tests/e2e/linear-motion-experiment.spec.ts tests/unit/visualization/guided-experiment-panel.test.tsx tests/unit/visualization/guided-kinematics-scenarios.test.ts
-
       - name: Build production site
         run: npm run build
 
