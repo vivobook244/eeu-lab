@@ -163,10 +163,24 @@ test("records fixed-step measurements and syncs graph selection", async ({ page 
   await expect(chart.locator('[data-quantity="velocity"]')).toBeVisible();
   await expect(chart.locator('[data-quantity="acceleration"]')).toBeVisible();
 
+  await expect(chart).toHaveAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight Home End Escape");
+  await expect(chart).toHaveAttribute("aria-describedby", /.+/);
+  await expect(chart).toHaveClass(/focus-visible:ring-2/);
   await chart.focus();
+  await expect(chart).toBeFocused();
   await page.keyboard.press("Home");
   await expect(step).toHaveAttribute("data-value", "0");
   await expect(measurementTime).toHaveAttribute("data-value", "0");
+
+  await page.keyboard.press("ArrowRight");
+  await expect(step).toHaveAttribute("data-value", "1");
+  await expect(measurementTime).not.toHaveAttribute("data-value", "0");
+  await expect(chart.locator('[role="status"]')).toContainText("Posisi");
+
+  await page.keyboard.press("End");
+  await expect(measurementTime).toHaveAttribute("data-value", String(currentTime));
+  await page.keyboard.press("Escape");
+  await expect(measurementTime).toHaveAttribute("data-value", String(currentTime));
 
   await page.getByTestId("simulation-reset").click();
   await expect(step).toHaveAttribute("data-value", "0");
