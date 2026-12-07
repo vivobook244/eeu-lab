@@ -4,7 +4,8 @@ test("Indonesian GLB preview runs, pauses, and resets the simulation", async ({ 
   await page.goto("/id/labs/gerak-lurus/");
 
   await expect(page).toHaveTitle("Pratinjau Laboratorium Gerak Lurus — EEU LAB");
-  await expect(page.getByRole("heading", { level: 1, name: "Eksperimen Gerak Lurus" })).toBeVisible();
+  const title = page.getByRole("heading", { level: 1, name: "Eksperimen Gerak Lurus" });
+  await expect(title).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
   await expect(page.getByTestId("simulation-status")).toHaveText("Siap");
   await expect(page.getByLabel("Kecepatan awal (m/s)")).toHaveValue("2");
@@ -50,7 +51,8 @@ test("English preview exposes localized controls and the GLBB model", async ({ p
   await page.goto("/en/labs/linear-motion/");
 
   await expect(page).toHaveTitle("Linear Motion Laboratory Preview — EEU LAB");
-  await expect(page.getByRole("heading", { level: 1, name: "Linear Motion Experiment" })).toBeVisible();
+  const title = page.getByRole("heading", { level: 1, name: "Linear Motion Experiment" });
+  await expect(title).toBeVisible();
   await expect(page.getByRole("button", { name: "Start simulation" })).toBeVisible();
   await page.getByTestId("model-glbb").click();
   await expect(page.getByLabel("Acceleration (m/s²)")).toHaveValue("1");
