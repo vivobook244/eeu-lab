@@ -16,11 +16,10 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Phase 7.10 — Scientific and UX validation: IN PROGRESS; deployed visual review, actual assistive-technology review, and subject-matter sign-off remain outstanding
 - Overall project status: IN PROGRESS
 - Latest checkpoint commit: `464686813619462cb1a089058631c5aa47bebf1d` — keyboard accessibility checkpoint documentation
-- Latest implementation commit before optional distance-boundary follow-up:
-  `3bdf8df07590f3bc05d56f03676bd0cb3e573f8a`
-- Latest full quality-gate run before optional distance-boundary follow-up: `47773299391` — SUCCESS;
-  Astro diagnostics, ESLint, Prettier, 171/171 Vitest tests, production build, and 64/64
-  desktop/mobile Playwright tests passed.
+- Latest implementation commit: `315793776407e62f8bf1bf94cdd48a8bae750675` — optional travel-distance boundary and final formatting.
+- Latest full quality-gate run: `47780475939` (run 507) — SUCCESS; Astro diagnostics, ESLint, Prettier,
+  174/174 Vitest tests, production build, and 66/66 desktop/mobile Playwright tests passed.
+- Vercel commit status for the latest implementation: SUCCESS.
 - Latest checkpoint commit workflow: `47767589000` — SUCCESS; production build and Playwright
   smoke-test job passed. Vercel commit status: SUCCESS.
 - Next planned work: Complete manual desktop/mobile inspection, actual screen-reader/equation review,
@@ -4816,7 +4815,7 @@ These items are not claimed as complete by automated tests.
 
 **Phase:** 7 — First Simulation: Linear Motion  
 **Subphase:** 7.10 — Scientific behavior and user-experience validation follow-up  
-**Status:** IMPLEMENTED — automated validation pending
+**Status:** IMPLEMENTED — automated validation passed; Phase 7.10 manual review remains pending
 
 **Work completed**
 
@@ -4831,9 +4830,16 @@ These items are not claimed as complete by automated tests.
 
 **Validation**
 
-- Pending GitHub Actions quality gate and Vercel deployment status for the implementation commit.
+- GitHub Actions Browser E2E workflow [47780475939](https://github.com/vivobook244/eeu-lab/actions/runs/47780475939): SUCCESS for commit `315793776407e62f8bf1bf94cdd48a8bae750675`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 107 files.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 36 test files, 174/174 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 66/66 passed.
+- Vercel commit status: SUCCESS.
+- The temporary formatting-diagnostic workflow change was reverted before this final standard-workflow validation.
 - Phase 7.10 manual visual, assistive-technology, and subject-matter review gates remain outstanding.
 
 **Next**
 
-Review the CI result. If green, inspect the deployed Indonesian and English controls and confirm the stop behavior visually before proceeding with the remaining Phase 7.10 release gates.
+Inspect the deployed Indonesian and English controls, confirm the stop behavior visually, and continue the remaining Phase 7.10 release gates.
