@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { createConstantAccelerationRuntimeController } from "../../../src/simulation/runtime/constant-acceleration-runtime";
+import {
+  createConstantAccelerationRuntimeController,
+} from "../../../src/simulation/runtime/constant-acceleration-runtime";
 
 const defaultParameters = {
   initialPositionM: -2,
@@ -137,7 +139,9 @@ describe("createConstantAccelerationRuntimeController", () => {
     ]);
     expect(result.snapshot).toBe(result.advancedSnapshots[2]);
     expect(Object.isFrozen(result.advancedSnapshots)).toBe(true);
-    expect(result.advancedSnapshots.every((snapshot) => Object.isFrozen(snapshot.state))).toBe(true);
+    expect(
+      result.advancedSnapshots.every((snapshot) => Object.isFrozen(snapshot.state)),
+    ).toBe(true);
   });
 
   it("caps work per frame and processes retained backlog on later frames", () => {
