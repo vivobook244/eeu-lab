@@ -102,4 +102,3 @@ test("records fixed-step measurements and syncs graph selection", async ({ page 
   await expect(step).toHaveAttribute("data-value", "0");
   await expect(page.getByTestId("measurement-position")).toHaveAttribute("data-value", "0");
 });
-
