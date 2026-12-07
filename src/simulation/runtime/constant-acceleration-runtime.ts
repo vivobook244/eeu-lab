@@ -19,7 +19,7 @@ import type {
   FixedStepLoopState,
 } from "./fixed-step-loop";
 
-export type SimulationLifecycleStatus = "idle" | "running" | "paused" | "disposed";
+export type SimulationLifecycleStatus = "idle" | "running" | "paused" | "completed" | "disposed";
 
 export interface ConstantAccelerationRuntimeSnapshot {
   readonly status: SimulationLifecycleStatus;
@@ -76,6 +76,13 @@ export type ConstantAccelerationRuntimeCreationIssue =
   | {
       readonly source: "fixed-step-loop";
       readonly issue: FixedStepLoopIssue;
+    }
+  | {
+      readonly source: "distance-limit";
+      readonly issue: {
+        readonly field: "maxTravelDistanceM";
+        readonly code: "not-number" | "not-finite" | "not-positive";
+      };
     };
 
 export type ConstantAccelerationRuntimeCreationResult =
@@ -107,6 +114,8 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
   private readonly initialSnapshot: ConstantAccelerationRuntimeSnapshot;
   private readonly parameters: ConstantAccelerationParameters;
   private readonly loopConfiguration: FixedStepLoopConfiguration;
+  private readonly maxTravelDistanceM: number | null;
+  private travelledDistanceM = 0;
   private loopState: FixedStepLoopState = INITIAL_FIXED_STEP_LOOP_STATE;
   private snapshot: ConstantAccelerationRuntimeSnapshot;
 
@@ -115,9 +124,11 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
     step: FixedStepSnapshot,
     state: ConstantAccelerationState,
     loopConfiguration: FixedStepLoopConfiguration,
+    maxTravelDistanceM: number | null,
   ) {
     this.parameters = Object.freeze({ ...parameters });
     this.loopConfiguration = Object.freeze({ ...loopConfiguration });
+    this.maxTravelDistanceM = maxTravelDistanceM;
     this.initialSnapshot = createSnapshot("idle", step, state);
     this.snapshot = this.initialSnapshot;
   }
@@ -194,6 +205,8 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
     }
 
     let nextSnapshot = this.snapshot;
+    let nextTravelledDistanceM = this.travelledDistanceM;
+    let distanceLimitReached = false;
     const advancedSnapshots: ConstantAccelerationRuntimeSnapshot[] = [];
 
     for (let offset = 1; offset <= advance.value.stepsToRun; offset += 1) {
@@ -227,17 +240,38 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
         };
       }
 
-      nextSnapshot = createSnapshot("running", stepValidation.value, solverResult.value);
+      if (this.maxTravelDistanceM !== null) {
+        nextTravelledDistanceM += calculateStepTravelDistance(
+          nextSnapshot.state,
+          solverResult.value,
+          this.loopConfiguration.fixedDeltaTimeS,
+        );
+        const toleranceM =
+          Number.EPSILON * Math.max(1, this.maxTravelDistanceM, nextTravelledDistanceM) * 8;
+        distanceLimitReached =
+          nextTravelledDistanceM + toleranceM >= this.maxTravelDistanceM;
+      }
+
+      nextSnapshot = createSnapshot(
+        distanceLimitReached ? "completed" : "running",
+        stepValidation.value,
+        solverResult.value,
+      );
       advancedSnapshots.push(nextSnapshot);
+
+      if (distanceLimitReached) break;
     }
 
-    this.loopState = advance.value.state;
+    this.travelledDistanceM = nextTravelledDistanceM;
+    this.loopState = distanceLimitReached
+      ? { stepIndex: nextSnapshot.step.stepIndex, accumulatorS: 0 }
+      : advance.value.state;
     this.snapshot = nextSnapshot;
     this.notify();
 
     return {
       valid: true,
-      stepsAdvanced: advance.value.stepsToRun,
+      stepsAdvanced: advancedSnapshots.length,
       snapshot: this.snapshot,
       advancedSnapshots: Object.freeze(advancedSnapshots),
     };
@@ -249,6 +283,7 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
     }
 
     this.loopState = INITIAL_FIXED_STEP_LOOP_STATE;
+    this.travelledDistanceM = 0;
     this.snapshot = this.initialSnapshot;
     this.notify();
   };
@@ -280,6 +315,33 @@ class ConstantAccelerationRuntimeControllerImpl implements ConstantAccelerationR
 }
 
 /**
+ * Returns the path length travelled during one constant-acceleration fixed step.
+ * If velocity changes sign inside the step, the turning point is included so
+ * reversal distance is not lost by comparing only the two endpoint positions.
+ */
+function calculateStepTravelDistance(
+  previous: ConstantAccelerationState,
+  next: ConstantAccelerationState,
+  deltaTimeS: number,
+): number {
+  const acceleration = previous.accelerationMPerS2;
+  const turningTimeS = acceleration === 0 ? null : -previous.velocityMPerS / acceleration;
+
+  if (turningTimeS !== null && turningTimeS > 0 && turningTimeS < deltaTimeS) {
+    const turningPositionM =
+      previous.positionM +
+      previous.velocityMPerS * turningTimeS +
+      0.5 * acceleration * turningTimeS * turningTimeS;
+    return (
+      Math.abs(turningPositionM - previous.positionM) +
+      Math.abs(next.positionM - turningPositionM)
+    );
+  }
+
+  return Math.abs(next.positionM - previous.positionM);
+}
+
+/**
  * Creates the initial Runtime controller after validating untrusted parameters
  * and the explicitly supplied fixed simulation delta.
  *
@@ -290,6 +352,7 @@ export function createConstantAccelerationRuntimeController(
   parameters: unknown,
   fixedDeltaTimeS: unknown,
   maxCatchUpSteps: unknown = DEFAULT_MAX_CATCH_UP_STEPS,
+  maxTravelDistanceM: unknown = null,
 ): ConstantAccelerationRuntimeCreationResult {
   const inputValidation = validateConstantAccelerationInput({
     parameters,
@@ -297,6 +360,25 @@ export function createConstantAccelerationRuntimeController(
   });
   const stepValidation = createFixedStepSnapshot(0, fixedDeltaTimeS);
   const issues: ConstantAccelerationRuntimeCreationIssue[] = [];
+
+  if (maxTravelDistanceM !== null) {
+    if (typeof maxTravelDistanceM !== "number") {
+      issues.push({
+        source: "distance-limit",
+        issue: { field: "maxTravelDistanceM", code: "not-number" },
+      });
+    } else if (!Number.isFinite(maxTravelDistanceM)) {
+      issues.push({
+        source: "distance-limit",
+        issue: { field: "maxTravelDistanceM", code: "not-finite" },
+      });
+    } else if (maxTravelDistanceM <= 0) {
+      issues.push({
+        source: "distance-limit",
+        issue: { field: "maxTravelDistanceM", code: "not-positive" },
+      });
+    }
+  }
 
   if (!inputValidation.valid) {
     issues.push(
@@ -346,7 +428,15 @@ export function createConstantAccelerationRuntimeController(
     }
   }
 
-  if (!inputValidation.valid || !stepValidation.valid || !loopConfiguration) {
+  if (
+    !inputValidation.valid ||
+    !stepValidation.valid ||
+    !loopConfiguration ||
+    (maxTravelDistanceM !== null &&
+      (typeof maxTravelDistanceM !== "number" ||
+        !Number.isFinite(maxTravelDistanceM) ||
+        maxTravelDistanceM <= 0))
+  ) {
     return { valid: false, issues };
   }
 
@@ -369,6 +459,7 @@ export function createConstantAccelerationRuntimeController(
       stepValidation.value,
       initialState.value,
       loopConfiguration,
+      maxTravelDistanceM as number | null,
     ),
   };
 }

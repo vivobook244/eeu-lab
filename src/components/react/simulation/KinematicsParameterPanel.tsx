@@ -16,6 +16,11 @@ export interface KinematicsParameterPanelMessages {
   readonly initialPositionLabel: string;
   readonly initialVelocityLabel: string;
   readonly accelerationLabel: string;
+  readonly distanceLimitSectionLabel: string;
+  readonly distanceLimitEnabledLabel: string;
+  readonly distanceLimitLabel: string;
+  readonly distanceLimitHelpText: string;
+  readonly invalidDistanceLimitMessage: string;
   readonly applyButtonLabel: string;
   readonly restoreDefaultsButtonLabel: string;
   readonly invalidPositionMessage: string;
@@ -28,7 +33,10 @@ export interface KinematicsParameterPanelMessages {
 export interface KinematicsParameterPanelProps {
   readonly model: KinematicsParameterModel;
   readonly messages: KinematicsParameterPanelMessages;
-  readonly onApply: (parameters: GLBParameters | GLBBParameters) => void;
+  readonly onApply: (
+    parameters: GLBParameters | GLBBParameters,
+    maxTravelDistanceM: number | null,
+  ) => void;
   readonly defaultDraft?: KinematicsParameterDraft;
 }
 
@@ -50,6 +58,8 @@ export function KinematicsParameterPanel({
   const [errorField, setErrorField] = useState<KinematicsParameterField | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState("");
+  const [distanceLimitEnabled, setDistanceLimitEnabled] = useState(false);
+  const [distanceLimitDraft, setDistanceLimitDraft] = useState("10");
 
   const positionId = `${id}-position`;
   const velocityId = `${id}-velocity`;
@@ -84,7 +94,19 @@ export function KinematicsParameterPanel({
       return;
     }
 
-    onApply(validation.parameters);
+    let maxTravelDistanceM: number | null = null;
+    if (distanceLimitEnabled) {
+      const parsedDistance = distanceLimitDraft.trim() === "" ? Number.NaN : Number(distanceLimitDraft);
+      if (!Number.isFinite(parsedDistance) || parsedDistance <= 0) {
+        setErrorField(null);
+        setErrorMessage(messages.invalidDistanceLimitMessage);
+        setStatusMessage("");
+        return;
+      }
+      maxTravelDistanceM = parsedDistance;
+    }
+
+    onApply(validation.parameters, maxTravelDistanceM);
     setErrorField(null);
     setErrorMessage(null);
     setStatusMessage(messages.appliedMessage);
@@ -92,6 +114,8 @@ export function KinematicsParameterPanel({
 
   function restoreDefaults(): void {
     setDraft({ ...defaultDraft });
+    setDistanceLimitEnabled(false);
+    setDistanceLimitDraft("10");
     setErrorField(null);
     setErrorMessage(null);
     setStatusMessage("");
@@ -168,6 +192,55 @@ export function KinematicsParameterPanel({
             </div>
           ) : null}
         </div>
+
+        <fieldset className="grid gap-3 border-t border-slate-100 pt-4">
+          <legend className="text-sm font-semibold text-slate-800">
+            {messages.distanceLimitSectionLabel}
+          </legend>
+          <label
+            htmlFor={`${id}-distance-limit-enabled`}
+            className="flex min-h-10 items-center gap-3 text-sm text-slate-700"
+          >
+            <input
+              id={`${id}-distance-limit-enabled`}
+              type="checkbox"
+              name="distanceLimitEnabled"
+              checked={distanceLimitEnabled}
+              className="size-4 rounded border-slate-300 text-blue-700 focus-visible:ring-2 focus-visible:ring-blue-200"
+              onChange={(event) => {
+                setDistanceLimitEnabled(event.currentTarget.checked);
+                setErrorMessage(null);
+                setStatusMessage("");
+              }}
+            />
+            {messages.distanceLimitEnabledLabel}
+          </label>
+          {distanceLimitEnabled ? (
+            <div className="grid gap-2 sm:max-w-xs">
+              <label htmlFor={`${id}-distance-limit`} className="text-sm font-semibold text-slate-700">
+                {messages.distanceLimitLabel} (m)
+              </label>
+              <input
+                id={`${id}-distance-limit`}
+                name="maxTravelDistanceM"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                step="any"
+                required
+                value={distanceLimitDraft}
+                aria-invalid={errorMessage === messages.invalidDistanceLimitMessage}
+                className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 transition outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-100"
+                onChange={(event) => {
+                  setDistanceLimitDraft(event.currentTarget.value);
+                  setErrorMessage(null);
+                  setStatusMessage("");
+                }}
+              />
+              <p className="text-xs leading-5 text-slate-500">{messages.distanceLimitHelpText}</p>
+            </div>
+          ) : null}
+        </fieldset>
 
         {errorMessage ? (
           <p className="text-sm font-medium text-rose-700" role="alert">

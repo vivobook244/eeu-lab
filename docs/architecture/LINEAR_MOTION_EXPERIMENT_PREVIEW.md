@@ -27,6 +27,15 @@ Provide the first learner-accessible GLB/GLBB experiment preview. The route is l
 - Start, Pause, Resume, and Reset issue commands to the Runtime; React does not calculate physics or advance time.
 - Browser frame scheduling and visibility handling remain in the existing scheduler adapter.
 
+## Optional travel-distance boundary
+
+- The experiment parameter panel offers an opt-in maximum travelled-distance setting in metres; it is disabled by default.
+- When enabled, the Runtime completes the run at the first fixed-step sample that reaches or passes the configured cumulative path length.
+- Travelled distance counts the full one-dimensional path, including both segments when the object reverses direction; it is not net displacement from the initial position.
+- The constant-acceleration solver and its equations remain unchanged. The distance boundary is a Runtime lifecycle condition, not a physics parameter.
+- The final stop is quantized to the experiment fixed-step resolution (`1/60 s`); the final recorded sample can exceed the requested distance by at most the path travelled during one fixed step.
+- Reset or applying a new parameter set starts a fresh run and clears the travelled-distance accumulator.
+
 ## Visualization and readouts
 
 - The SVG scene reads position and velocity from the same immutable Runtime snapshot.
@@ -45,4 +54,4 @@ Provide the first learner-accessible GLB/GLBB experiment preview. The route is l
 - A frame that advances multiple fixed steps must record every step in order; no intermediate sample may be dropped.
 - Recorder provenance/timebase failures pause the simulation and surface an explicit error rather than displaying inconsistent data.
 
-Historical measurement recording and synchronized graphs are implemented and verified in Phase 7.7. Formula explanations begin in Phase 7.8; guided experiments remain Phase 7.9.
+Historical measurement recording, synchronized graphs, formula explanations, and guided challenges are implemented. Scientific, accessibility, and manual review gates in Phase 7.10 remain open.

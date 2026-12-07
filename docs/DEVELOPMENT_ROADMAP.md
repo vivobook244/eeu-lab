@@ -574,6 +574,7 @@ Exit criteria: displayed values and graphs are derived from the same simulation 
   - Verify solver, Runtime, measurement samples, graph points, and displayed SI units remain consistent for positive and negative quantities
   - Review all Indonesian/English equations, symbol definitions, sign explanations, scenario steps, and observation prompts for scientific accuracy and equivalent meaning
   - Verify model switching, parameter application, challenge loading, observation self-checks, pause/resume/reset, and measurement-history isolation
+  - Support an optional maximum travelled-distance boundary that completes the Runtime without changing solver equations; count cumulative path length through direction reversals and test its fixed-step stopping behavior
   - Review keyboard navigation, focus visibility, accessible names, status announcements, checkbox semantics, and responsive layouts
   - Verify the preview routes remain `noindex, follow` and that incomplete lesson content is not accidentally published
   - Run desktop/mobile browser tests and document a manual scientific/accessibility review checklist with known limitations

@@ -221,7 +221,7 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
   }, [measurementSeries, selectedMeasurementTimeS]);
 
   const handleApply = useCallback(
-    (parameters: GLBParameters | GLBBParameters) => {
+    (parameters: GLBParameters | GLBBParameters, maxTravelDistanceM: number | null) => {
       let runtimeParameters: ConstantAccelerationParameters | null = null;
 
       if (model === "glb" && "velocityMPerS" in parameters) {
@@ -238,6 +238,8 @@ export function KinematicsExperiment({ locale, messages }: KinematicsExperimentP
       const result = createConstantAccelerationRuntimeController(
         runtimeParameters,
         FIXED_DELTA_TIME_S,
+        undefined,
+        maxTravelDistanceM,
       );
 
       if (!result.valid) {

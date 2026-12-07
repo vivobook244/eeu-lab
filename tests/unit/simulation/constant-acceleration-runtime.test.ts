@@ -11,11 +11,13 @@ function createController(
   fixedDeltaTimeS = 1 / 60,
   maxCatchUpSteps = 8,
   parameters: unknown = defaultParameters,
+  maxTravelDistanceM: number | null = null,
 ) {
   const result = createConstantAccelerationRuntimeController(
     parameters,
     fixedDeltaTimeS,
     maxCatchUpSteps,
+    maxTravelDistanceM,
   );
 
   if (!result.valid) {
@@ -177,6 +179,54 @@ describe("createConstantAccelerationRuntimeController", () => {
     }
   });
 
+  it("completes at the configured cumulative travel distance and cannot resume", () => {
+    const controller = createController(
+      0.25,
+      8,
+      { initialPositionM: 0, initialVelocityMPerS: 2, accelerationMPerS2: 0 },
+      1,
+    );
+    controller.start();
+
+    const result = controller.advanceFrame(1);
+    expect(result.valid).toBe(true);
+    if (!result.valid) return;
+
+    expect(result.stepsAdvanced).toBe(2);
+    expect(result.advancedSnapshots.map((snapshot) => snapshot.step.stepIndex)).toEqual([1, 2]);
+    expect(result.snapshot.status).toBe("completed");
+    expect(result.snapshot.state.positionM).toBe(1);
+    expect(result.snapshot.step.elapsedTimeS).toBe(0.5);
+
+    controller.resume();
+    expect(controller.getSnapshot().status).toBe("completed");
+    expect(controller.advanceFrame(1)).toMatchObject({ valid: true, stepsAdvanced: 0 });
+
+    controller.reset();
+    expect(controller.getSnapshot().status).toBe("idle");
+    controller.start();
+    expect(controller.advanceFrame(0.25)).toMatchObject({ valid: true, stepsAdvanced: 1 });
+  });
+
+  it("counts both sides of a direction reversal toward travelled distance", () => {
+    const controller = createController(
+      1,
+      8,
+      { initialPositionM: 0, initialVelocityMPerS: 1, accelerationMPerS2: -2 },
+      0.4,
+    );
+    controller.start();
+
+    const result = controller.advanceFrame(1);
+    expect(result.valid).toBe(true);
+    if (!result.valid) return;
+
+    expect(result.stepsAdvanced).toBe(1);
+    expect(result.snapshot.status).toBe("completed");
+    expect(result.snapshot.state.positionM).toBe(0);
+    expect(result.snapshot.step.elapsedTimeS).toBe(1);
+  });
+
   it("does not accumulate frame time while paused and resumes from the same state", () => {
     const controller = createController(0.5);
     controller.start();
@@ -303,6 +353,20 @@ describe("createConstantAccelerationRuntimeController", () => {
     expect(controller.getSnapshot()).toBe(disposedSnapshot);
     expect(listener).toHaveBeenCalledTimes(2);
     expect(controller.subscribe(vi.fn())).toEqual(expect.any(Function));
+  });
+
+  it("rejects a non-positive configured travel-distance limit", () => {
+    expect(
+      createConstantAccelerationRuntimeController(defaultParameters, 1 / 60, 8, 0),
+    ).toEqual({
+      valid: false,
+      issues: [
+        {
+          source: "distance-limit",
+          issue: { field: "maxTravelDistanceM", code: "not-positive" },
+        },
+      ],
+    });
   });
 
   it("rejects invalid parameters, fixed-step configuration, and catch-up limits", () => {

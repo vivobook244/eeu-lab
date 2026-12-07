@@ -10,6 +10,11 @@ const messages: KinematicsParameterPanelMessages = {
   initialPositionLabel: "Initial position",
   initialVelocityLabel: "Initial velocity",
   accelerationLabel: "Acceleration",
+  distanceLimitSectionLabel: "Distance limit (optional)",
+  distanceLimitEnabledLabel: "Enable distance limit",
+  distanceLimitLabel: "Maximum travel distance",
+  distanceLimitHelpText: "The simulation stops when this distance is reached.",
+  invalidDistanceLimitMessage: "Enter a distance greater than zero.",
   applyButtonLabel: "Apply parameters",
   restoreDefaultsButtonLabel: "Restore defaults",
   invalidPositionMessage: "Enter a finite initial position.",
@@ -30,6 +35,9 @@ describe("KinematicsParameterPanel", () => {
     expect(markup).toContain("Apply parameters");
     expect(markup).toContain("Restore defaults");
     expect(markup).not.toContain('name="accelerationMPerS2"');
+    expect(markup).toContain('name="distanceLimitEnabled"');
+    expect(markup).toContain("Distance limit (optional)");
+    expect(markup).not.toContain('name="maxTravelDistanceM"');
   });
 
   it("renders the additional signed acceleration control for GLBB", () => {
@@ -42,5 +50,7 @@ describe("KinematicsParameterPanel", () => {
     expect(markup).toContain("Acceleration (m/s²)");
     expect(markup).toContain('name="accelerationMPerS2"');
     expect(markup).toContain('type="number"');
+    expect(markup).toContain("Distance limit (optional)");
+    expect(markup).toContain("Enable distance limit");
   });
 });

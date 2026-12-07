@@ -16,8 +16,8 @@ This file is append-only in practice: add new dated entries and preserve earlier
 - Phase 7.10 — Scientific and UX validation: IN PROGRESS; deployed visual review, actual assistive-technology review, and subject-matter sign-off remain outstanding
 - Overall project status: IN PROGRESS
 - Latest checkpoint commit: `464686813619462cb1a089058631c5aa47bebf1d` — keyboard accessibility checkpoint documentation
-- Latest implementation commit: `062e5bab7953fdd017a0ce200f5f17adc360f9b3`
-- Latest full quality-gate run: `47767265632` — SUCCESS; Astro diagnostics, ESLint, Prettier, 166/166 Vitest tests, production build, and 64/64 desktop/mobile Playwright tests passed.
+- Latest implementation commit before optional distance-boundary follow-up: `3bdf8df07590f3bc05d56f03676bd0cb3e573f8a`
+- Latest full quality-gate run before optional distance-boundary follow-up: `47773299391` — SUCCESS; Astro diagnostics, ESLint, Prettier, 171/171 Vitest tests, production build, and 64/64 desktop/mobile Playwright tests passed.
 - Latest checkpoint commit workflow: `47767589000` — SUCCESS; production build and Playwright smoke-test job passed. Vercel commit status: SUCCESS.
 - Next planned work: Complete manual desktop/mobile inspection, actual screen-reader/equation review, and subject-matter sign-off. Do not close Phase 7.10 or begin Phase 8 until the release gates are satisfied. Keep preview routes `noindex, follow`.
 
@@ -4805,3 +4805,30 @@ Complete the manual visual/accessibility review and subject-matter review. Do no
 - Subject-matter reviewer sign-off for the Indonesian and English learning content.
 
 These items are not claimed as complete by automated tests.
+
+
+### 2026-12-07 — Optional travel-distance boundary implemented
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.10 — Scientific behavior and user-experience validation follow-up  
+**Status:** IMPLEMENTED — automated validation pending
+
+**Work completed**
+
+- Added an opt-in maximum travelled-distance control to the GLB/GLBB experiment parameter panel; the default remains disabled.
+- Validated enabled limits as finite positive metre values and localized all controls and status labels in Indonesian and English.
+- Added a Runtime completion state that stops advancing when cumulative path length reaches the configured limit.
+- Counted path length rather than net displacement, including the turning point when velocity reverses inside a fixed step.
+- Kept the Physics solver and equations unchanged; the limit is a Runtime lifecycle condition.
+- Reset clears the accumulated path distance. Applying parameters starts a fresh run with the selected optional limit.
+- Added unit and browser tests for exact limit completion, reversal distance, optional default behavior, and reset.
+- Documented the fixed-step resolution limitation: the final recorded sample may pass the requested distance by up to one fixed step of travel.
+
+**Validation**
+
+- Pending GitHub Actions quality gate and Vercel deployment status for the implementation commit.
+- Phase 7.10 manual visual, assistive-technology, and subject-matter review gates remain outstanding.
+
+**Next**
+
+Review the CI result. If green, inspect the deployed Indonesian and English controls and confirm the stop behavior visually before proceeding with the remaining Phase 7.10 release gates.
