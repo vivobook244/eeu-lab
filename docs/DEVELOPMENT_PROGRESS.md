@@ -4733,3 +4733,41 @@ Proceed to Phase 7.10 — scientific behavior and user-experience validation. Va
 **Next**
 
 Add deterministic analytical tests for each guided scenario and its turning/reversal behavior, then inspect the live preview and complete the documented manual review checklist.
+
+### 2026-12-07 — Phase 7.10 automated scientific/UX checkpoint passed
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.10 — Validate scientific behavior and user experience  
+**Status:** IN PROGRESS — automated checks passed; manual review pending
+
+**Work completed**
+
+- Added analytical reference tests for every guided scenario.
+- Verified the GLBB slow/reverse scenario at its zero-velocity turning point (4 s) and after reversal (5 s).
+- Verified scenario outputs against the authoritative constant-acceleration solver, then carried the same values through fixed-step snapshots, measurement recording, and graph adapters.
+- Verified GLB acceleration remains zero and signed position/velocity/acceleration values are preserved.
+- Added Indonesian/English parity tests for guided scenario IDs, instruction-step counts, formulas, symbols, and interpretation coverage.
+- Added keyboard-accessible E2E coverage for guided scenario loading and the learner-owned completion checkbox.
+- Retained desktop/mobile overflow coverage and noindex assertions for localized preview routes.
+
+**Validation evidence**
+
+- Final GitHub Actions Browser E2E workflow [47764657318](https://github.com/vivobook244/eeu-lab/actions/runs/47764657318): SUCCESS for commit `39e68c4e6a1a5a4dc6e961078d6a72c978f1fe7c`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints.
+- ESLint: PASS; Prettier: PASS.
+- Vitest: 35 test files, 166/166 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 64/64 passed.
+- Vercel commit status: SUCCESS.
+- No additional branch was created.
+
+**Remaining manual release gates**
+
+- Inspect deployed Indonesian and English routes at desktop and mobile widths.
+- Test the full page with keyboard-only navigation and an actual screen reader/assistive technology.
+- Obtain subject-matter review of the physics explanations and guided observation prompts.
+- Keep both routes `noindex, follow` until these gates and complete lesson content are approved.
+
+**Next**
+
+Complete the manual visual/accessibility review and subject-matter review. Do not mark Phase 7.10 VERIFIED or remove noindex based only on automated Chromium tests.

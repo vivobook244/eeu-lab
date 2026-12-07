@@ -21,14 +21,14 @@ The expected states are derived directly from the verified constant-acceleration
 
 ## Automated validation
 
-- [ ] Analytical reference tests for all guided scenarios and the GLBB turning/reversal states.
-- [ ] Verify solver output, fixed-step Runtime time, recorder sample provenance, graph series, and displayed SI values remain consistent.
-- [ ] Verify GLB acceleration remains exactly zero and negative quantities retain their signs.
-- [ ] Verify model switching and scenario loading clear the prior run history and synchronize visible parameter drafts.
-- [ ] Verify Indonesian/English concept and challenge copy have matching scenario coverage and scientific meaning.
-- [ ] Verify keyboard operation, accessible names, focus behavior, and observation self-check semantics.
-- [ ] Verify desktop/mobile layout and no horizontal overflow.
-- [ ] Verify both preview routes retain `noindex, follow`.
+- [x] Analytical reference tests for all guided scenarios and the GLBB turning/reversal states.
+- [x] Verify solver output, fixed-step Runtime time, recorder sample provenance, graph series, and displayed SI values remain consistent.
+- [x] Verify GLB acceleration remains exactly zero and negative quantities retain their signs.
+- [x] Verify model switching and scenario loading clear the prior run history and synchronize visible parameter drafts.
+- [x] Verify Indonesian/English concept and challenge copy have matching scenario coverage and scientific meaning.
+- [x] Verify keyboard operation, accessible names, focus behavior, and observation self-check semantics.
+- [x] Verify desktop/mobile layout and no horizontal overflow.
+- [x] Verify both preview routes retain `noindex, follow`.
 
 ## Manual review checklist
 
@@ -49,4 +49,15 @@ The expected states are derived directly from the verified constant-acceleration
 
 ## Validation evidence
 
-Pending the Phase 7.10 analytical, UX, and accessibility checks.
+- GitHub Actions Browser E2E workflow [47764657318](https://github.com/vivobook244/eeu-lab/actions/runs/47764657318): SUCCESS for commit `39e68c4e6a1a5a4dc6e961078d6a72c978f1fe7c`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints.
+- ESLint and Prettier: PASS.
+- Vitest: 35 test files, 166/166 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 64/64 passed.
+- Vercel commit status: SUCCESS.
+- Analytical references include the GLBB turning point at 4 s and post-reversal state at 5 s.
+- Locale parity tests verify matching scenario IDs and matching formula/symbol/interpretation coverage.
+- The preview remains `noindex, follow`.
+
+**Remaining:** manual deployed-page visual review, actual assistive-technology/screen-reader review, and subject-matter reviewer sign-off. Automated Chromium checks do not replace these manual release gates.
