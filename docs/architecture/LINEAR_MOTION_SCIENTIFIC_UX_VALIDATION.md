@@ -2,7 +2,7 @@
 
 **Status:** Phase 7.10 validation in progress  
 **Phase:** 7.10 — Validate scientific behavior and user experience  
-**Last reviewed:** 2026-12-07
+**Last reviewed:** 2026-12-08
 
 ## Validation goals
 
@@ -38,7 +38,7 @@ The expected states are derived directly from the verified constant-acceleration
 - [ ] Inspect the deployed Indonesian preview at desktop width.
 - [ ] Inspect the deployed English preview at desktop width.
 - [ ] Inspect both routes at a narrow mobile viewport.
-- [ ] Navigate the model selector, scenario load buttons, simulation controls, chart, and completion checkboxes using only the keyboard.
+- [ ] Navigate the full page using only the keyboard; inspect logical focus order, visible focus, and absence of traps.\n- [ ] Manually operate the model selector, scenario load buttons, simulation controls, chart, and completion checkboxes.
 - [ ] Review screen-reader announcements and equation pronunciation with an actual assistive technology.
 - [ ] Review the Indonesian and English scientific copy with a subject-matter reviewer before removing `noindex`.
 
@@ -52,7 +52,7 @@ The expected states are derived directly from the verified constant-acceleration
 
 ## Validation evidence
 
-- GitHub Actions Browser E2E workflow [47767265632](https://github.com/vivobook244/eeu-lab/actions/runs/47767265632): SUCCESS for commit `062e5bab7953fdd017a0ce200f5f17adc360f9b3`.
+- GitHub Actions Browser E2E workflow [47767265632](https://github.com/vivobook244/eeu-lab/actions/runs/47767265632): SUCCESS for commit `062e5bab7953fdd017a0ce200f5f17adc360f9b3`.\n- GitHub Actions workflow [48006752130](https://github.com/vivobook244/eeu-lab/actions/runs/48006752130): SUCCESS for commit `d50233306e726ae0c5803c91b3406de2e8e5f875`; 36 Vitest files / 174 tests passed and 70/70 Playwright desktop/mobile tests passed.\n- The added keyboard-only E2E workflow covers model selection, signed parameter editing/application, start/pause, graph sample navigation, and reset on both Indonesian and English routes. This is automated coverage, not a substitute for the full manual keyboard and screen-reader reviews.
 - Accessibility improvements add consistent visible keyboard focus, explicit chart keyboard instructions, and a polite live region for the selected sample.
 - Playwright verifies chart focus, keyboard navigation to first/next/last sample, Escape behavior, and synchronized measurement panel updates.
 - Astro diagnostics: 0 errors, 0 warnings, and 0 hints.
