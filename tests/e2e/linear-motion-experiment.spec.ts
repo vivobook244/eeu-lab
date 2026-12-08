@@ -216,29 +216,31 @@ test("records fixed-step measurements and syncs graph selection", async ({ page 
 test(
   "localized linear-motion experiment remains usable at narrow mobile widths",
   async ({ page }) => {
-  const routes = ["/id/labs/gerak-lurus/", "/en/labs/linear-motion/"];
-  const viewports = [
-    { width: 360, height: 800 },
-    { width: 390, height: 844 },
-  ];
+    const routes = ["/id/labs/gerak-lurus/", "/en/labs/linear-motion/"];
+    const viewports = [
+      { width: 360, height: 800 },
+      { width: 390, height: 844 },
+    ];
 
-  for (const viewport of viewports) {
-    await page.setViewportSize(viewport);
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
 
-    for (const route of routes) {
-      await page.goto(route);
-      await expect(page.getByTestId("simulation-viewport")).toBeVisible();
-      await expect(page.getByTestId("kinematics-chart")).toBeVisible();
-      await expect(page.getByTestId("guided-experiment-panel")).toBeVisible();
+      for (const route of routes) {
+        await page.goto(route);
+        await expect(page.getByTestId("simulation-viewport")).toBeVisible();
+        await expect(page.getByTestId("kinematics-chart")).toBeVisible();
+        await expect(page.getByTestId("guided-experiment-panel")).toBeVisible();
 
-      const layout = await page.evaluate(() => ({
-        viewportWidth: document.documentElement.clientWidth,
-        documentWidth: document.documentElement.scrollWidth,
-      }));
+        const layout = await page.evaluate(() => ({
+          viewportWidth: document.documentElement.clientWidth,
+          documentWidth: document.documentElement.scrollWidth,
+        }));
 
-      expect(layout.documentWidth, `${route} overflows at ${viewport.width}px`).toBeLessThanOrEqual(
-        layout.viewportWidth,
-      );
+        expect(
+          layout.documentWidth,
+          `${route} overflows at ${viewport.width}px`,
+        ).toBeLessThanOrEqual(layout.viewportWidth);
+      }
     }
   },
 );
