@@ -4854,3 +4854,40 @@ Inspect the deployed Indonesian and English controls, confirm the stop behavior 
 - Updated the preview architecture document to reflect verified Phase 7.9.
 - Confirmed localized preview routes remain `noindex, follow`.
 - Manual visual, assistive-technology, and subject-matter reviews remain outstanding.
+
+
+### 2026-12-08 — Phase 7.10 keyboard-only E2E checkpoint passed
+
+**Phase:** 7 — First Simulation: Linear Motion  
+**Subphase:** 7.10 — Validate scientific behavior and user experience  
+**Status:** IN PROGRESS — automated keyboard workflow passed; manual review gates remain open
+
+**Work completed**
+
+- Added a keyboard-only end-to-end workflow for both Indonesian and English linear-motion preview routes.
+- The test selects GLBB, edits and applies signed initial velocity, starts and pauses the simulation, inspects chart samples using keyboard navigation, and resets the experiment.
+- The test runs in both desktop Chromium and mobile Chromium projects.
+- Confirmed the workflow does not replace the required manual full-page keyboard review or actual assistive-technology testing.
+
+**Validation evidence**
+
+- GitHub Actions workflow [48006752130](https://github.com/vivobook244/eeu-lab/actions/runs/48006752130): SUCCESS for commit `d50233306e726ae0c5803c91b3406de2e8e5f875`.
+- Astro diagnostics: 0 errors, 0 warnings, and 0 hints across 107 files.
+- ESLint: PASS.
+- Prettier: PASS.
+- Vitest: 36 test files, 174/174 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 70/70 passed, including the new localized keyboard-only workflow.
+- Vercel commit status: SUCCESS.
+- No additional branch was created.
+
+**Still outstanding**
+
+- Manual visual review of both localized routes at desktop and narrow mobile sizes.
+- Full-page keyboard-only review, including focus order, visible focus, and absence of keyboard traps.
+- Actual screen-reader testing and spoken formula review with NVDA, VoiceOver, or TalkBack.
+- Subject-matter reviewer sign-off for Indonesian and English scientific explanations and guided prompts.
+
+**Next**
+
+Complete the manual review gates and record the device/browser, assistive technology, reviewer, findings, and evidence. Keep both preview routes `noindex, follow`; do not mark Phase 7.10 VERIFIED or begin Phase 8 until the release gates and complete lesson-content approval are satisfied.
