@@ -43,6 +43,24 @@ The expected states are derived directly from the verified constant-acceleration
 - [ ] Review screen-reader announcements and equation pronunciation with an actual assistive technology.
 - [ ] Review the Indonesian and English scientific copy with a subject-matter reviewer before removing `noindex`.
 
+### Manual keyboard walkthrough procedure
+
+Perform this on both localized preview routes, using the same browser and recording its version:
+
+1. Reload the page, move the mouse aside, and press Tab repeatedly from the browser's page start.
+2. Confirm focus advances in a meaningful reading order, every interactive control receives a visible focus indicator, and no control is skipped.
+3. Use Shift+Tab to move backward and confirm the order remains understandable.
+4. Operate the language/navigation links, model selector, parameter fields, apply button, guided scenario controls, simulation start/pause/reset controls, and observation checkboxes using only the keyboard.
+5. Reach the graph, use Enter or Space if needed to focus it, then test ArrowLeft, ArrowRight, Home, End, and Escape. Confirm the selected sample and measurement panel stay synchronized.
+6. Continue with Tab and Shift+Tab until the end of the page. Confirm focus can always leave the chart and every other component; note any unexpected jump, hidden focus, or keyboard trap.
+7. Repeat at a narrow mobile viewport with a hardware keyboard if available. Do not treat touch-only interaction as keyboard evidence.
+
+Record the route, browser/version, viewport, date, pass/fail result, and any failing control. A failed step must be fixed and retested before this gate is checked.
+
+### User visual feedback
+
+On 2026-12-08, the user reported that the preview appearance was acceptable. This is recorded as general visual feedback only; no screenshots, browser/version, route-by-route, or viewport-specific evidence was supplied. Therefore it does not close the individual desktop/mobile visual review items above.
+
 ## Known limitations and release gates
 
 - Guided challenge completion is learner-reported; it is not a grade and is not verified by the application.
