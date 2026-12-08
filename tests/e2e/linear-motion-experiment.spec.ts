@@ -236,3 +236,60 @@ test("localized experiment works at narrow mobile widths", async ({ page }) => {
     }
   }
 });
+
+test("keyboard-only workflow configures, runs, inspects, and resets both localized experiments", async ({
+  page,
+}) => {
+  const routes = ["/id/labs/gerak-lurus/", "/en/labs/linear-motion/"];
+
+  for (const route of routes) {
+    await page.goto(route);
+
+    const glbButton = page.getByTestId("model-glb");
+    const glbbButton = page.getByTestId("model-glbb");
+    await glbButton.focus();
+    await expect(glbButton).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(glbbButton).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(glbbButton).toHaveAttribute("aria-pressed", "true");
+
+    const positionInput = page.locator('input[name="initialPositionM"]');
+    const velocityInput = page.locator('input[name="initialVelocityMPerS"]');
+    const accelerationInput = page.locator('input[name="accelerationMPerS2"]');
+    await positionInput.focus();
+    await page.keyboard.press("Tab");
+    await expect(velocityInput).toBeFocused();
+    await page.keyboard.press("Control+A");
+    await page.keyboard.type("-2");
+    await page.keyboard.press("Tab");
+    await expect(accelerationInput).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "-2");
+
+    const startButton = page.getByTestId("simulation-start");
+    await startButton.focus();
+    await page.keyboard.press("Enter");
+    const simulationTime = page.getByTestId("simulation-time");
+    const readSimulationTime = () => simulationTime.getAttribute("data-value").then(Number);
+    await expect.poll(readSimulationTime).toBeGreaterThan(0.1);
+
+    const pauseButton = page.getByTestId("simulation-pause");
+    await pauseButton.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("measurement-step")).not.toHaveAttribute("data-value", "0");
+
+    const chart = page.getByTestId("kinematics-chart");
+    await chart.focus();
+    await page.keyboard.press("Home");
+    await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "0");
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "1");
+
+    const resetButton = page.getByTestId("simulation-reset");
+    await resetButton.focus();
+    await page.keyboard.press("Enter");
+    await expect(simulationTime).toHaveAttribute("data-value", "0");
+    await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "0");
+  }
+});
