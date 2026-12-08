@@ -213,7 +213,9 @@ test("records fixed-step measurements and syncs graph selection", async ({ page 
   await expect(page.getByTestId("measurement-position")).toHaveAttribute("data-value", "0");
 });
 
-test("localized linear-motion experiment remains usable at narrow mobile widths", async ({ page }) => {
+test(
+  "localized linear-motion experiment remains usable at narrow mobile widths",
+  async ({ page }) => {
   const routes = ["/id/labs/gerak-lurus/", "/en/labs/linear-motion/"];
   const viewports = [
     { width: 360, height: 800 },
@@ -238,5 +240,5 @@ test("localized linear-motion experiment remains usable at narrow mobile widths"
         layout.viewportWidth,
       );
     }
-  }
-});
+  },
+);
