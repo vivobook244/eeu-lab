@@ -34,31 +34,31 @@ test("Indonesian GLB preview runs, pauses, and resets the simulation", async ({ 
   await expect(time).toHaveAttribute("data-value", "0");
 });
 
-test(
-  "optional travel-distance limit stops the run and reset restores the experiment",
-  async ({ page }) => {
-    await page.goto("/id/labs/gerak-lurus/");
+test("optional travel-distance limit stops the run and reset restores the experiment", async ({
+  page,
+}) => {
+  await page.goto("/id/labs/gerak-lurus/");
 
-    await page.getByRole("checkbox", { name: "Aktifkan batas jarak" }).check();
-    const distanceInput = page.getByLabel("Jarak tempuh maksimum (m)");
-    await expect(distanceInput).toHaveValue("10");
-    await distanceInput.fill("1");
-    await page.getByRole("button", { name: "Terapkan parameter" }).click();
+  await page.getByRole("checkbox", { name: "Aktifkan batas jarak" }).check();
+  const distanceInput = page.getByLabel("Jarak tempuh maksimum (m)");
+  await expect(distanceInput).toHaveValue("10");
+  await distanceInput.fill("1");
+  await page.getByRole("button", { name: "Terapkan parameter" }).click();
 
-    await page.getByTestId("simulation-start").click();
-    await expect(page.getByTestId("simulation-status")).toHaveText("Batas jarak tercapai");
-    await expect(page.getByTestId("simulation-position")).toHaveAttribute("data-value", "1");
-    const completedTime = await page.getByTestId("simulation-time").getAttribute("data-value");
-    await page.waitForTimeout(150);
-    await expect(page.getByTestId("simulation-time")).toHaveAttribute(
-      "data-value",
-      completedTime ?? "0",
-    );
+  await page.getByTestId("simulation-start").click();
+  await expect(page.getByTestId("simulation-status")).toHaveText("Batas jarak tercapai");
+  await expect(page.getByTestId("simulation-position")).toHaveAttribute("data-value", "1");
+  const completedTime = await page.getByTestId("simulation-time").getAttribute("data-value");
+  await page.waitForTimeout(150);
+  await expect(page.getByTestId("simulation-time")).toHaveAttribute(
+    "data-value",
+    completedTime ?? "0",
+  );
 
-    await page.getByTestId("simulation-reset").click();
-    await expect(page.getByTestId("simulation-status")).toHaveText("Siap");
-    await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
-  });
+  await page.getByTestId("simulation-reset").click();
+  await expect(page.getByTestId("simulation-status")).toHaveText("Siap");
+  await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
+});
 test("GLBB mode exposes acceleration and applies signed initial conditions", async ({ page }) => {
   await page.goto("/id/labs/gerak-lurus/");
 
@@ -100,39 +100,39 @@ test("concept panel switches between the GLB and GLBB equations", async ({ page 
   await expect(concepts).toContainText("Percepatan negatif tidak selalu berarti benda melambat.");
 });
 
-test(
-  "guided scenarios load model presets and allow learner-owned observation checks",
-  async ({ page }) => {
-    await page.goto("/id/labs/gerak-lurus/");
+test("guided scenarios load model presets and allow learner-owned observation checks", async ({
+  page,
+}) => {
+  await page.goto("/id/labs/gerak-lurus/");
 
-    const guided = page.getByTestId("guided-experiment-panel");
-    await expect(guided).toContainText("Kecepatan tetap ke arah positif");
-    await expect(guided).not.toContainText("Percepatan positif dari keadaan diam");
+  const guided = page.getByTestId("guided-experiment-panel");
+  await expect(guided).toContainText("Kecepatan tetap ke arah positif");
+  await expect(guided).not.toContainText("Percepatan positif dari keadaan diam");
 
-    await guided.getByTestId("load-guided-scenario-glb-negative-velocity").click();
-    await expect(page.locator('input[name="initialPositionM"]')).toHaveValue("5");
-    await expect(page.locator('input[name="initialVelocityMPerS"]')).toHaveValue("-2");
-    await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "-2");
-    await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
-    await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "0");
+  await guided.getByTestId("load-guided-scenario-glb-negative-velocity").click();
+  await expect(page.locator('input[name="initialPositionM"]')).toHaveValue("5");
+  await expect(page.locator('input[name="initialVelocityMPerS"]')).toHaveValue("-2");
+  await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "-2");
+  await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
+  await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "0");
 
-    const completed = guided.getByTestId("complete-guided-scenario-glb-negative-velocity");
-    await expect(completed).toBeEnabled();
-    await completed.check();
-    await expect(completed).toBeChecked();
-    await guided.getByTestId("load-guided-scenario-glb-negative-velocity").click();
-    await expect(completed).not.toBeChecked();
+  const completed = guided.getByTestId("complete-guided-scenario-glb-negative-velocity");
+  await expect(completed).toBeEnabled();
+  await completed.check();
+  await expect(completed).toBeChecked();
+  await guided.getByTestId("load-guided-scenario-glb-negative-velocity").click();
+  await expect(completed).not.toBeChecked();
 
-    await page.getByTestId("model-glbb").click();
-    await guided.getByTestId("load-guided-scenario-glbb-slow-reverse").click();
-    await expect(guided).toContainText("Melambat lalu berbalik arah");
-    await expect(page.locator('input[name="initialVelocityMPerS"]')).toHaveValue("4");
-    await expect(page.locator('input[name="accelerationMPerS2"]')).toHaveValue("-1");
-    await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "4");
-    await expect(page.getByTestId("simulation-acceleration")).toHaveAttribute("data-value", "-1");
-    await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
-    await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "0");
-  });
+  await page.getByTestId("model-glbb").click();
+  await guided.getByTestId("load-guided-scenario-glbb-slow-reverse").click();
+  await expect(guided).toContainText("Melambat lalu berbalik arah");
+  await expect(page.locator('input[name="initialVelocityMPerS"]')).toHaveValue("4");
+  await expect(page.locator('input[name="accelerationMPerS2"]')).toHaveValue("-1");
+  await expect(page.getByTestId("simulation-velocity")).toHaveAttribute("data-value", "4");
+  await expect(page.getByTestId("simulation-acceleration")).toHaveAttribute("data-value", "-1");
+  await expect(page.getByTestId("simulation-time")).toHaveAttribute("data-value", "0");
+  await expect(page.getByTestId("measurement-step")).toHaveAttribute("data-value", "0");
+});
 
 test("English guided challenge controls are keyboard accessible", async ({ page }) => {
   await page.goto("/en/labs/linear-motion/");
@@ -229,12 +229,8 @@ test("localized experiment works at narrow mobile widths", async ({ page }) => {
       await expect(page.getByTestId("kinematics-chart")).toBeVisible();
       await expect(page.getByTestId("guided-experiment-panel")).toBeVisible();
 
-      const viewportWidth = await page.evaluate(
-        () => document.documentElement.clientWidth,
-      );
-      const documentWidth = await page.evaluate(
-        () => document.documentElement.scrollWidth,
-      );
+      const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
+      const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
 
       expect(documentWidth).toBeLessThanOrEqual(viewportWidth);
     }
