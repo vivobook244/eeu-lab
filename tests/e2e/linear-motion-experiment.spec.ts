@@ -34,9 +34,9 @@ test("Indonesian GLB preview runs, pauses, and resets the simulation", async ({ 
   await expect(time).toHaveAttribute("data-value", "0");
 });
 
-test("optional travel-distance limit stops the run and reset restores the experiment", async ({
-  page,
-}) => {
+test(
+  "optional travel-distance limit stops the run and reset restores the experiment",
+  async ({ page }) => {
   await page.goto("/id/labs/gerak-lurus/");
 
   await page.getByRole("checkbox", { name: "Aktifkan batas jarak" }).check();
@@ -100,9 +100,9 @@ test("concept panel switches between the GLB and GLBB equations", async ({ page 
   await expect(concepts).toContainText("Percepatan negatif tidak selalu berarti benda melambat.");
 });
 
-test("guided scenarios load model presets and allow learner-owned observation checks", async ({
-  page,
-}) => {
+test(
+  "guided scenarios load model presets and allow learner-owned observation checks",
+  async ({ page }) => {
   await page.goto("/id/labs/gerak-lurus/");
 
   const guided = page.getByTestId("guided-experiment-panel");
