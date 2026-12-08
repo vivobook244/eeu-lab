@@ -4855,7 +4855,6 @@ Inspect the deployed Indonesian and English controls, confirm the stop behavior 
 - Confirmed localized preview routes remain `noindex, follow`.
 - Manual visual, assistive-technology, and subject-matter reviews remain outstanding.
 
-
 ### 2026-12-08 — Phase 7.10 keyboard-only E2E checkpoint passed
 
 **Phase:** 7 — First Simulation: Linear Motion  
