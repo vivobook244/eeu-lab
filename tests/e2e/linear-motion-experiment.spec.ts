@@ -213,34 +213,30 @@ test("records fixed-step measurements and syncs graph selection", async ({ page 
   await expect(page.getByTestId("measurement-position")).toHaveAttribute("data-value", "0");
 });
 
-test(
-  "localized linear-motion experiment remains usable at narrow mobile widths",
-  async ({ page }) => {
-    const routes = ["/id/labs/gerak-lurus/", "/en/labs/linear-motion/"];
-    const viewports = [
-      { width: 360, height: 800 },
-      { width: 390, height: 844 },
-    ];
+test("localized experiment works at narrow mobile widths", async ({ page }) => {
+  const routes = ["/id/labs/gerak-lurus/", "/en/labs/linear-motion/"];
+  const viewports = [
+    { width: 360, height: 800 },
+    { width: 390, height: 844 },
+  ];
 
-    for (const viewport of viewports) {
-      await page.setViewportSize(viewport);
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
 
-      for (const route of routes) {
-        await page.goto(route);
-        await expect(page.getByTestId("simulation-viewport")).toBeVisible();
-        await expect(page.getByTestId("kinematics-chart")).toBeVisible();
-        await expect(page.getByTestId("guided-experiment-panel")).toBeVisible();
+    for (const route of routes) {
+      await page.goto(route);
+      await expect(page.getByTestId("simulation-viewport")).toBeVisible();
+      await expect(page.getByTestId("kinematics-chart")).toBeVisible();
+      await expect(page.getByTestId("guided-experiment-panel")).toBeVisible();
 
-        const layout = await page.evaluate(() => ({
-          viewportWidth: document.documentElement.clientWidth,
-          documentWidth: document.documentElement.scrollWidth,
-        }));
+      const viewportWidth = await page.evaluate(
+        () => document.documentElement.clientWidth,
+      );
+      const documentWidth = await page.evaluate(
+        () => document.documentElement.scrollWidth,
+      );
 
-        expect(
-          layout.documentWidth,
-          `${route} overflows at ${viewport.width}px`,
-        ).toBeLessThanOrEqual(layout.viewportWidth);
-      }
+      expect(documentWidth).toBeLessThanOrEqual(viewportWidth);
     }
-  },
-);
+  }
+});
