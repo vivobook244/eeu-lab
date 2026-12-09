@@ -4966,3 +4966,41 @@ Complete the manual review gates and record the device/browser, assistive techno
 **Next**
 
 Begin Phase 8.2 by authoring the first Indonesian lesson for Gerak Lurus Beraturan, then validate its content against the schema and scientific-reference requirements.
+
+
+### 2026-12-09 — Phase 8.2 first Indonesian GLB lesson authored
+
+**Phase:** 8 — Learning Content and Localization  
+**Subphase:** 8.2 — Author the first Indonesian lesson  
+**Status:** DRAFT AUTHORED — automated validation and deployment passed; scientific review pending
+
+**Work completed**
+
+- Added `src/content/lessons/id/glb-posisi-kecepatan-konstan.md` as the first complete Indonesian lesson linked to the existing `id/gerak-lurus-beraturan` topic.
+- Covered one-dimensional constant velocity, reference frames and sign convention, position/displacement/distance, speed/velocity, SI units, the position equation, zero acceleration, worked examples in both directions, position/velocity/acceleration graph interpretation, model limitations, misconceptions, and learner self-checks.
+- Added three structured OpenStax references for the foundational kinematics definitions and equations.
+- Kept `status: draft` and `scientificReview.status: not-reviewed`; no reviewer identity or approval was fabricated.
+- Did not attach an experiment ID because no verified stable experiment identifier was found in the existing content metadata.
+- No public lesson route, navigation entry, dependency, backend, or database was added. Draft content remains outside public routing.
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E workflow [48287451577](https://github.com/vivobook244/eeu-lab/actions/runs/48287451577) (#562): SUCCESS for commit `924f2f5434a5471295a9e50d346db2a1cef2ee04`.
+- Astro diagnostics: 109 files; 0 errors and 0 warnings (one existing deprecation hint remains).
+- ESLint: PASS.
+- Prettier: PASS.
+- Vitest: 37 test files, 180/180 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 70/70 passed.
+- Vercel commit status: SUCCESS.
+- No new branch or dependency was introduced.
+
+**Review and release boundary**
+
+- This checkpoint verifies that the draft content satisfies the current collection schema and automated repository quality gates. It is not a subject-matter approval.
+- Scientific review, Indonesian language/editorial review, and accessibility review of the actual lesson remain open.
+- Keep preview routes `noindex, follow`; do not publish or generate a public lesson route before the required review and later Phase 8.6 routing work.
+
+**Next**
+
+- Review the GLB lesson for scientific accuracy and age-appropriate Indonesian language, then prepare its English counterpart with matching concepts, examples, equations, and references.
