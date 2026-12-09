@@ -14,22 +14,20 @@
 
 ## Findings
 
-| Area | Result | Notes |
-|---|---|---|
-| Concept coverage | PASS | Both lessons cover one-dimensional constant velocity, reference frames, sign convention, position, displacement, distance, speed, velocity, acceleration, graphs, limitations, and self-checks. |
-| Terminology parity | PASS | Position/posisi, displacement/perpindahan, distance traveled/jarak tempuh, speed/kelajuan, and velocity/kecepatan are used consistently. |
-| Equations | PASS | The displacement, average-velocity, constant-velocity position, and zero-acceleration relationships are mutually consistent. |
-| Sign convention | PASS | Positive and negative velocity are distinguished from positive and negative position in both languages. |
-| Worked examples | PASS | Both versions use the same starting values, directions, elapsed times, final positions, and signed displacements. |
-| Graph interpretation | PASS | Position-time slope, constant velocity-time graph, signed area under the velocity-time graph, and zero acceleration-time graph are aligned. |
-| Learner prompts | PASS WITH CLARIFICATION | The application challenge now explicitly lists the six sample times from 0 s through 5 s, avoiding ambiguity about whether the initial sample is included. |
-| References | PASS — SOURCE METADATA | The cited OpenStax pages support the definitions and equations used. This audit does not reproduce their text or figures. |
+- **Concept coverage — PASS:** Both lessons cover one-dimensional constant velocity, reference frames, sign convention, position, displacement, distance, speed, velocity, acceleration, graphs, limitations, and self-checks.
+- **Terminology parity — PASS:** Position/posisi, displacement/perpindahan, distance traveled/jarak tempuh, speed/kelajuan, and velocity/kecepatan are used consistently.
+- **Equations — PASS:** The displacement, average-velocity, constant-velocity position, and zero-acceleration relationships are mutually consistent.
+- **Sign convention — PASS:** Positive and negative velocity are distinguished from positive and negative position in both languages.
+- **Worked examples — PASS:** Both versions use the same starting values, directions, elapsed times, final positions, and signed displacements.
+- **Graph interpretation — PASS:** Position-time slope, constant velocity-time graph, signed area under the velocity-time graph, and zero acceleration-time graph are aligned.
+- **Learner prompts — PASS WITH CLARIFICATION:** The application challenge now explicitly lists the six sample times from 0 s through 5 s, avoiding ambiguity about whether the initial sample is included.
+- **References — PASS, SOURCE METADATA:** The cited OpenStax pages support the definitions and equations used. This audit does not reproduce their text or figures.
 
 ## Independent arithmetic checks
 
-1. Eastward example: (x = 5 + (2)(4) = 13\,\text{m}); displacement (= 13 - 5 = +8\,\text{m}); distance traveled (= 8\,\text{m}).
-2. Negative-velocity example: (x = 12 + (-1.5)(4) = 6\,\text{m}); displacement (= 6 - 12 = -6\,\text{m}); distance traveled (= 6\,\text{m}).
-3. Application challenge: (x(t) = -2 + 1.5t\,\text{m}). At (t = 0,1,2,3,4,5\,\text{s}), positions are (-2,-0.5,1,2.5,4,5.5\,\text{m}), respectively. The position increases by 1.5 m per second and forms a straight, positively sloped position-time graph.
+1. Eastward example: `x = 5 + (2)(4) = 13 m`; displacement `= 13 - 5 = +8 m`; distance traveled `= 8 m`.
+2. Negative-velocity example: `x = 12 + (-1.5)(4) = 6 m`; displacement `= 6 - 12 = -6 m`; distance traveled `= 6 m`.
+3. Application challenge: `x(t) = -2 + 1.5t m`. At `t = 0, 1, 2, 3, 4, 5 s`, positions are `-2, -0.5, 1, 2.5, 4, 5.5 m`, respectively. The position increases by 1.5 m per second and forms a straight, positively sloped position-time graph.
 
 ## Editorial observations
 
