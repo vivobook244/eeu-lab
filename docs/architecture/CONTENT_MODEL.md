@@ -98,7 +98,6 @@ Do not store executable JavaScript/TypeScript, arbitrary HTML scripts, solver fu
 - Content remains separate from solver code, simulation state, and UI components.
 - Initial Indonesian/English draft records validate without creating public placeholder pages.
 
-
 ## 10. Dedicated lesson collection (Phase 8.1)
 
 Complete learner-facing lessons live in the dedicated `lessons` collection rather than overloading topic metadata or article records.
