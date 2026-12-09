@@ -253,7 +253,7 @@ Try answering these questions without looking back at the examples.
 4. Two objects move along a straight path at a speed of 4 m/s. Object A has a velocity of +4 m/s, while object B has a velocity of −4 m/s. How are their motions similar and different?
 5. Why can an object moving at constant velocity still have a changing position?
 
-**Application challenge:** Create a table of the object's position at every 1 s for 5 s, given \(x_0=-2\ \text{m}\) and \(v=+1.5\ \text{m/s}\). From the table, describe the pattern of position changes and predict the shape of the position-versus-time graph.
+**Application challenge:** Create a table of the object's position at t = 0, 1, 2, 3, 4, and 5 s, given \(x_0=-2\ \text{m}\) and \(v=+1.5\ \text{m/s}\). From the table, describe the pattern of position changes and predict the shape of the position-versus-time graph.
 
 ---
 
