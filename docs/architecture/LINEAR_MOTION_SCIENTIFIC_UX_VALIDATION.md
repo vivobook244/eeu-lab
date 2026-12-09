@@ -57,6 +57,22 @@ Perform this on both localized preview routes, using the same browser and record
 
 Record the route, browser/version, viewport, date, pass/fail result, and any failing control. A failed step must be fixed and retested before this gate is checked.
 
+### Screen-reader walkthrough (TalkBack on Android)
+
+Use Chrome on an Android phone and test both localized preview routes. TalkBack is available under Android Settings → Accessibility → TalkBack (menu wording can vary by device). Turn TalkBack on before opening the route. Use one-finger swipes right/left to move through accessible elements and double-tap to activate the focused control. Turn TalkBack off after testing using the device's configured shortcut.
+
+1. Open the Indonesian route. Swipe from the beginning and confirm the page title, language, heading levels, and major sections are announced in a sensible order.
+2. Navigate to the model selector. Confirm each model button is announced with its visible name and pressed state. Activate GLBB and navigate to the formula section.
+3. Listen to all three GLBB equations. Confirm the accessible wording explains initial position, initial velocity, acceleration, multiplication, one-half, and time squared in a comprehensible order. Repeat for GLB and confirm the constant-velocity and zero-acceleration equations are understandable.
+4. Navigate through the parameter form. Confirm each input announces its label and unit. Submit an invalid value and confirm the error is announced. Apply valid values and confirm the success status is announced once, without stealing focus.
+5. Navigate to Start, Pause, Resume, and Reset. Activate them and confirm status changes are announced meaningfully. Check that the running state does not produce a rapid stream of repeated announcements.
+6. Navigate to a guided scenario. Confirm its title, objective, ordered steps, observation prompt, load button, and checkbox label/state are announced. Load a scenario and confirm the status message is discoverable.
+7. Navigate to the graph. Confirm the chart group title and keyboard instructions are available. If a hardware keyboard is available, focus the chart and use Left/Right, Home, End, and Escape; confirm the live announcement includes understandable measurement labels, values, units, and the selected time, and that the measurement panel stays synchronized.
+8. Repeat the full check on the English route. Do not assume translated strings have equivalent pronunciation or meaning.
+9. Record any clipped, missing, duplicated, ambiguous, or excessively repeated announcement. A screen recording or a written transcript of the spoken output is useful evidence.
+
+If TalkBack is unavailable, use NVDA with Firefox or Chrome on Windows, or VoiceOver with Safari on Apple platforms. Record the exact screen reader, browser, OS/device, route, and outcome. Do not mark this gate complete based on DOM inspection or automated tests alone.
+
 ### User-reported manual QA
 
 On 2026-12-09, the user reported that the manual keyboard walkthrough succeeded after being asked to test the Indonesian preview and repeat on the English preview. Record this as a user-reported pass for keyboard-only navigation and operation on both localized routes. Browser/version, exact viewport, date/time of the actual test, and step-by-step observations were not supplied. Narrow-mobile hardware-keyboard coverage is not independently established by this report. The screen-reader and subject-matter review gates remain open.
