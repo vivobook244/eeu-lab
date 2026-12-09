@@ -75,6 +75,20 @@ Use at least one real screen reader/browser combination; ideally test desktop an
 - [ ] Observation checkboxes announce their labels and checked state.
 - [ ] No essential information is available only through color, SVG shape, or visual position.
 
+### Suggested first run: TalkBack on Android
+
+- [ ] Enable TalkBack in Android Settings → Accessibility → TalkBack (wording may vary by device).
+- [ ] Open the Indonesian route in Chrome and swipe right/left through the page; confirm title, language, headings, landmarks, and sections are announced in a logical order.
+- [ ] Check model buttons and pressed state; switch to GLBB and listen to each formula's spoken explanation, including subscripts, superscripts, multiplication, one-half, and squared time.
+- [ ] Check parameter labels and units; trigger a validation error and verify it is announced. Apply valid parameters and verify the success status is announced without unexpected focus movement.
+- [ ] Start, pause, resume, and reset; confirm status changes are announced without repeated chatter.
+- [ ] Check guided scenario headings, ordered steps, prompt, load action, and checkbox label/checked state.
+- [ ] Check graph title and instructions. With a hardware keyboard, test Left/Right, Home, End, and Escape while the chart has focus; verify the live announcement and measurement panel refer to the same sample.
+- [ ] Repeat on the English route and compare clarity, not just whether speech occurs.
+- [ ] Record exact spoken output for unclear or duplicated announcements, plus device/OS, Chrome version, route, and date.
+
+TalkBack gesture reminder: one-finger swipe right/left moves accessibility focus; double-tap activates the focused item. Turn TalkBack off after testing using the device's configured shortcut. If Android TalkBack is unavailable, use NVDA with Firefox/Chrome on Windows or VoiceOver with Safari on Apple platforms.
+
 Record exact assistive technology, browser, OS/device, and issues. Suggested combinations include NVDA with Firefox/Chrome on Windows, VoiceOver with Safari on Apple platforms, or TalkBack with Chrome on Android.
 
 ## 5. Scientific and language review
