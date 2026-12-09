@@ -1,3 +1,5 @@
+<!-- prettier-ignore-start -->
+
 # Paired Content Audit — GLB Foundation Lessons
 
 **Date:** 2026-12-09  
@@ -48,3 +50,5 @@ The cited OpenStax material identifies its textbook content as CC BY-NC-SA. Thes
 - Actual equation rendering and assistive-technology review during the equation-accessibility phase.
 
 Both lesson files must remain `status: draft` and `scientificReview.status: not-reviewed` until the required human review is completed and recorded. This internal audit is not a substitute for scientific approval.
+
+<!-- prettier-ignore-end -->
