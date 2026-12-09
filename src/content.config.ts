@@ -52,6 +52,78 @@ const topics = defineCollection({
   }),
 });
 
+const lessons = defineCollection({
+  loader: markdownLoader("./src/content/lessons"),
+  schema: z
+    .object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      locale: localeSchema,
+      slug: slugSchema,
+      translationKey: translationKeySchema,
+      topic: reference("topics"),
+      audience: z.enum(["smp", "sma", "smp-sma"]),
+      difficulty: z.enum(["introductory", "intermediate", "advanced"]),
+      order: z.number().int().nonnegative(),
+      estimatedMinutes: z.number().int().positive(),
+      learningObjectives: z.array(z.string().min(1)).min(1),
+      prerequisites: z.array(reference("lessons")).default([]),
+      relatedExperimentId: slugSchema.optional(),
+      scientificReferences: z
+        .array(
+          z.object({
+            title: z.string().min(1),
+            authors: z.array(z.string().min(1)).default([]),
+            publisher: z.string().min(1),
+            year: z.number().int().min(1500).max(2200),
+            url: z
+              .string()
+              .url()
+              .refine((value) => value.startsWith("https://"), {
+                message: "Scientific references must use HTTPS URLs.",
+              }),
+            accessedAt: z.coerce.date().optional(),
+          }),
+        )
+        .default([]),
+      scientificReview: z
+        .object({
+          status: z.enum(["not-reviewed", "in-review", "approved"]),
+          reviewer: z.string().min(1).optional(),
+          reviewedAt: z.coerce.date().optional(),
+        })
+        .default({ status: "not-reviewed" }),
+      status: statusSchema,
+    })
+    .superRefine((lesson, context) => {
+      if (lesson.status !== "published") return;
+
+      if (lesson.scientificReview.status !== "approved") {
+        context.addIssue({
+          code: "custom",
+          path: ["scientificReview", "status"],
+          message: "Published lessons require approved scientific review.",
+        });
+      }
+
+      if (!lesson.scientificReview.reviewer || !lesson.scientificReview.reviewedAt) {
+        context.addIssue({
+          code: "custom",
+          path: ["scientificReview"],
+          message: "Published lessons require a named reviewer and review date.",
+        });
+      }
+
+      if (lesson.scientificReferences.length === 0) {
+        context.addIssue({
+          code: "custom",
+          path: ["scientificReferences"],
+          message: "Published lessons require at least one scientific reference.",
+        });
+      }
+    }),
+});
+
 const articles = defineCollection({
   loader: markdownLoader("./src/content/articles"),
   schema: z.object({
@@ -68,4 +140,4 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { labs, topics, articles };
+export const collections = { labs, topics, lessons, articles };
