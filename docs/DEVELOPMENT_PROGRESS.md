@@ -4967,7 +4967,6 @@ Complete the manual review gates and record the device/browser, assistive techno
 
 Begin Phase 8.2 by authoring the first Indonesian lesson for Gerak Lurus Beraturan, then validate its content against the schema and scientific-reference requirements.
 
-
 ### 2026-12-09 — Phase 8.2 first Indonesian GLB lesson authored
 
 **Phase:** 8 — Learning Content and Localization  
