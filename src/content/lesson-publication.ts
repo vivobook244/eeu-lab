@@ -2,8 +2,8 @@ export type LessonPublicationInput = {
   status: "draft" | "published";
   scientificReview: {
     status: "not-reviewed" | "in-review" | "approved";
-    reviewer?: string;
-    reviewedAt?: Date;
+    reviewer?: string | undefined;
+    reviewedAt?: Date | undefined;
   };
   scientificReferences: readonly unknown[];
 };
