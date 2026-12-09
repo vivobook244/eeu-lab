@@ -97,3 +97,16 @@ Do not store executable JavaScript/TypeScript, arbitrary HTML scripts, solver fu
 - Draft/published lifecycle is explicit and draft content is excluded from public routes.
 - Content remains separate from solver code, simulation state, and UI components.
 - Initial Indonesian/English draft records validate without creating public placeholder pages.
+
+
+## 10. Dedicated lesson collection (Phase 8.1)
+
+Complete learner-facing lessons live in the dedicated `lessons` collection rather than overloading topic metadata or article records.
+
+- The collection is registered in `src/content.config.ts` and loads `src/content/lessons/{locale}/` Markdown files.
+- Each lesson references its locale-specific topic, declares SMP/SMA audience, difficulty, learning objectives, estimated duration, optional lesson prerequisites, and optional related experiment ID.
+- Scientific bibliography entries carry title, authors, publisher, year, HTTPS URL, and optional access date.
+- Scientific review metadata distinguishes not-reviewed, in-review, and approved states.
+- A published lesson must have approved scientific review, a named reviewer, a review date, and at least one scientific reference. Drafts may remain incomplete while authored.
+- The Markdown body follows the optional semantic lesson outline documented in [LESSON_CONTENT_SCHEMA.md](./LESSON_CONTENT_SCHEMA.md).
+- Lesson routing and navigation remain deferred to Phase 8.6; do not expose drafts publicly.
