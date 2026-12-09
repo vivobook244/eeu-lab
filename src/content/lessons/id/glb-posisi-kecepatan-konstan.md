@@ -256,8 +256,8 @@ Coba jawab tanpa melihat kembali contoh.
 
 ## Referensi ilmiah
 
-1. Moebs, W., Ling, S. J., & Sanny, J. (2016). *University Physics Volume 1*, Section 3.1: Position, Displacement, and Average Velocity. OpenStax. [Baca bagian 3.1](https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity).
-2. Moebs, W., Ling, S. J., & Sanny, J. (2016). *University Physics Volume 1*, Section 3.2: Instantaneous Velocity and Speed. OpenStax. [Baca bagian 3.2](https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed).
-3. Moebs, W., Ling, S. J., & Sanny, J. (2016). *University Physics Volume 1*, Chapter 3 Key Equations. OpenStax. [Lihat persamaan kunci](https://openstax.org/books/university-physics-volume-1/pages/3-key-equations).
+1. Moebs, W., Ling, S. J., & Sanny, J. (2016). _University Physics Volume 1_, Section 3.1: Position, Displacement, and Average Velocity. OpenStax. [Baca bagian 3.1](https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity).
+2. Moebs, W., Ling, S. J., & Sanny, J. (2016). _University Physics Volume 1_, Section 3.2: Instantaneous Velocity and Speed. OpenStax. [Baca bagian 3.2](https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed).
+3. Moebs, W., Ling, S. J., & Sanny, J. (2016). _University Physics Volume 1_, Chapter 3 Key Equations. OpenStax. [Lihat persamaan kunci](https://openstax.org/books/university-physics-volume-1/pages/3-key-equations).
 
 Materi ini merupakan penjelasan orisinal yang disusun dengan merujuk pada sumber di atas; bukan salinan teks atau gambar sumber.
