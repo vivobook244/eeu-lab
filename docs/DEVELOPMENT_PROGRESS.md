@@ -4927,3 +4927,42 @@ Complete the manual review gates and record the device/browser, assistive techno
 **Next**
 
 - Validate the collection schema and add focused tests for draft acceptance and publication review guards before authoring the first Indonesian and English lesson records.
+
+### 2026-12-09 — Phase 8.1 reusable lesson schema verified
+
+**Phase:** 8 — Learning Content and Localization  
+**Subphase:** 8.1 — Define reusable lesson content schema  
+**Status:** VERIFIED — automated validation and deployment passed
+
+**Work completed**
+
+- Extracted the lesson publication policy into `src/content/lesson-publication.ts` so the publication rules can be unit-tested independently and reused by the Astro collection schema.
+- Added six focused unit tests covering draft acceptance, approved-review enforcement, reviewer identity, review date, scientific references, and valid publication.
+- Updated `src/content.config.ts` to map the shared publication-policy issues into Astro schema validation.
+- Corrected optional review metadata types for the repository's `exactOptionalPropertyTypes` setting.
+
+**Commits**
+
+- `06a7c94` — extract lesson publication policy.
+- `44a09da` — add lesson publication policy tests.
+- `7d09081` — connect policy to Astro schema.
+- `af27f8c` — correct optional review metadata typing.
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E workflow [48284761270](https://github.com/vivobook244/eeu-lab/actions/runs/48284761270): SUCCESS for commit `af27f8ce72c7d7471da9bb58bc9153ee02d833ed`.
+- Astro diagnostics: 109 files checked; no errors or warnings reported by the successful check.
+- Vitest: 37 test files, 180/180 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 70/70 passed.
+- Vercel commit status: SUCCESS.
+- No new branch or dependency was introduced.
+
+**Scope note**
+
+- This verifies the reusable schema and automated publication policy only. It does not mean any lesson content has been authored or scientifically approved.
+- Existing preview routes remain `noindex, follow`.
+
+**Next**
+
+Begin Phase 8.2 by authoring the first Indonesian lesson for Gerak Lurus Beraturan, then validate its content against the schema and scientific-reference requirements.
