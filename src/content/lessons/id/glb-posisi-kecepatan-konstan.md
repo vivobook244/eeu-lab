@@ -84,6 +84,7 @@ Perpindahan satu dimensi dihitung dengan:
 \]
 
 dengan:
+
 - \(x_0\): posisi awal (m);
 - \(x\): posisi akhir (m);
 - \(\Delta x\): perpindahan (m).
@@ -98,6 +99,7 @@ Dalam percakapan sehari-hari, kelajuan dan kecepatan sering dianggap sama. Dalam
 - **Kecepatan** adalah besaran vektor: menyatakan laju perubahan posisi sekaligus arah gerak.
 
 Untuk gerak satu dimensi, tanda kecepatan menunjukkan arah berdasarkan sumbu yang dipilih:
+
 - \(v > 0\): bergerak ke arah positif;
 - \(v < 0\): bergerak ke arah negatif;
 - \(v = 0\): posisi tidak berubah pada saat atau interval yang dimaksud.
@@ -125,6 +127,7 @@ Pada GLB, kecepatan tidak berubah. Dengan memilih waktu awal \(t=0\), persamaan 
 \]
 
 Keterangan:
+
 - \(x(t)\): posisi pada waktu \(t\), dalam meter (m);
 - \(x_0\): posisi saat pengamatan dimulai, dalam meter (m);
 - \(v\): kecepatan konstan, dalam meter per sekon (m/s);
