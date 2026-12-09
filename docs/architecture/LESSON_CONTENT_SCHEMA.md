@@ -20,7 +20,7 @@ The `lessons` collection stores complete learner-facing lessons separately from 
 ## 3. Validated metadata
 
 | Field | Contract |
-|---|---|
+| --- | --- |
 | title, description | Required localized page metadata |
 | locale, slug, translationKey | Required locale and translation identity |
 | topic | Required Astro reference to a topic |
