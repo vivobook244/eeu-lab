@@ -5004,7 +5004,6 @@ Begin Phase 8.2 by authoring the first Indonesian lesson for Gerak Lurus Beratur
 
 - Review the GLB lesson for scientific accuracy and age-appropriate Indonesian language, then prepare its English counterpart with matching concepts, examples, equations, and references.
 
-
 ### 2026-12-09 — Phase 8.3 English GLB lesson drafted
 
 **Phase:** 8 — Learning Content and Localization  
