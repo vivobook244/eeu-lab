@@ -594,7 +594,13 @@ Exit criteria: GLB/GLBB experiments are usable, numerically validated, responsiv
 
 ### Phase 8 — Learning Content and Localization
 
-- 8.1 Define reusable lesson content schema\n  - Register a dedicated Astro `lessons` collection separate from topic metadata and articles\n  - Validate locale/translation identity, topic and prerequisite references, audience, difficulty, objectives, duration, and experiment linkage\n  - Define structured scientific bibliography and review metadata\n  - Reject publication unless scientific approval, reviewer/date, and at least one source are recorded\n  - Document semantic Markdown body conventions and draft-only authoring boundaries\n  - Keep lesson routes/navigation deferred to Phase 8.6
+- 8.1 Define reusable lesson content schema
+  - Register a dedicated Astro `lessons` collection separate from topic metadata and articles.
+  - Validate locale/translation identity, topic and prerequisite references, audience, difficulty, objectives, duration, and experiment linkage.
+  - Define structured scientific bibliography and review metadata.
+  - Reject publication unless scientific approval, reviewer/date, and at least one source are recorded.
+  - Document semantic Markdown body conventions and draft-only authoring boundaries.
+  - Keep lesson routes/navigation deferred to Phase 8.6.
 - 8.2 Author Indonesian lesson content
 - 8.3 Author English lesson content
 - 8.4 Render formulas and symbols accessibly
