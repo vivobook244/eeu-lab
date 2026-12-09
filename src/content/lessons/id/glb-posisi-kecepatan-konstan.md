@@ -253,7 +253,7 @@ Coba jawab tanpa melihat kembali contoh.
 4. Dua benda bergerak pada lintasan lurus dengan kelajuan 4 m/s. Benda A memiliki kecepatan +4 m/s dan benda B memiliki kecepatan −4 m/s. Apa persamaan dan perbedaan gerak keduanya?
 5. Mengapa benda yang bergerak dengan kecepatan tetap tidak harus memiliki posisi tetap?
 
-**Tantangan penerapan:** Buat tabel posisi benda setiap 1 s selama 5 s untuk \(x_0=-2\ \text{m}\) dan \(v=+1{,}5\ \text{m/s}\). Dari tabel tersebut, jelaskan pola perubahan posisi dan prediksi bentuk grafik posisi–waktu.
+**Tantangan penerapan:** Buat tabel posisi benda pada t = 0, 1, 2, 3, 4, dan 5 s untuk \(x_0=-2\ \text{m}\) dan \(v=+1{,}5\ \text{m/s}\). Dari tabel tersebut, jelaskan pola perubahan posisi dan prediksi bentuk grafik posisi–waktu.
 
 ---
 
