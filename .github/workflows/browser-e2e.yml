@@ -25,6 +25,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Diagnose progress Markdown formatting
+        run: npx prettier --write docs/DEVELOPMENT_PROGRESS.md && tail -n 60 docs/DEVELOPMENT_PROGRESS.md
+
       - name: Build production site
         run: npm run build
 
