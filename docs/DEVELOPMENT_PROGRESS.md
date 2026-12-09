@@ -4891,7 +4891,6 @@ Inspect the deployed Indonesian and English controls, confirm the stop behavior 
 
 Complete the manual review gates and record the device/browser, assistive technology, reviewer, findings, and evidence. Keep both preview routes `noindex, follow`; do not mark Phase 7.10 VERIFIED or begin Phase 8 until the release gates and complete lesson-content approval are satisfied.
 
-
 ### 2026-12-09 — Phase 8.1 reusable lesson schema implemented
 
 **Phase:** 8 — Learning Content and Localization  
