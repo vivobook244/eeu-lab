@@ -2,6 +2,7 @@ import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { locales } from "./i18n/config";
+import { getLessonPublicationIssues } from "./content/lesson-publication";
 
 const localeSchema = z.enum(locales);
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -96,29 +97,11 @@ const lessons = defineCollection({
       status: statusSchema,
     })
     .superRefine((lesson, context) => {
-      if (lesson.status !== "published") return;
-
-      if (lesson.scientificReview.status !== "approved") {
+      for (const issue of getLessonPublicationIssues(lesson)) {
         context.addIssue({
           code: "custom",
-          path: ["scientificReview", "status"],
-          message: "Published lessons require approved scientific review.",
-        });
-      }
-
-      if (!lesson.scientificReview.reviewer || !lesson.scientificReview.reviewedAt) {
-        context.addIssue({
-          code: "custom",
-          path: ["scientificReview"],
-          message: "Published lessons require a named reviewer and review date.",
-        });
-      }
-
-      if (lesson.scientificReferences.length === 0) {
-        context.addIssue({
-          code: "custom",
-          path: ["scientificReferences"],
-          message: "Published lessons require at least one scientific reference.",
+          path: issue.path.split("."),
+          message: issue.message,
         });
       }
     }),
