@@ -4890,3 +4890,36 @@ Inspect the deployed Indonesian and English controls, confirm the stop behavior 
 **Next**
 
 Complete the manual review gates and record the device/browser, assistive technology, reviewer, findings, and evidence. Keep both preview routes `noindex, follow`; do not mark Phase 7.10 VERIFIED or begin Phase 8 until the release gates and complete lesson-content approval are satisfied.
+
+
+### 2026-12-09 — Phase 8.1 reusable lesson schema implemented
+
+**Phase:** 8 — Learning Content and Localization  
+**Subphase:** 8.1 — Define reusable lesson content schema  
+**Status:** IMPLEMENTED — validation pending
+
+**Repository preflight**
+- Working branch: `main`.
+- Phase 7.10 documentation and the existing labs/topics/articles collections were inspected before implementation.
+- Existing topic records remain topic/catalog metadata; articles remain supporting editorial content. A separate lesson collection avoids overloading either model.
+
+**Work completed**
+- Registered a dedicated Astro `lessons` collection under `src/content.config.ts`, loading localized Markdown from `src/content/lessons/{locale}/`.
+- Added typed topic and lesson-prerequisite references, locale/translation identity, SMP/SMA audience, difficulty, ordering, estimated duration, learning objectives, and optional experiment linkage.
+- Added structured scientific bibliography metadata with HTTPS-only source URLs.
+- Added scientific-review metadata and schema-level publication guards: published lessons require approved review, a named reviewer, a review date, and at least one scientific reference.
+- Documented the metadata contract, Markdown body conventions, scientific/editorial rules, and publication boundaries in `docs/architecture/LESSON_CONTENT_SCHEMA.md`.
+- Linked the dedicated lesson model from `docs/architecture/CONTENT_MODEL.md` and expanded Phase 8.1 acceptance tasks in the roadmap.
+- No lesson records, public routes, dependencies, backend, or database were added in this step.
+
+**Commits**
+- `88593c8` — add reusable lesson collection schema.
+- `f43df0e` — document lesson content schema.
+
+**Validation**
+- Pending Astro diagnostics, full quality gate, schema tests, and draft/publication behavior verification.
+- No Phase 8.1 VERIFIED claim is made yet.
+- Existing preview routes remain `noindex, follow`.
+
+**Next**
+- Validate the collection schema and add focused tests for draft acceptance and publication review guards before authoring the first Indonesian and English lesson records.
