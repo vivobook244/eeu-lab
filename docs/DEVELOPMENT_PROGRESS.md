@@ -5040,3 +5040,35 @@ Begin Phase 8.2 by authoring the first Indonesian lesson for Gerak Lurus Beratur
 **Next**
 
 - Perform a paired Indonesian-English content audit: check conceptual equivalence, physics terminology, equation rendering, sign conventions, examples, and learner prompts. Record actual reviewer identity and findings only when review is performed.
+
+### 2026-12-09 — Phase 8.3 paired GLB lesson audit completed
+
+**Phase:** 8 — Learning Content and Localization  
+**Subphase:** 8.3 — Paired Indonesian-English content audit  
+**Status:** INTERNAL CONSISTENCY AUDIT PASSED — formal scientific and language review pending
+
+**Work completed**
+
+- Audited the Indonesian and English GLB foundation drafts for conceptual coverage, physics terminology, sign conventions, equation consistency, worked-example parity, graph interpretation, and learner prompts.
+- Confirmed both versions use the same values and produce the same results in the eastward and negative-velocity worked examples.
+- Independently checked the application challenge: for `x₀ = −2 m` and `v = +1.5 m/s`, positions at 0–5 s are −2, −0.5, 1, 2.5, 4, and 5.5 m.
+- Clarified the application challenge in both languages by explicitly listing the six sample times from 0 s through 5 s.
+- Recorded the findings and remaining review gates in `docs/reviews/GLB_LESSON_PAIRED_CONTENT_AUDIT.md`.
+
+**Commits**
+
+- `32c27a6` — clarify Indonesian GLB challenge sampling.
+- `934d797` — clarify English GLB challenge sampling.
+- `aca87d8` — record paired GLB lesson audit.
+
+**Audit outcome**
+
+- No blocking physics, arithmetic, or ID–EN parity discrepancy was found in this internal pass.
+- OpenStax source metadata and the cited definitions/equations were checked against the cited sections.
+- The OpenStax CC BY-NC-SA licensing boundary is documented as a precaution before any direct reuse of source text, figures, or activities, particularly in a monetized product.
+- This is an internal consistency audit only. It is not a subject-matter expert approval, professional translation review, accessibility sign-off, or publication approval.
+- Both lesson records remain `status: draft` and `scientificReview.status: not-reviewed`.
+
+**Next**
+
+Proceed to Phase 8.4 — accessible equation presentation, while keeping the manual scientific and language review gates open. Do not publish the lessons or remove preview `noindex` based on this audit.
