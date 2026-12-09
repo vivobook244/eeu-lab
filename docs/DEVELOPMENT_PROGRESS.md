@@ -5003,3 +5003,41 @@ Begin Phase 8.2 by authoring the first Indonesian lesson for Gerak Lurus Beratur
 **Next**
 
 - Review the GLB lesson for scientific accuracy and age-appropriate Indonesian language, then prepare its English counterpart with matching concepts, examples, equations, and references.
+
+
+### 2026-12-09 — Phase 8.3 English GLB lesson drafted
+
+**Phase:** 8 — Learning Content and Localization  
+**Subphase:** 8.3 — Create the English counterpart  
+**Status:** DRAFT AUTHORED — automated validation and deployment passed; scientific and language review pending
+
+**Work completed**
+
+- Added `src/content/lessons/en/uniform-linear-motion-position-constant-velocity.md` as the English counterpart to the Indonesian GLB foundation lesson.
+- Reused the same `translationKey`, audience, difficulty, lesson order, estimated duration, learning objectives, and three OpenStax references.
+- Matched the conceptual sequence: one-dimensional constant velocity, reference point and sign convention, position/displacement/distance, speed/velocity, SI units, position equation, zero acceleration, worked examples in both directions, graph interpretation, model limitations, misconceptions, and learner self-checks.
+- Linked the lesson to the existing English topic `en/uniform-linear-motion`.
+- Kept `status: draft` and `scientificReview.status: not-reviewed`; no reviewer identity or approval was fabricated.
+- No public lesson route, navigation entry, dependency, backend, or database was added.
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E workflow [48289754718](https://github.com/vivobook244/eeu-lab/actions/runs/48289754718) (#567): SUCCESS for commit `f0e72c2ef0ee736dd8d472abd08020c315d1a555`.
+- Astro diagnostics: 109 files; 0 errors and 0 warnings.
+- ESLint: PASS.
+- Prettier: PASS.
+- Vitest: 37 test files, 180/180 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 70/70 passed.
+- Vercel commit status: SUCCESS.
+- No new branch or dependency was introduced.
+
+**Review and release boundary**
+
+- Automated validation confirms that the English draft is structurally valid and does not break the existing site. It does not establish translation quality or scientific approval.
+- Scientific review, Indonesian-English terminology consistency review, and accessibility review of both lesson texts remain open.
+- Keep preview routes `noindex, follow`; do not publish or generate public lesson routes before review and the later Phase 8.6 routing work.
+
+**Next**
+
+- Perform a paired Indonesian-English content audit: check conceptual equivalence, physics terminology, equation rendering, sign conventions, examples, and learner prompts. Record actual reviewer identity and findings only when review is performed.
