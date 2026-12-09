@@ -1,6 +1,6 @@
 ---
 title: "Gerak Lurus Beraturan: Posisi dan Kecepatan Konstan"
-description: "Pelajari cara mendeskripsikan gerak satu dimensi dengan kecepatan tetap, menggunakan persamaan posisi, dan membaca grafik gerak."
+description: Pelajari cara mendeskripsikan gerak satu dimensi dengan kecepatan tetap, menggunakan persamaan posisi, dan membaca grafik gerak.
 locale: id
 slug: glb-posisi-kecepatan-konstan
 translationKey: uniform-linear-motion-foundations
@@ -10,11 +10,11 @@ difficulty: introductory
 order: 1
 estimatedMinutes: 25
 learningObjectives:
-  - "Menjelaskan syarat gerak lurus beraturan dalam satu dimensi."
-  - "Membedakan posisi, perpindahan, jarak tempuh, kelajuan, dan kecepatan."
-  - "Menggunakan x(t) = x₀ + vt untuk menentukan posisi benda."
-  - "Menafsirkan kemiringan grafik posisi terhadap waktu sebagai kecepatan."
-  - "Menentukan tanda kecepatan berdasarkan arah positif yang dipilih."
+  - Menjelaskan syarat gerak lurus beraturan dalam satu dimensi.
+  - Membedakan posisi, perpindahan, jarak tempuh, kelajuan, dan kecepatan.
+  - Menggunakan x(t) = x₀ + vt untuk menentukan posisi benda.
+  - Menafsirkan kemiringan grafik posisi terhadap waktu sebagai kecepatan.
+  - Menentukan tanda kecepatan berdasarkan arah positif yang dipilih.
 prerequisites: []
 scientificReferences:
   - title: "University Physics Volume 1, Section 3.1: Position, Displacement, and Average Velocity"
