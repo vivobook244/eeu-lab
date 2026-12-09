@@ -2,7 +2,7 @@
 
 **Status:** Phase 7.10 validation in progress  
 **Phase:** 7.10 — Validate scientific behavior and user experience  
-**Last reviewed:** 2026-12-08
+**Last reviewed:** 2026-12-09
 
 ## Validation goals
 
@@ -56,6 +56,10 @@ Perform this on both localized preview routes, using the same browser and record
 7. Repeat at a narrow mobile viewport with a hardware keyboard if available. Do not treat touch-only interaction as keyboard evidence.
 
 Record the route, browser/version, viewport, date, pass/fail result, and any failing control. A failed step must be fixed and retested before this gate is checked.
+
+### User-reported manual QA
+
+On 2026-12-09, the user reported that the manual keyboard walkthrough succeeded after being asked to test the Indonesian preview and repeat on the English preview. Record this as a user-reported pass for keyboard-only navigation and operation on both localized routes. Browser/version, exact viewport, date/time of the actual test, and step-by-step observations were not supplied. Narrow-mobile hardware-keyboard coverage is not independently established by this report. The screen-reader and subject-matter review gates remain open.
 
 ### User visual feedback
 
