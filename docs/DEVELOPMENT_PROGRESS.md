@@ -4898,11 +4898,13 @@ Complete the manual review gates and record the device/browser, assistive techno
 **Status:** IMPLEMENTED — validation pending
 
 **Repository preflight**
+
 - Working branch: `main`.
 - Phase 7.10 documentation and the existing labs/topics/articles collections were inspected before implementation.
 - Existing topic records remain topic/catalog metadata; articles remain supporting editorial content. A separate lesson collection avoids overloading either model.
 
 **Work completed**
+
 - Registered a dedicated Astro `lessons` collection under `src/content.config.ts`, loading localized Markdown from `src/content/lessons/{locale}/`.
 - Added typed topic and lesson-prerequisite references, locale/translation identity, SMP/SMA audience, difficulty, ordering, estimated duration, learning objectives, and optional experiment linkage.
 - Added structured scientific bibliography metadata with HTTPS-only source URLs.
@@ -4912,10 +4914,12 @@ Complete the manual review gates and record the device/browser, assistive techno
 - No lesson records, public routes, dependencies, backend, or database were added in this step.
 
 **Commits**
+
 - `88593c8` — add reusable lesson collection schema.
 - `f43df0e` — document lesson content schema.
 
 **Validation**
+
 - Pending Astro diagnostics, full quality gate, schema tests, and draft/publication behavior verification.
 - No Phase 8.1 VERIFIED claim is made yet.
 - Existing preview routes remain `noindex, follow`.
