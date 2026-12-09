@@ -19,21 +19,21 @@ The `lessons` collection stores complete learner-facing lessons separately from 
 
 ## 3. Validated metadata
 
-| Field | Contract |
-| --- | --- |
-| title, description | Required localized page metadata |
-| locale, slug, translationKey | Required locale and translation identity |
-| topic | Required Astro reference to a topic |
-| audience | `smp`, `sma`, or `smp-sma` |
-| difficulty | `introductory`, `intermediate`, or `advanced` |
-| order | Non-negative integer for deterministic ordering |
-| estimatedMinutes | Positive integer reading/learning estimate |
-| learningObjectives | One or more measurable learner outcomes |
-| prerequisites | Zero or more typed lesson references |
-| relatedExperimentId | Optional stable experiment identifier; never solver code |
-| scientificReferences | Structured bibliographic references with HTTPS URLs |
-| scientificReview | `not-reviewed`, `in-review`, or `approved`, with optional reviewer/date until approval |
-| status | `draft` or `published` |
+| Field               | Contract                                                                    |
+| ------------------- | ---------------------------------------------------------------------------- |
+| title, description  | Required localized page metadata                                             |
+| locale, slug, translationKey | Required locale and translation identity                             |
+| topic               | Required Astro reference to a topic                                          |
+| audience            | `smp`, `sma`, or `smp-sma`                                                    |
+| difficulty          | `introductory`, `intermediate`, or `advanced`                                |
+| order               | Non-negative integer for deterministic ordering                             |
+| estimatedMinutes    | Positive integer reading/learning estimate                                   |
+| learningObjectives  | One or more measurable learner outcomes                                      |
+| prerequisites       | Zero or more typed lesson references                                         |
+| relatedExperimentId | Optional stable experiment identifier; never solver code                    |
+| scientificReferences| Structured bibliographic references with HTTPS URLs                         |
+| scientificReview    | `not-reviewed`, `in-review`, or `approved`, with optional reviewer/date until approval |
+| status              | `draft` or `published`                                                       |
 
 A published lesson is rejected by schema validation unless its scientific review is approved, a reviewer and review date are recorded, and at least one scientific reference is present. Draft lessons may omit these release fields while being authored.
 
