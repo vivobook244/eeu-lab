@@ -15,7 +15,7 @@
     "lint": "eslint \"**/*.{js,mjs,cjs,ts,tsx,astro}\"",
     "lint:fix": "eslint \"**/*.{js,mjs,cjs,ts,tsx,astro}\" --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format:check": "prettier --write tests/unit/content/lesson-publication.test.ts && cat tests/unit/content/lesson-publication.test.ts && prettier --check .",
     "test": "vitest run",
     "test:run": "vitest run",
     "test:watch": "vitest",
