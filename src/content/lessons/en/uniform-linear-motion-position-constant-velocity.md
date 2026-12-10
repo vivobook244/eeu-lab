@@ -92,11 +92,11 @@ In one dimension, displacement is calculated as:
 
 where:
 
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial position, x sub zero"><mrow><mtext>x₀</mtext></mrow></math>: initial position (m);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="position, x"><mrow><mtext>x</mtext></mrow></math>: final position (m);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="change in position, delta x"><mrow><mtext>Δx</mtext></mrow></math>: displacement (m).
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial position, x sub zero"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math>: initial position (m);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="position, x"><mrow><mi>x</mi></mrow></math>: final position (m);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="change in position, delta x"><mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mrow></math>: displacement (m).
 
-Displacement can be positive or negative, while distance traveled cannot be negative. If an object reverses direction, its distance traveled can be greater than the magnitude of its displacement. In uniform linear motion, direction does not change; therefore, the distance traveled during a time interval <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="elapsed time, delta t"><mrow><mtext>Δt</mtext></mrow></math> is <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="the magnitude of velocity times elapsed time"><mrow><mtext>|v|Δt</mtext></mrow></math>.
+Displacement can be positive or negative, while distance traveled cannot be negative. If an object reverses direction, its distance traveled can be greater than the magnitude of its displacement. In uniform linear motion, direction does not change; therefore, the distance traveled during a time interval <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="elapsed time, delta t"><mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mrow></math> is <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="the magnitude of velocity times elapsed time"><mrow><mrow><mo>|</mo><mi>v</mi><mo>|</mo><mi>Δ</mi><mi>t</mi></mrow></mrow></math>.
 
 ## 2. Speed and velocity are different
 
@@ -107,9 +107,9 @@ In everyday conversation, speed and velocity are often used as if they mean the 
 
 For one-dimensional motion, the sign of velocity indicates direction relative to the chosen axis:
 
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity is greater than zero"><mrow><mtext>v &gt; 0</mtext></mrow></math>: motion in the positive direction;
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity is less than zero"><mrow><mtext>v &lt; 0</mtext></mrow></math>: motion in the negative direction;
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity equals zero"><mrow><mtext>v = 0</mtext></mrow></math>: position is not changing at that instant or throughout that interval.
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity is greater than zero"><mrow><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow></mrow></math>: motion in the positive direction;
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity is less than zero"><mrow><mrow><mi>v</mi><mo>&lt;</mo><mn>0</mn></mrow></mrow></math>: motion in the negative direction;
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity equals zero"><mrow><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow></mrow></math>: position is not changing at that instant or throughout that interval.
 
 Instantaneous speed is the magnitude of velocity:
 
@@ -135,7 +135,7 @@ Average velocity is defined as displacement divided by the time interval:
 
 
 
-In uniform linear motion, velocity does not change. If we choose the initial time to be <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time equals zero"><mrow><mtext>t = 0</mtext></mrow></math>, the relationship becomes:
+In uniform linear motion, velocity does not change. If we choose the initial time to be <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time equals zero"><mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></mrow></math>, the relationship becomes:
 
 
 
@@ -147,12 +147,12 @@ In uniform linear motion, velocity does not change. If we choose the initial tim
 
 where:
 
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="position as a function of time"><mrow><mtext>x(t)</mtext></mrow></math>: position at time <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time"><mrow><mtext>t</mtext></mrow></math>, in meters (m);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial position, x sub zero"><mrow><mtext>x₀</mtext></mrow></math>: position when the observation begins, in meters (m);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity"><mrow><mtext>v</mtext></mrow></math>: constant velocity, in meters per second (m/s);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time"><mrow><mtext>t</mtext></mrow></math>: elapsed time since the initial condition was set, in seconds (s).
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="position as a function of time"><mrow><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow></math>: position at time <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time"><mrow><mi>t</mi></mrow></math>, in meters (m);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial position, x sub zero"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math>: position when the observation begins, in meters (m);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity"><mrow><mi>v</mi></mrow></math>: constant velocity, in meters per second (m/s);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time"><mrow><mi>t</mi></mrow></math>: elapsed time since the initial condition was set, in seconds (s).
 
-Notice that <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time"><mrow><mtext>t</mtext></mrow></math> in this equation is elapsed time measured from the chosen initial condition. If the observation begins at a clock time <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial clock time, t sub zero"><mrow><mtext>t₀</mtext></mrow></math>, use the more general form:
+Notice that <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time"><mrow><mi>t</mi></mrow></math> in this equation is elapsed time measured from the chosen initial condition. If the observation begins at a clock time <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial clock time, t sub zero"><mrow><msub><mi>t</mi><mn>0</mn></msub></mrow></math>, use the more general form:
 
 
 
@@ -176,7 +176,7 @@ Acceleration describes how velocity changes over time. Since velocity remains co
 
 
 
-Zero acceleration does not mean that an object must be at rest. It can continue moving with a nonzero constant velocity. An object at rest is a special case in which <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity equals zero"><mrow><mtext>v = 0</mtext></mrow></math>.
+Zero acceleration does not mean that an object must be at rest. It can continue moving with a nonzero constant velocity. An object at rest is a special case in which <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity equals zero"><mrow><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow></mrow></math>.
 
 ## 4. Guided example: a robot moving east
 
@@ -184,9 +184,9 @@ A robot is initially at position 5 m. It moves in a straight line eastward with 
 
 **Step 1 — Identify the known quantities and signs.**
 
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial position equals five meters"><mrow><mtext>x₀ = 5 m</mtext></mrow></math>
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity equals positive two meters per second"><mrow><mtext>v = +2 m/s</mtext></mrow></math>, because east is chosen as the positive direction
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="elapsed time equals four seconds"><mrow><mtext>t = 4 s</mtext></mrow></math>
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial position equals five meters"><mrow><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>5</mn><mspace width="0.15em"/><mtext>m</mtext></mrow></mrow></math>
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity equals positive two meters per second"><mrow><mrow><mi>v</mi><mo>=</mo><mo>+</mo><mn>2</mn><mspace width="0.15em"/><mfrac><mtext>m</mtext><mtext>s</mtext></mfrac></mrow></mrow></math>, because east is chosen as the positive direction
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="elapsed time equals four seconds"><mrow><mrow><mi>t</mi><mo>=</mo><mn>4</mn><mspace width="0.15em"/><mtext>s</mtext></mrow></mrow></math>
 
 **Step 2 — Use the uniform-motion equation.**
 
@@ -212,7 +212,7 @@ Therefore, the robot's final position is **13 m** relative to the origin, and it
 
 ### What if the robot moves in the opposite direction?
 
-Now consider another robot that starts at position 12 m and moves with a constant velocity of <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="negative one point five meters per second"><mrow><mtext>−1.5 m/s</mtext></mrow></math> for 4 s.
+Now consider another robot that starts at position 12 m and moves with a constant velocity of <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="negative one point five meters per second"><mrow><mrow><mo>−</mo><mn>1.5</mn><mspace width="0.15em"/><mfrac><mtext>m</mtext><mtext>s</mtext></mfrac></mrow></mrow></math> for 4 s.
 
 
 
@@ -260,7 +260,7 @@ The greater the magnitude of the slope, the greater the object's speed. A steepe
 
 Because velocity is constant in uniform linear motion, its velocity-versus-time graph is a horizontal line. It lies above the time axis for positive velocity, below the time axis for negative velocity, and on the time axis when the object is at rest.
 
-Displacement over a time interval can be read as the signed area under the v–t graph. For constant velocity, this signed area equals <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity multiplied by elapsed time"><mrow><mtext>vΔt</mtext></mrow></math>.
+Displacement over a time interval can be read as the signed area under the v–t graph. For constant velocity, this signed area equals <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity multiplied by elapsed time"><mrow><mrow><mi>v</mi><mi>Δ</mi><mi>t</mi></mrow></mrow></math>.
 
 ### Acceleration-versus-time graph (a–t)
 
@@ -283,20 +283,20 @@ Check these common misconceptions:
 - Uniform linear motion is one-dimensional motion with constant velocity and zero acceleration.
 - Position describes location relative to a reference point; displacement describes the change in position; distance traveled measures the length of the path.
 - Velocity includes direction, while speed is the magnitude of velocity.
-- The position equation is <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="position at time t equals initial position plus velocity multiplied by elapsed time"><mrow><mtext>x(t) = x₀ + vt</mtext></mrow></math> when time is measured from the initial condition.
+- The position equation is <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="position at time t equals initial position plus velocity multiplied by elapsed time"><mrow><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mi>t</mi></mrow></mrow></math> when time is measured from the initial condition.
 - The slope of a position-versus-time graph represents velocity. A velocity-versus-time graph is horizontal, and an acceleration-versus-time graph is at zero.
 
 ## 8. Check your understanding
 
 Try answering these questions without looking back at the examples.
 
-1. An object is at position <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="negative three meters"><mrow><mtext>−3 m</mtext></mrow></math>. Does the negative sign automatically mean that it is moving in the negative direction? Explain.
+1. An object is at position <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="negative three meters"><mrow><mrow><mo>−</mo><mn>3</mn><mspace width="0.15em"/><mtext>m</mtext></mrow></mrow></math>. Does the negative sign automatically mean that it is moving in the negative direction? Explain.
 2. An object moves from position 2 m to position 11 m in 3 s at constant velocity. What are its displacement and velocity?
 3. If a position-versus-time graph is a straight line sloping downward, what can you conclude about the sign of its velocity?
 4. Two objects move along a straight path at a speed of 4 m/s. Object A has a velocity of +4 m/s, while object B has a velocity of −4 m/s. How are their motions similar and different?
 5. Why can an object moving at constant velocity still have a changing position?
 
-**Application challenge:** Create a table of the object's position at t = 0, 1, 2, 3, 4, and 5 s, given <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial position equals negative two meters"><mrow><mtext>x₀ = −2 m</mtext></mrow></math> and <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity equals positive one point five meters per second"><mrow><mtext>v = +1.5 m/s</mtext></mrow></math>. From the table, describe the pattern of position changes and predict the shape of the position-versus-time graph.
+**Application challenge:** Create a table of the object's position at t = 0, 1, 2, 3, 4, and 5 s, given <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="initial position equals negative two meters"><mrow><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>2</mn><mspace width="0.15em"/><mtext>m</mtext></mrow></mrow></math> and <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity equals positive one point five meters per second"><mrow><mrow><mi>v</mi><mo>=</mo><mo>+</mo><mn>1.5</mn><mspace width="0.15em"/><mfrac><mtext>m</mtext><mtext>s</mtext></mfrac></mrow></mrow></math>. From the table, describe the pattern of position changes and predict the shape of the position-versus-time graph.
 
 ---
 
