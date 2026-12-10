@@ -12,6 +12,13 @@ const lessonPaths = {
   ),
 };
 
+const mathPattern = /<math\\b[^>]*>/g;
+const displayMathPattern =
+  /<math\\b[^>]*display="block"[^>]*>([\\s\\S]*?)<\\/math>/g;
+const wrapperPattern = /<div class="lesson-equation"[^>]*>/g;
+const semanticPattern = /<(mi|mn|mo|msub|msup|mfrac)\\b/;
+const accessibleNamePattern = /aria-label="[^"]+"/;
+
 async function readLesson(locale: keyof typeof lessonPaths) {
   return readFile(lessonPaths[locale], "utf8");
 }
@@ -21,12 +28,12 @@ describe("accessible lesson equations", () => {
     "gives every %s MathML expression an accessible name",
     async (locale) => {
       const content = await readLesson(locale);
-      const mathTags = content.match(/<math\b[^>]*>/g) ?? [];
+      const mathTags = content.match(mathPattern) ?? [];
       const allHaveNames = mathTags.every((tag) =>
-        tag.includes("aria-label="),
+        accessibleNamePattern.test(tag),
       );
 
-      expect(mathTags.length).toBeGreaterThan(0);
+      expect(mathTags).not.toHaveLength(0);
       expect(allHaveNames).toBe(true);
     },
   );
@@ -35,25 +42,22 @@ describe("accessible lesson equations", () => {
     "uses structured MathML and keyboard-scrollable display regions in %s",
     async (locale) => {
       const content = await readLesson(locale);
-      const displayMath = [
-        ...content.matchAll(
-          /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g,
-        ),
-      ].map((match) => match[1] ?? "");
-      const wrappers =
-        content.match(/<div class="lesson-equation"[^>]*>/g) ?? [];
-      const allStructured = displayMath.every((markup) =>
-        /<(mi|mn|mo|msub|msup|mfrac)\b/.test(markup),
+      const matches = [...content.matchAll(displayMathPattern)];
+      const formulas = matches.map((match) => match[1] ?? "");
+      const wrappers = content.match(wrapperPattern) ?? [];
+      const allStructured = formulas.every((formula) =>
+        semanticPattern.test(formula),
       );
-      const allKeyboardScrollable = wrappers.every(
-        (wrapper) =>
+      const allKeyboardScrollable = wrappers.every((wrapper) => {
+        return (
           wrapper.includes('tabindex="0"') &&
           wrapper.includes('role="region"') &&
-          wrapper.includes("aria-label="),
-      );
+          wrapper.includes("aria-label=")
+        );
+      });
 
-      expect(displayMath.length).toBeGreaterThan(0);
-      expect(displayMath.length).toBe(wrappers.length);
+      expect(formulas).not.toHaveLength(0);
+      expect(formulas).toHaveLength(wrappers.length);
       expect(allStructured).toBe(true);
       expect(allKeyboardScrollable).toBe(true);
     },
@@ -64,15 +68,17 @@ describe("accessible lesson equations", () => {
     const labels = [...content.matchAll(/aria-label="([^"]+)"/g)].map(
       (match) => match[1] ?? "",
     );
-
-    expect(labels).not.toContain(
+    const englishLabels = [
       "Equation display. Scroll horizontally if needed.",
-    );
-    expect(labels).not.toContain(
       "displacement equals final position minus initial position",
-    );
-    expect(labels).not.toContain("time");
-    expect(labels).not.toContain("velocity");
+      "time",
+      "velocity",
+    ];
+
+    for (const label of englishLabels) {
+      expect(labels).not.toContain(label);
+    }
+
     expect(labels).toContain(
       "perpindahan sama dengan posisi akhir dikurangi posisi awal",
     );
