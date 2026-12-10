@@ -85,7 +85,7 @@ Perpindahan satu dimensi dihitung dengan:
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="perpindahan sama dengan posisi akhir dikurangi posisi awal"><mrow><mtext>Δx = x − x₀</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="perpindahan sama dengan posisi akhir dikurangi posisi awal"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>
 </div>
 
 
@@ -116,7 +116,7 @@ Kelajuan sesaat adalah besar kecepatan:
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="kelajuan sama dengan besar kecepatan"><mrow><mtext>kelajuan = |v|</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="kelajuan sama dengan besar kecepatan"><mrow><mtext>kelajuan</mtext><mo>=</mo><mo>|</mo><mi>v</mi><mo>|</mo></mrow></math>
 </div>
 
 
@@ -130,7 +130,7 @@ Kecepatan rata-rata didefinisikan sebagai perpindahan dibagi selang waktu:
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="kecepatan rata-rata sama dengan perpindahan dibagi selang waktu"><mrow><mtext>v rata-rata = Δx / Δt</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="kecepatan rata-rata sama dengan perpindahan dibagi selang waktu"><mrow><msub><mi>v</mi><mtext>rata-rata</mtext></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow></math>
 </div>
 
 
@@ -140,7 +140,7 @@ Pada GLB, kecepatan tidak berubah. Dengan memilih waktu awal <math class="lesson
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi pada waktu t sama dengan posisi awal ditambah kecepatan konstan dikalikan waktu yang telah berlalu"><mrow><mtext>x(t) = x₀ + vt</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi pada waktu t sama dengan posisi awal ditambah kecepatan konstan dikalikan waktu yang telah berlalu"><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mi>t</mi></mrow></math>
 </div>
 
 
@@ -157,7 +157,7 @@ Perhatikan bahwa <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/Ma
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi pada waktu t sama dengan posisi awal ditambah kecepatan konstan dikalikan selisih t dan waktu awal"><mrow><mtext>x(t) = x₀ + v(t − t₀)</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi pada waktu t sama dengan posisi awal ditambah kecepatan konstan dikalikan selisih t dan waktu awal"><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo>)</mo></mrow></math>
 </div>
 
 
@@ -171,7 +171,7 @@ Percepatan menyatakan perubahan kecepatan terhadap waktu. Karena kecepatan GLB t
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="percepatan sama dengan perubahan kecepatan dibagi selang waktu dan sama dengan nol meter per sekon kuadrat"><mrow><mtext>a = Δv / Δt = 0 m/s²</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="percepatan sama dengan perubahan kecepatan dibagi selang waktu dan sama dengan nol meter per sekon kuadrat"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>v</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mspace width="0.2em"/><mfrac><mi>m</mi><msup><mi>s</mi><mn>2</mn></msup></mfrac></mrow></math>
 </div>
 
 
@@ -193,7 +193,7 @@ Sebuah robot berada pada posisi awal 5 m. Robot bergerak lurus ke arah timur den
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi pada waktu t sama dengan posisi awal ditambah kecepatan dikalikan waktu; lima ditambah dua kali empat; sama dengan tiga belas meter"><mrow><mtext>x(t) = x₀ + vt</mtext><mspace linebreak="newline"/><mtext>= 5 + (2)(4)</mtext><mspace linebreak="newline"/><mtext>= 13 m</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi pada waktu t sama dengan posisi awal ditambah kecepatan dikalikan waktu; lima ditambah dua kali empat; sama dengan tiga belas meter"><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mi>t</mi><mspace linebreak="newline"/><mo>=</mo><mn>5</mn><mo>+</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>(</mo><mn>4</mn><mo>)</mo><mspace linebreak="newline"/><mo>=</mo><mn>13</mn><mspace width="0.2em"/><mi>m</mi></mrow></math>
 </div>
 
 
@@ -203,7 +203,7 @@ Sebuah robot berada pada posisi awal 5 m. Robot bergerak lurus ke arah timur den
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="perpindahan sama dengan posisi akhir dikurangi posisi awal, tiga belas dikurangi lima, sama dengan positif delapan meter"><mrow><mtext>Δx = x − x₀ = 13 − 5 = +8 m</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="perpindahan sama dengan posisi akhir dikurangi posisi awal, tiga belas dikurangi lima, sama dengan positif delapan meter"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>13</mn><mo>−</mo><mn>5</mn><mo>=</mo><mo>+</mo><mn>8</mn><mspace width="0.2em"/><mi>m</mi></mrow></math>
 </div>
 
 
@@ -217,7 +217,7 @@ Sekarang sebuah robot lain mulai dari posisi 12 m dan bergerak dengan kecepatan 
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi akhir sama dengan dua belas ditambah negatif satu koma lima kali empat, sama dengan enam meter"><mrow><mtext>x = 12 + (−1.5)(4) = 6 m</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi akhir sama dengan dua belas ditambah negatif satu koma lima kali empat, sama dengan enam meter"><mrow><mtext>x = 12 + (−1,5)(4) = 6 m</mtext></mrow></math>
 </div>
 
 
@@ -227,7 +227,7 @@ Perpindahannya:
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="perpindahan sama dengan enam dikurangi dua belas, sama dengan negatif enam meter"><mrow><mtext>Δx = 6 − 12 = −6 m</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="perpindahan sama dengan enam dikurangi dua belas, sama dengan negatif enam meter"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>12</mn><mo>=</mo><mo>−</mo><mn>6</mn><mspace width="0.2em"/><mi>m</mi></mrow></math>
 </div>
 
 
@@ -245,7 +245,7 @@ Untuk GLB, grafik posisi terhadap waktu berupa garis lurus. Kemiringan atau grad
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="kecepatan sama dengan perubahan posisi dibagi selang waktu"><mrow><mtext>v = Δx / Δt</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="kecepatan sama dengan perubahan posisi dibagi selang waktu"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow></math>
 </div>
 
 
