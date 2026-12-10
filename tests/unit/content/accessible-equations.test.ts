@@ -2,10 +2,7 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 const lessonPaths = {
-  id: new URL(
-    "../../../src/content/lessons/id/glb-posisi-kecepatan-konstan.md",
-    import.meta.url,
-  ),
+  id: new URL("../../../src/content/lessons/id/glb-posisi-kecepatan-konstan.md", import.meta.url),
   en: new URL(
     "../../../src/content/lessons/en/uniform-linear-motion-position-constant-velocity.md",
     import.meta.url,
@@ -13,8 +10,7 @@ const lessonPaths = {
 };
 
 const mathPattern = /<math\b[^>]*>/g;
-const displayMathPattern =
-  /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g;
+const displayMathPattern = /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g;
 const wrapperPattern = /<div class="lesson-equation"[^>]*>/g;
 const semanticPattern = /<(mi|mn|mo|msub|msup|mfrac)\b/;
 const accessibleNamePattern = /aria-label="[^"]+"/;
@@ -29,9 +25,7 @@ describe("accessible lesson equations", () => {
     async (locale) => {
       const content = await readLesson(locale);
       const mathTags = content.match(mathPattern) ?? [];
-      const allHaveNames = mathTags.every((tag) =>
-        accessibleNamePattern.test(tag),
-      );
+      const allHaveNames = mathTags.every((tag) => accessibleNamePattern.test(tag));
 
       expect(mathTags).not.toHaveLength(0);
       expect(allHaveNames).toBe(true);
@@ -45,9 +39,7 @@ describe("accessible lesson equations", () => {
       const matches = [...content.matchAll(displayMathPattern)];
       const formulas = matches.map((match) => match[1] ?? "");
       const wrappers = content.match(wrapperPattern) ?? [];
-      const allStructured = formulas.every((formula) =>
-        semanticPattern.test(formula),
-      );
+      const allStructured = formulas.every((formula) => semanticPattern.test(formula));
       const allKeyboardScrollable = wrappers.every((wrapper) => {
         return (
           wrapper.includes('tabindex="0"') &&
@@ -79,8 +71,6 @@ describe("accessible lesson equations", () => {
       expect(labels).not.toContain(label);
     }
 
-    expect(labels).toContain(
-      "perpindahan sama dengan posisi akhir dikurangi posisi awal",
-    );
+    expect(labels).toContain("perpindahan sama dengan posisi akhir dikurangi posisi awal");
   });
 });
