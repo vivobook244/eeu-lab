@@ -92,21 +92,34 @@ describe("accessible lesson equations", () => {
       const displayMath = [
         ...content.matchAll(/<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g),
       ];
-      const wrappers = content.match(/<div class="lesson-equation"[^>]*>/g) ?? [];
+      const equationRegions = [
+        ...content.matchAll(/<div class="lesson-equation"([^>]*)>([\\s\\S]*?)<\\/div>/g),
+      ];
+      const expectedRegionLabel = path.pathname.includes("/id/")
+        ? "Persamaan. Geser secara horizontal jika diperlukan."
+        : "Equation display. Scroll horizontally if needed.";
+      const allowedTextAnnotations = path.pathname.includes("/id/")
+        ? ["kelajuan", "rata-rata", "m", "s"]
+        : ["speed", "avg", "m", "s"];
+      const textAnnotations = [
+        ...content.matchAll(/<mtext>([\\s\\S]*?)<\\/mtext>/g),
+      ].map((match) => match[1] ?? "");
 
       expect(mathTags.length).toBeGreaterThan(0);
       mathTags.forEach((tag) => {
         expect(tag).toMatch(/aria-label="[^"]+"/);
       });
-      expect(displayMath).toHaveLength(wrappers.length);
+      expect(displayMath).toHaveLength(equationRegions.length);
+      equationRegions.forEach(([, attributes, body]) => {
+        expect(attributes).toContain('tabindex="0"');
+        expect(attributes).toContain('role="region"');
+        expect(attributes).toContain(`aria-label="${expectedRegionLabel}"`);
+        expect(body ?? "").toMatch(/<math\\b[^>]*display="block"[^>]*aria-label="[^"]+"/);
+      });
       displayMath.forEach((match) => {
-        expect(match[1] ?? "").toMatch(/<(mi|mn|mo|msub|msup|mfrac)\b/);
+        expect(match[1] ?? "").toMatch(/<(mi|mn|mo|msub|msup|mfrac)\\b/);
       });
-      wrappers.forEach((wrapper) => {
-        expect(wrapper).toContain('tabindex="0"');
-        expect(wrapper).toContain('role="region"');
-        expect(wrapper).toContain("aria-label=");
-      });
+      expect(textAnnotations.every((value) => allowedTextAnnotations.includes(value))).toBe(true);
     }
   });
 
