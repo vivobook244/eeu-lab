@@ -24,9 +24,9 @@ describe("accessible lesson equations", () => {
       const mathElements = content.match(/<math\b[^>]*>/g) ?? [];
 
       expect(mathElements.length).toBeGreaterThan(0);
-      expect(mathElements.every((element) => /aria-label="[^"]+"/.test(element))).toBe(
-        true,
-      );
+      expect(
+        mathElements.every((element) => /aria-label="[^"]+"/.test(element)),
+      ).toBe(true);
     },
   );
 
@@ -58,8 +58,12 @@ describe("accessible lesson equations", () => {
       ([, label]) => label,
     );
 
-    expect(labels).not.toContain("Equation display. Scroll horizontally if needed.");
-    expect(labels).not.toContain("displacement equals final position minus initial position");
+    expect(labels).not.toContain(
+      "Equation display. Scroll horizontally if needed.",
+    );
+    expect(labels).not.toContain(
+      "displacement equals final position minus initial position",
+    );
     expect(labels).toContain("perpindahan sama dengan posisi akhir dikurangi posisi awal");
   });
 });
