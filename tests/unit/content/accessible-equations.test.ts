@@ -9,54 +9,44 @@ const lessonPaths = {
   ),
 };
 
-const mathPattern = /<math\b[^>]*>/g;
 const displayMathPattern = /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g;
 const wrapperPattern = /<div class="lesson-equation"[^>]*>/g;
 const semanticPattern = /<(mi|mn|mo|msub|msup|mfrac)\b/;
-const accessibleNamePattern = /aria-label="[^"]+"/;
 
-async function readLesson(locale: keyof typeof lessonPaths) {
-  return readFile(lessonPaths[locale], "utf8");
+async function verifyAccessibleMarkup(locale: keyof typeof lessonPaths) {
+  const content = await readFile(lessonPaths[locale], "utf8");
+  const mathTags = content.match(/<math\b[^>]*>/g) ?? [];
+  const displayMath = [...content.matchAll(displayMathPattern)];
+  const wrappers = content.match(wrapperPattern) ?? [];
+
+  expect(mathTags.length).toBeGreaterThan(0);
+  mathTags.forEach((tag) => {
+    expect(tag).toMatch(/aria-label="[^"]+"/);
+  });
+
+  expect(displayMath).toHaveLength(wrappers.length);
+  displayMath.forEach((match) => {
+    expect(match[1] ?? "").toMatch(semanticPattern);
+  });
+
+  wrappers.forEach((wrapper) => {
+    expect(wrapper).toContain('tabindex="0"');
+    expect(wrapper).toContain('role="region"');
+    expect(wrapper).toContain("aria-label=");
+  });
 }
 
 describe("accessible lesson equations", () => {
-  it.each(["id", "en"] as const)(
-    "gives every %s MathML expression an accessible name",
-    async (locale) => {
-      const content = await readLesson(locale);
-      const mathTags = content.match(mathPattern) ?? [];
-      const allHaveNames = mathTags.every((tag) => accessibleNamePattern.test(tag));
+  it("provides accessible MathML in the Indonesian lesson", async () => {
+    await verifyAccessibleMarkup("id");
+  });
 
-      expect(mathTags).not.toHaveLength(0);
-      expect(allHaveNames).toBe(true);
-    },
-  );
-
-  it.each(["id", "en"] as const)(
-    "uses structured MathML and keyboard-scrollable display regions in %s",
-    async (locale) => {
-      const content = await readLesson(locale);
-      const matches = [...content.matchAll(displayMathPattern)];
-      const formulas = matches.map((match) => match[1] ?? "");
-      const wrappers = content.match(wrapperPattern) ?? [];
-      const allStructured = formulas.every((formula) => semanticPattern.test(formula));
-      const allKeyboardScrollable = wrappers.every((wrapper) => {
-        return (
-          wrapper.includes('tabindex="0"') &&
-          wrapper.includes('role="region"') &&
-          wrapper.includes("aria-label=")
-        );
-      });
-
-      expect(formulas).not.toHaveLength(0);
-      expect(formulas).toHaveLength(wrappers.length);
-      expect(allStructured).toBe(true);
-      expect(allKeyboardScrollable).toBe(true);
-    },
-  );
+  it("provides accessible MathML in the English lesson", async () => {
+    await verifyAccessibleMarkup("en");
+  });
 
   it("uses Indonesian accessible names in the Indonesian lesson", async () => {
-    const content = await readLesson("id");
+    const content = await readFile(lessonPaths.id, "utf8");
     const labels = [...content.matchAll(/aria-label="([^"]+)"/g)].map(
       (match) => match[1] ?? "",
     );
@@ -67,10 +57,9 @@ describe("accessible lesson equations", () => {
       "velocity",
     ];
 
-    for (const label of englishLabels) {
+    englishLabels.forEach((label) => {
       expect(labels).not.toContain(label);
-    }
-
+    });
     expect(labels).toContain("perpindahan sama dengan posisi akhir dikurangi posisi awal");
   });
 });
