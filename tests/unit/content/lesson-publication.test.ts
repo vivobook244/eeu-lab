@@ -90,9 +90,7 @@ describe("accessible lesson equations", () => {
       const content = await readFile(path, "utf8");
       const mathTags = content.match(/<math\b[^>]*>/g) ?? [];
       const displayMath = [
-        ...content.matchAll(
-          /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g,
-        ),
+        ...content.matchAll(/<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g),
       ];
       const wrappers = content.match(/<div class="lesson-equation"[^>]*>/g) ?? [];
 
