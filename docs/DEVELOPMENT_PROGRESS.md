@@ -5090,7 +5090,7 @@ Proceed to Phase 8.4 — accessible equation presentation, while keeping the man
 
 **Important limitations**
 
-- Existing lesson MathML is still largely represented by `mtext` nodes; future equation authoring should prefer structured MathML tokens as documented.
+- All 11 display equations in both lessons now use structured MathML tokens. Some inline expressions still use `mtext`; new and revised equations should follow the semantic token pattern in the authoring guide.
 - Automated tests verify source markup contracts, not actual screen-reader pronunciation or browser-specific MathML behavior.
 - No manual screen-reader sign-off has been claimed. Browser/OS/screen-reader combinations must be recorded during manual QA.
 
