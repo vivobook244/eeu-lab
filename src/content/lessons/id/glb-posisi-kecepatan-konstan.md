@@ -217,7 +217,7 @@ Sekarang sebuah robot lain mulai dari posisi 12 m dan bergerak dengan kecepatan 
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Persamaan. Geser secara horizontal jika diperlukan.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi akhir sama dengan dua belas ditambah negatif satu koma lima kali empat, sama dengan enam meter"><mrow><mtext>x = 12 + (−1,5)(4) = 6 m</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="posisi akhir sama dengan dua belas ditambah negatif satu koma lima kali empat, sama dengan enam meter"><mrow><mi>x</mi><mo>=</mo><mn>12</mn><mo>+</mo><mo>(</mo><mo>−</mo><mn>1,5</mn><mo>)</mo><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>6</mn><mspace width="0.2em"/><mi>m</mi></mrow></math>
 </div>
 
 
