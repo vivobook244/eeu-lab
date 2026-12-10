@@ -34,13 +34,20 @@ describe("accessible lesson equations", () => {
     "wraps every %s display equation in a keyboard-scrollable region",
     async (locale) => {
       const content = await readLesson(locale);
-      const displayEquations = content.match(
-        /<div class="lesson-equation"[^>]*>[\s\S]*?<math\b[^>]*display="block"[^>]*>/g,
-      ) ?? [];
+      const displayMath = [
+        ...content.matchAll(
+          /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g,
+        ),
+      ].map(([, markup]) => markup);
       const wrappers = content.match(/<div class="lesson-equation"[^>]*>/g) ?? [];
 
-      expect(displayEquations.length).toBeGreaterThan(0);
-      expect(displayEquations).toHaveLength(wrappers.length);
+      expect(displayMath.length).toBeGreaterThan(0);
+      expect(displayMath).toHaveLength(wrappers.length);
+      expect(
+        displayMath.every((markup) =>
+          /<(mi|mn|mo|msub|msup|mfrac)\b/.test(markup),
+        ),
+      ).toBe(true);
       expect(
         wrappers.every(
           (wrapper) =>
