@@ -49,6 +49,9 @@ scientificReview:
 status: draft
 ---
 
+<!-- prettier-ignore-start -->
+
+
 # Uniform Linear Motion: Position and Constant Velocity
 
 ## Opening question: how can we predict the position of a moving object?
@@ -304,3 +307,5 @@ Try answering these questions without looking back at the examples.
 3. Moebs, W., Ling, S. J., & Sanny, J. (2016). _University Physics Volume 1_, Chapter 3 Key Equations. OpenStax. [View the key equations](https://openstax.org/books/university-physics-volume-1/pages/3-key-equations).
 
 This lesson is an original explanation based on the references above; it is not a reproduction of their text or illustrations.
+
+<!-- prettier-ignore-end -->
