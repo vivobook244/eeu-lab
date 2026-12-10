@@ -39,7 +39,8 @@ describe("accessible lesson equations", () => {
           /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g,
         ),
       ].map(([, markup]) => markup);
-      const wrappers = content.match(/<div class="lesson-equation"[^>]*>/g) ?? [];
+      const wrappers =
+        content.match(/<div class="lesson-equation"[^>]*>/g) ?? [];
 
       expect(displayMath.length).toBeGreaterThan(0);
       expect(displayMath).toHaveLength(wrappers.length);
