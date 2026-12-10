@@ -5099,3 +5099,47 @@ Proceed to Phase 8.4 — accessible equation presentation, while keeping the man
 **Next**
 
 Complete manual screen-reader QA with a documented browser/OS/screen-reader combination. Inspect the rendered equations in desktop and mobile browsers when the lesson route is implemented. Keep the lesson records in draft until scientific and language review is completed.
+
+### 2026-12-10 — Phase 8.4 semantic MathML refinement and automated validation
+
+**Phase:** 8 — Learning Content and Localization  
+**Subphase:** 8.4 — Accessible equation presentation  
+**Status:** IMPLEMENTED — automated validation passed; manual assistive-technology review pending
+
+**Additional work completed**
+
+- Audited the existing MathML in both Indonesian and English GLB drafts. All 37 MathML elements per lesson had accessible names, and all 11 display equations per lesson were already inside keyboard-focusable, horizontally scrollable regions.
+- Replaced inline mathematical expressions previously represented as single `mtext` strings with structured MathML identifiers, numbers, operators, subscripts, and fractions. Text annotations and SI unit labels remain `mtext`.
+- Strengthened the shared content tests to require localized equation-region labels, one display MathML expression per focusable region, accessible names on every MathML element, and semantic MathML rather than flat text for mathematical expressions.
+- Clarified the authoring rule in `docs/architecture/ACCESSIBLE_EQUATIONS.md`.
+- Preserved native MathML rendering and the existing responsive equation styles. No rendering dependency or public lesson route was added.
+- Both lessons remain `status: draft` and `scientificReview.status: not-reviewed`.
+
+**Implementation commits**
+
+- `e912ea2` — semantic MathML for Indonesian inline equations.
+- `dc42910` — semantic MathML for English inline equations.
+- `7afc13b` — stronger localized MathML accessibility assertions.
+- `3ee880e` — clarify semantic inline MathML authoring rules.
+- `6515383` — restore the standard repository formatting-check command after the temporary formatter inspection.
+
+**Validation evidence**
+
+- GitHub Actions Browser E2E workflow [48460437395](https://github.com/vivobook244/eeu-lab/actions/runs/48460437395) (#628): SUCCESS for commit `6515383fbd6fb757f4aefd92024384d24545d67f`.
+- Astro diagnostics: 109 files; 0 errors, 0 warnings, and 1 existing deprecation hint.
+- ESLint: PASS.
+- Prettier: PASS.
+- Vitest: 37 test files, 182/182 tests passed.
+- Astro production build: PASS.
+- Playwright desktop/mobile: 70/70 passed.
+- Vercel status: deployment blocked by the account build-rate limit (`upgradeToPro=build-rate-limit`); this is not a source-build failure.
+
+**Still outstanding**
+
+- Actual screen-reader pronunciation and navigation testing with a recorded browser, operating system, and assistive technology (for example NVDA, VoiceOver, or TalkBack).
+- Visual inspection of the rendered lesson equations at desktop and narrow mobile widths once a reviewed lesson route is available.
+- Subject-matter and language review remain separate publication gates.
+
+**Next**
+
+Complete manual MathML/screen-reader QA when the lesson route is available. Do not claim assistive-technology sign-off, publish either lesson, or remove preview `noindex` based on automated tests alone.
