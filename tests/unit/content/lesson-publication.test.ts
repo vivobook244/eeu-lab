@@ -79,10 +79,7 @@ describe("getLessonPublicationIssues", () => {
 describe("accessible lesson equations", () => {
   it("provides accessible structured MathML in both lesson drafts", async () => {
     const lessonPaths = [
-      new URL(
-        "../../../src/content/lessons/id/glb-posisi-kecepatan-konstan.md",
-        import.meta.url,
-      ),
+      new URL("../../../src/content/lessons/id/glb-posisi-kecepatan-konstan.md", import.meta.url),
       new URL(
         "../../../src/content/lessons/en/uniform-linear-motion-position-constant-velocity.md",
         import.meta.url,
