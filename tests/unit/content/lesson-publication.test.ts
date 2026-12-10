@@ -76,6 +76,7 @@ describe("getLessonPublicationIssues", () => {
   });
 });
 
+
 describe("accessible lesson equations", () => {
   it("provides accessible structured MathML in both lesson drafts", async () => {
     const lessonPaths = [
