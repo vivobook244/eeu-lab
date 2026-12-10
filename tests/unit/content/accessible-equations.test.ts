@@ -72,6 +72,8 @@ describe("accessible lesson equations", () => {
     expect(labels).not.toContain(
       "displacement equals final position minus initial position",
     );
+    expect(labels).not.toContain("time");
+    expect(labels).not.toContain("velocity");
     expect(labels).toContain(
       "perpindahan sama dengan posisi akhir dikurangi posisi awal",
     );
