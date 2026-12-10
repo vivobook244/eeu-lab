@@ -5072,3 +5072,28 @@ Begin Phase 8.2 by authoring the first Indonesian lesson for Gerak Lurus Beratur
 **Next**
 
 Proceed to Phase 8.4 — accessible equation presentation, while keeping the manual scientific and language review gates open. Do not publish the lessons or remove preview `noindex` based on this audit.
+
+### 2026-12-10 — Phase 8.4 initial accessible equation implementation
+
+**Phase:** 8 — Learning Content and Localization  
+**Subphase:** 8.4 — Accessible equation presentation  
+**Status:** INITIAL IMPLEMENTATION — automated validation pending; manual assistive-technology review not performed
+
+**Work completed**
+
+- Added responsive, horizontally scrollable display-equation styling with visible keyboard focus.
+- Added a documented MathML authoring contract covering accessible names, localized speech descriptions, semantic MathML tokens, and keyboard access.
+- Localized the Indonesian lesson's MathML accessible names and equation-region labels into Indonesian.
+- Standardized Indonesian decimal separators in the negative/positive 1.5 m/s inline MathML labels.
+- Added unit tests for MathML accessible names, keyboard-scrollable display wrappers, and Indonesian-language labels.
+- Preserved the Indonesian and English lesson records as drafts.
+
+**Important limitations**
+
+- Existing lesson MathML is still largely represented by `mtext` nodes; future equation authoring should prefer structured MathML tokens as documented.
+- Automated tests verify source markup contracts, not actual screen-reader pronunciation or browser-specific MathML behavior.
+- No manual screen-reader sign-off has been claimed. Browser/OS/screen-reader combinations must be recorded during manual QA.
+
+**Next**
+
+Run the full validation workflow, inspect the generated markup in desktop and mobile browsers, and complete manual screen-reader QA before claiming Phase 8.4 complete.
