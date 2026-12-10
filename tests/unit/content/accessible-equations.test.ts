@@ -12,11 +12,11 @@ const lessonPaths = {
   ),
 };
 
-const mathPattern = /<math\\b[^>]*>/g;
+const mathPattern = /<math\b[^>]*>/g;
 const displayMathPattern =
-  /<math\\b[^>]*display="block"[^>]*>([\\s\\S]*?)<\\/math>/g;
+  /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g;
 const wrapperPattern = /<div class="lesson-equation"[^>]*>/g;
-const semanticPattern = /<(mi|mn|mo|msub|msup|mfrac)\\b/;
+const semanticPattern = /<(mi|mn|mo|msub|msup|mfrac)\b/;
 const accessibleNamePattern = /aria-label="[^"]+"/;
 
 async function readLesson(locale: keyof typeof lessonPaths) {
