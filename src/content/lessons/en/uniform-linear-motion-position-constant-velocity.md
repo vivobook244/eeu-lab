@@ -85,7 +85,7 @@ In one dimension, displacement is calculated as:
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="displacement equals final position minus initial position"><mrow><mtext>Δx = x − x₀</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="displacement equals final position minus initial position"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>
 </div>
 
 
@@ -116,7 +116,7 @@ Instantaneous speed is the magnitude of velocity:
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="speed equals the magnitude of velocity"><mrow><mtext>speed = |v|</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="speed equals the magnitude of velocity"><mrow><mtext>speed</mtext><mo>=</mo><mo>|</mo><mi>v</mi><mo>|</mo></mrow></math>
 </div>
 
 
@@ -130,7 +130,7 @@ Average velocity is defined as displacement divided by the time interval:
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="average velocity equals displacement divided by elapsed time"><mrow><mtext>v avg = Δx / Δt</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="average velocity equals displacement divided by elapsed time"><mrow><msub><mi>v</mi><mtext>avg</mtext></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow></math>
 </div>
 
 
@@ -140,7 +140,7 @@ In uniform linear motion, velocity does not change. If we choose the initial tim
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="position at time t equals initial position plus constant velocity multiplied by elapsed time"><mrow><mtext>x(t) = x₀ + vt</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="position at time t equals initial position plus constant velocity multiplied by elapsed time"><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mi>t</mi></mrow></math>
 </div>
 
 
@@ -157,7 +157,7 @@ Notice that <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML"
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="position at time t equals initial position plus constant velocity multiplied by t minus initial time"><mrow><mtext>x(t) = x₀ + v(t − t₀)</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="position at time t equals initial position plus constant velocity multiplied by t minus initial time"><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo>)</mo></mrow></math>
 </div>
 
 
@@ -171,7 +171,7 @@ Acceleration describes how velocity changes over time. Since velocity remains co
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="acceleration equals change in velocity divided by elapsed time and equals zero meters per second squared"><mrow><mtext>a = Δv / Δt = 0 m/s²</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="acceleration equals change in velocity divided by elapsed time and equals zero meters per second squared"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>v</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mspace width="0.2em"/><mfrac><mi>m</mi><msup><mi>s</mi><mn>2</mn></msup></mfrac></mrow></math>
 </div>
 
 
@@ -193,7 +193,7 @@ A robot is initially at position 5 m. It moves in a straight line eastward with 
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="position at time t equals initial position plus velocity times time; five plus two times four; equals thirteen meters"><mrow><mtext>x(t) = x₀ + vt</mtext><mspace linebreak="newline"/><mtext>= 5 + (2)(4)</mtext><mspace linebreak="newline"/><mtext>= 13 m</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="position at time t equals initial position plus velocity times time; five plus two times four; equals thirteen meters"><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mi>t</mi><mspace linebreak="newline"/><mo>=</mo><mn>5</mn><mo>+</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>(</mo><mn>4</mn><mo>)</mo><mspace linebreak="newline"/><mo>=</mo><mn>13</mn><mspace width="0.2em"/><mi>m</mi></mrow></math>
 </div>
 
 
@@ -203,7 +203,7 @@ A robot is initially at position 5 m. It moves in a straight line eastward with 
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="displacement equals final position minus initial position, thirteen minus five, equals positive eight meters"><mrow><mtext>Δx = x − x₀ = 13 − 5 = +8 m</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="displacement equals final position minus initial position, thirteen minus five, equals positive eight meters"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>13</mn><mo>−</mo><mn>5</mn><mo>=</mo><mo>+</mo><mn>8</mn><mspace width="0.2em"/><mi>m</mi></mrow></math>
 </div>
 
 
@@ -217,7 +217,7 @@ Now consider another robot that starts at position 12 m and moves with a constan
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="final position equals twelve plus negative one point five times four, equals six meters"><mrow><mtext>x = 12 + (−1.5)(4) = 6 m</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="final position equals twelve plus negative one point five times four, equals six meters"><mrow><mi>x</mi><mo>=</mo><mn>12</mn><mo>+</mo><mo>(</mo><mo>−</mo><mn>1.5</mn><mo>)</mo><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>6</mn><mspace width="0.2em"/><mi>m</mi></mrow></math>
 </div>
 
 
@@ -227,7 +227,7 @@ Its displacement is:
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="displacement equals six minus twelve, equals negative six meters"><mrow><mtext>Δx = 6 − 12 = −6 m</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="displacement equals six minus twelve, equals negative six meters"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>12</mn><mo>=</mo><mo>−</mo><mn>6</mn><mspace width="0.2em"/><mi>m</mi></mrow></math>
 </div>
 
 
@@ -245,7 +245,7 @@ For uniform linear motion, a position-versus-time graph is a straight line. The 
 
 
 <div class="lesson-equation" tabindex="0" role="region" aria-label="Equation display. Scroll horizontally if needed.">
-<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="velocity equals change in position divided by elapsed time"><mrow><mtext>v = Δx / Δt</mtext></mrow></math>
+<math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="velocity equals change in position divided by elapsed time"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow></math>
 </div>
 
 
