@@ -21,7 +21,7 @@ describe("accessible lesson equations", () => {
     "gives every %s MathML expression an accessible name",
     async (locale) => {
       const content = await readLesson(locale);
-      const mathTags = content.match(/<math\\b[^>]*>/g) ?? [];
+      const mathTags = content.match(/<math\b[^>]*>/g) ?? [];
       const allHaveNames = mathTags.every((tag) =>
         tag.includes("aria-label="),
       );
@@ -37,13 +37,13 @@ describe("accessible lesson equations", () => {
       const content = await readLesson(locale);
       const displayMath = [
         ...content.matchAll(
-          /<math\\b[^>]*display="block"[^>]*>([\\s\\S]*?)<\\/math>/g,
+          /<math\b[^>]*display="block"[^>]*>([\s\\S]*?)<\/math>/g,
         ),
       ].map((match) => match[1] ?? "");
       const wrappers =
         content.match(/<div class="lesson-equation"[^>]*>/g) ?? [];
       const allStructured = displayMath.every((markup) =>
-        /<(mi|mn|mo|msub|msup|mfrac)\\b/.test(markup),
+        /<(mi|mn|mo|msub|msup|mfrac)\b/.test(markup),
       );
       const allKeyboardScrollable = wrappers.every(
         (wrapper) =>
@@ -65,8 +65,12 @@ describe("accessible lesson equations", () => {
       (match) => match[1] ?? "",
     );
 
-    expect(labels).not.toContain("Equation display. Scroll horizontally if needed.");
-    expect(labels).not.toContain("displacement equals final position minus initial position");
+    expect(labels).not.toContain(
+      "Equation display. Scroll horizontally if needed.",
+    );
+    expect(labels).not.toContain(
+      "displacement equals final position minus initial position",
+    );
     expect(labels).not.toContain("time");
     expect(labels).not.toContain("velocity");
     expect(labels).toContain(
