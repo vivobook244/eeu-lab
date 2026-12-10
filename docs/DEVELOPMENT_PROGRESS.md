@@ -5077,7 +5077,7 @@ Proceed to Phase 8.4 — accessible equation presentation, while keeping the man
 
 **Phase:** 8 — Learning Content and Localization  
 **Subphase:** 8.4 — Accessible equation presentation  
-**Status:** INITIAL IMPLEMENTATION — automated validation pending; manual assistive-technology review not performed
+**Status:** IMPLEMENTED — automated validation passed; manual assistive-technology review pending
 
 **Work completed**
 
@@ -5085,15 +5085,17 @@ Proceed to Phase 8.4 — accessible equation presentation, while keeping the man
 - Added a documented MathML authoring contract covering accessible names, localized speech descriptions, semantic MathML tokens, and keyboard access.
 - Localized the Indonesian lesson's MathML accessible names and equation-region labels into Indonesian.
 - Standardized Indonesian decimal separators in the negative/positive 1.5 m/s inline MathML labels.
-- Added unit tests for MathML accessible names, keyboard-scrollable display wrappers, and Indonesian-language labels.
+- Added unit tests in `tests/unit/content/lesson-publication.test.ts` for MathML accessible names, structured display equations, keyboard-scrollable wrappers, and Indonesian-language labels.
 - Preserved the Indonesian and English lesson records as drafts.
 
 **Important limitations**
 
 - All 11 display equations in both lessons now use structured MathML tokens. Some inline expressions still use `mtext`; new and revised equations should follow the semantic token pattern in the authoring guide.
+- Automated validation passed: Astro diagnostics 109 files / 0 errors / 0 warnings / 1 existing deprecation hint; ESLint and Prettier passed; Vitest 37 files / 182 tests passed; production build passed; Playwright desktop/mobile 70 tests passed.
 - Automated tests verify source markup contracts, not actual screen-reader pronunciation or browser-specific MathML behavior.
+- Vercel deployment for this commit was blocked by the account's `upgradeToPro=build-rate-limit` response; the production build itself passed.
 - No manual screen-reader sign-off has been claimed. Browser/OS/screen-reader combinations must be recorded during manual QA.
 
 **Next**
 
-Run the full validation workflow, inspect the generated markup in desktop and mobile browsers, and complete manual screen-reader QA before claiming Phase 8.4 complete.
+Complete manual screen-reader QA with a documented browser/OS/screen-reader combination. Inspect the rendered equations in desktop and mobile browsers when the lesson route is implemented. Keep the lesson records in draft until scientific and language review is completed.
