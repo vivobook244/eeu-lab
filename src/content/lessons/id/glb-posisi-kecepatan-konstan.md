@@ -147,12 +147,12 @@ Pada GLB, kecepatan tidak berubah. Dengan memilih waktu awal <math class="lesson
 
 Keterangan:
 
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi sebagai fungsi waktu"><mrow><mtext>x(t)</mtext></mrow></math>: posisi pada waktu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time"><mrow><mtext>t</mtext></mrow></math>, dalam meter (m);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi sebagai fungsi waktu"><mrow><mtext>x(t)</mtext></mrow></math>: posisi pada waktu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu"><mrow><mtext>t</mtext></mrow></math>, dalam meter (m);
 - <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi awal, x sub nol"><mrow><mtext>x₀</mtext></mrow></math>: posisi saat pengamatan dimulai, dalam meter (m);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="velocity"><mrow><mtext>v</mtext></mrow></math>: kecepatan konstan, dalam meter per sekon (m/s);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time"><mrow><mtext>t</mtext></mrow></math>: waktu yang telah berlalu sejak pengamatan dimulai, dalam sekon (s).
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan"><mrow><mtext>v</mtext></mrow></math>: kecepatan konstan, dalam meter per sekon (m/s);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu"><mrow><mtext>t</mtext></mrow></math>: waktu yang telah berlalu sejak pengamatan dimulai, dalam sekon (s).
 
-Perhatikan bahwa <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="time"><mrow><mtext>t</mtext></mrow></math> pada persamaan ini adalah waktu yang berlalu sejak kondisi awal ditetapkan. Jika pengamatan dimulai pada waktu kalender atau jam tertentu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu awal, t sub nol"><mrow><mtext>t₀</mtext></mrow></math>, gunakan bentuk yang lebih umum:
+Perhatikan bahwa <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu"><mrow><mtext>t</mtext></mrow></math> pada persamaan ini adalah waktu yang berlalu sejak kondisi awal ditetapkan. Jika pengamatan dimulai pada waktu kalender atau jam tertentu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu awal, t sub nol"><mrow><mtext>t₀</mtext></mrow></math>, gunakan bentuk yang lebih umum:
 
 
 
