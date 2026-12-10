@@ -93,7 +93,7 @@ describe("accessible lesson equations", () => {
         ...content.matchAll(/<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g),
       ];
       const equationRegions = [
-        ...content.matchAll(/<div class="lesson-equation"([^>]*)>([\\s\\S]*?)<\\/div>/g),
+        ...content.matchAll(/<div class="lesson-equation"([^>]*)>([\s\\S]*?)<\/div>/g),
       ];
       const expectedRegionLabel = path.pathname.includes("/id/")
         ? "Persamaan. Geser secara horizontal jika diperlukan."
@@ -102,7 +102,7 @@ describe("accessible lesson equations", () => {
         ? ["kelajuan", "rata-rata", "m", "s"]
         : ["speed", "avg", "m", "s"];
       const textAnnotations = [
-        ...content.matchAll(/<mtext>([\\s\\S]*?)<\\/mtext>/g),
+        ...content.matchAll(/<mtext>([\s\\S]*?)<\/mtext>/g),
       ].map((match) => match[1] ?? "");
 
       expect(mathTags.length).toBeGreaterThan(0);
@@ -114,10 +114,10 @@ describe("accessible lesson equations", () => {
         expect(attributes).toContain('tabindex="0"');
         expect(attributes).toContain('role="region"');
         expect(attributes).toContain(`aria-label="${expectedRegionLabel}"`);
-        expect(body ?? "").toMatch(/<math\\b[^>]*display="block"[^>]*aria-label="[^"]+"/);
+        expect(body ?? "").toMatch(/<math\b[^>]*display="block"[^>]*aria-label="[^"]+"/);
       });
       displayMath.forEach((match) => {
-        expect(match[1] ?? "").toMatch(/<(mi|mn|mo|msub|msup|mfrac)\\b/);
+        expect(match[1] ?? "").toMatch(/<(mi|mn|mo|msub|msup|mfrac)\b/);
       });
       expect(textAnnotations.every((value) => allowedTextAnnotations.includes(value))).toBe(true);
     }
