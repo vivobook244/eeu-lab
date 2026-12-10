@@ -63,6 +63,7 @@ Display equation:
    - `mfrac` for fractions;
    - `mrow` to group related tokens.
 4. Use `mtext` for textual annotations or unit labels, not as a substitute for an entire mathematical expression when structured tokens are practical.
+   - Do not encode a complete inline expression such as `x(t) = x₀ + vt` as one `mtext` node; use MathML identifiers, numbers, operators, and subscript/superscript elements instead.
 5. Wrap every display equation in a `.lesson-equation` element with `tabindex="0"`, `role="region"`, and a localized accessible name that explains horizontal scrolling.
 6. Keep the expression itself as real text/MathML. Do not replace it with SVG, canvas, or an image.
 7. Inline MathML must remain in the text flow and inherit the document language.
