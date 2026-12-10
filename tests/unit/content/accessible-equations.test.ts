@@ -2,7 +2,10 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 const lessonPaths = {
-  id: new URL("../../../src/content/lessons/id/glb-posisi-kecepatan-konstan.md", import.meta.url),
+  id: new URL(
+    "../../../src/content/lessons/id/glb-posisi-kecepatan-konstan.md",
+    import.meta.url,
+  ),
   en: new URL(
     "../../../src/content/lessons/en/uniform-linear-motion-position-constant-velocity.md",
     import.meta.url,
