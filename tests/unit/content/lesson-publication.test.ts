@@ -91,10 +91,10 @@ describe("accessible lesson equations", () => {
 
     for (const path of lessonPaths) {
       const content = await readFile(path, "utf8");
-      const mathTags = content.match(/<math\\b[^>]*>/g) ?? [];
+      const mathTags = content.match(/<math\b[^>]*>/g) ?? [];
       const displayMath = [
         ...content.matchAll(
-          /<math\\b[^>]*display="block"[^>]*>([\\s\\S]*?)<\\/math>/g,
+          /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g,
         ),
       ];
       const wrappers = content.match(/<div class="lesson-equation"[^>]*>/g) ?? [];
@@ -105,7 +105,7 @@ describe("accessible lesson equations", () => {
       });
       expect(displayMath).toHaveLength(wrappers.length);
       displayMath.forEach((match) => {
-        expect(match[1] ?? "").toMatch(/<(mi|mn|mo|msub|msup|mfrac)\\b/);
+        expect(match[1] ?? "").toMatch(/<(mi|mn|mo|msub|msup|mfrac)\b/);
       });
       wrappers.forEach((wrapper) => {
         expect(wrapper).toContain('tabindex="0"');
