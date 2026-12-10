@@ -16,6 +16,7 @@ async function readLesson(locale: keyof typeof lessonPaths) {
   return readFile(lessonPaths[locale], "utf8");
 }
 
+// prettier-ignore
 describe("accessible lesson equations", () => {
   it.each(["id", "en"] as const)(
     "gives every %s MathML expression an accessible name",
