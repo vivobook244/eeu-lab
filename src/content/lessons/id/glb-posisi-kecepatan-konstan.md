@@ -92,11 +92,11 @@ Perpindahan satu dimensi dihitung dengan:
 
 dengan:
 
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi awal, x sub nol"><mrow><mtext>x₀</mtext></mrow></math>: posisi awal (m);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi, x"><mrow><mtext>x</mtext></mrow></math>: posisi akhir (m);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="perubahan posisi, delta x"><mrow><mtext>Δx</mtext></mrow></math>: perpindahan (m).
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi awal, x sub nol"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math>: posisi awal (m);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi, x"><mrow><mi>x</mi></mrow></math>: posisi akhir (m);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="perubahan posisi, delta x"><mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mrow></math>: perpindahan (m).
 
-Perpindahan dapat bernilai positif atau negatif. Jarak tempuh tidak negatif. Jika benda berbalik arah, jarak tempuh dapat lebih besar daripada besar perpindahannya. Pada GLB dengan kecepatan tetap, arah tidak berubah; karena itu jarak tempuh selama interval waktu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="selang waktu, delta t"><mrow><mtext>Δt</mtext></mrow></math> sama dengan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="besar kecepatan dikalikan selang waktu"><mrow><mtext>|v|Δt</mtext></mrow></math>.
+Perpindahan dapat bernilai positif atau negatif. Jarak tempuh tidak negatif. Jika benda berbalik arah, jarak tempuh dapat lebih besar daripada besar perpindahannya. Pada GLB dengan kecepatan tetap, arah tidak berubah; karena itu jarak tempuh selama interval waktu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="selang waktu, delta t"><mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mrow></math> sama dengan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="besar kecepatan dikalikan selang waktu"><mrow><mrow><mo>|</mo><mi>v</mi><mo>|</mo><mi>Δ</mi><mi>t</mi></mrow></mrow></math>.
 
 ## 2. Kelajuan dan kecepatan bukan hal yang sama
 
@@ -107,9 +107,9 @@ Dalam percakapan sehari-hari, kelajuan dan kecepatan sering dianggap sama. Dalam
 
 Untuk gerak satu dimensi, tanda kecepatan menunjukkan arah berdasarkan sumbu yang dipilih:
 
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan lebih besar dari nol"><mrow><mtext>v &gt; 0</mtext></mrow></math>: bergerak ke arah positif;
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan lebih kecil dari nol"><mrow><mtext>v &lt; 0</mtext></mrow></math>: bergerak ke arah negatif;
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan sama dengan nol"><mrow><mtext>v = 0</mtext></mrow></math>: posisi tidak berubah pada saat atau interval yang dimaksud.
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan lebih besar dari nol"><mrow><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow></mrow></math>: bergerak ke arah positif;
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan lebih kecil dari nol"><mrow><mrow><mi>v</mi><mo>&lt;</mo><mn>0</mn></mrow></mrow></math>: bergerak ke arah negatif;
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan sama dengan nol"><mrow><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow></mrow></math>: posisi tidak berubah pada saat atau interval yang dimaksud.
 
 Kelajuan sesaat adalah besar kecepatan:
 
@@ -135,7 +135,7 @@ Kecepatan rata-rata didefinisikan sebagai perpindahan dibagi selang waktu:
 
 
 
-Pada GLB, kecepatan tidak berubah. Dengan memilih waktu awal <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu sama dengan nol"><mrow><mtext>t = 0</mtext></mrow></math>, persamaan tersebut dapat ditulis:
+Pada GLB, kecepatan tidak berubah. Dengan memilih waktu awal <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu sama dengan nol"><mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></mrow></math>, persamaan tersebut dapat ditulis:
 
 
 
@@ -147,12 +147,12 @@ Pada GLB, kecepatan tidak berubah. Dengan memilih waktu awal <math class="lesson
 
 Keterangan:
 
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi sebagai fungsi waktu"><mrow><mtext>x(t)</mtext></mrow></math>: posisi pada waktu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu"><mrow><mtext>t</mtext></mrow></math>, dalam meter (m);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi awal, x sub nol"><mrow><mtext>x₀</mtext></mrow></math>: posisi saat pengamatan dimulai, dalam meter (m);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan"><mrow><mtext>v</mtext></mrow></math>: kecepatan konstan, dalam meter per sekon (m/s);
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu"><mrow><mtext>t</mtext></mrow></math>: waktu yang telah berlalu sejak pengamatan dimulai, dalam sekon (s).
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi sebagai fungsi waktu"><mrow><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow></math>: posisi pada waktu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu"><mrow><mi>t</mi></mrow></math>, dalam meter (m);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi awal, x sub nol"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math>: posisi saat pengamatan dimulai, dalam meter (m);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan"><mrow><mi>v</mi></mrow></math>: kecepatan konstan, dalam meter per sekon (m/s);
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu"><mrow><mi>t</mi></mrow></math>: waktu yang telah berlalu sejak pengamatan dimulai, dalam sekon (s).
 
-Perhatikan bahwa <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu"><mrow><mtext>t</mtext></mrow></math> pada persamaan ini adalah waktu yang berlalu sejak kondisi awal ditetapkan. Jika pengamatan dimulai pada waktu kalender atau jam tertentu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu awal, t sub nol"><mrow><mtext>t₀</mtext></mrow></math>, gunakan bentuk yang lebih umum:
+Perhatikan bahwa <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu"><mrow><mi>t</mi></mrow></math> pada persamaan ini adalah waktu yang berlalu sejak kondisi awal ditetapkan. Jika pengamatan dimulai pada waktu kalender atau jam tertentu <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu awal, t sub nol"><mrow><msub><mi>t</mi><mn>0</mn></msub></mrow></math>, gunakan bentuk yang lebih umum:
 
 
 
@@ -176,7 +176,7 @@ Percepatan menyatakan perubahan kecepatan terhadap waktu. Karena kecepatan GLB t
 
 
 
-Nolnya percepatan tidak berarti benda harus diam. Benda dapat terus bergerak dengan kecepatan konstan yang tidak nol. Benda diam merupakan kasus khusus dengan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan sama dengan nol"><mrow><mtext>v = 0</mtext></mrow></math>.
+Nolnya percepatan tidak berarti benda harus diam. Benda dapat terus bergerak dengan kecepatan konstan yang tidak nol. Benda diam merupakan kasus khusus dengan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan sama dengan nol"><mrow><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow></mrow></math>.
 
 ## 4. Contoh terpandu: robot bergerak ke timur
 
@@ -184,9 +184,9 @@ Sebuah robot berada pada posisi awal 5 m. Robot bergerak lurus ke arah timur den
 
 **Langkah 1 — Tetapkan informasi dan tanda.**
 
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi awal sama dengan lima meter"><mrow><mtext>x₀ = 5 m</mtext></mrow></math>
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan sama dengan positif dua meter per sekon"><mrow><mtext>v = +2 m/s</mtext></mrow></math>, karena timur dipilih sebagai arah positif
-- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu yang berlalu sama dengan empat sekon"><mrow><mtext>t = 4 s</mtext></mrow></math>
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi awal sama dengan lima meter"><mrow><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>5</mn><mspace width="0.15em"/><mtext>m</mtext></mrow></mrow></math>
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan sama dengan positif dua meter per sekon"><mrow><mrow><mi>v</mi><mo>=</mo><mo>+</mo><mn>2</mn><mspace width="0.15em"/><mfrac><mtext>m</mtext><mtext>s</mtext></mfrac></mrow></mrow></math>, karena timur dipilih sebagai arah positif
+- <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="waktu yang berlalu sama dengan empat sekon"><mrow><mrow><mi>t</mi><mo>=</mo><mn>4</mn><mspace width="0.15em"/><mtext>s</mtext></mrow></mrow></math>
 
 **Langkah 2 — Gunakan persamaan GLB.**
 
@@ -212,7 +212,7 @@ Jadi, posisi akhir robot adalah **13 m** terhadap titik asal, dan perpindahannya
 
 ### Bagaimana jika robot bergerak ke arah sebaliknya?
 
-Sekarang sebuah robot lain mulai dari posisi 12 m dan bergerak dengan kecepatan konstan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="negatif satu koma lima meter per sekon"><mrow><mtext>−1,5 m/s</mtext></mrow></math> selama 4 s.
+Sekarang sebuah robot lain mulai dari posisi 12 m dan bergerak dengan kecepatan konstan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="negatif satu koma lima meter per sekon"><mrow><mrow><mo>−</mo><mn>1,5</mn><mspace width="0.15em"/><mfrac><mtext>m</mtext><mtext>s</mtext></mfrac></mrow></mrow></math> selama 4 s.
 
 
 
@@ -260,7 +260,7 @@ Semakin besar nilai mutlak gradien, semakin besar kelajuan benda. Garis yang leb
 
 Karena kecepatan GLB tetap, grafik kecepatan terhadap waktu berupa garis horizontal. Letaknya di atas sumbu waktu untuk kecepatan positif, di bawah sumbu waktu untuk kecepatan negatif, dan tepat pada sumbu waktu jika benda diam.
 
-Perpindahan selama suatu interval waktu dapat dibaca sebagai luas bertanda di bawah grafik v–t. Untuk kecepatan konstan, luas bertanda itu sama dengan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan dikalikan selang waktu"><mrow><mtext>vΔt</mtext></mrow></math>.
+Perpindahan selama suatu interval waktu dapat dibaca sebagai luas bertanda di bawah grafik v–t. Untuk kecepatan konstan, luas bertanda itu sama dengan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan dikalikan selang waktu"><mrow><mrow><mi>v</mi><mi>Δ</mi><mi>t</mi></mrow></mrow></math>.
 
 ### Grafik percepatan terhadap waktu (a–t)
 
@@ -283,20 +283,20 @@ Periksa kembali beberapa kekeliruan berikut:
 - GLB adalah gerak satu dimensi dengan kecepatan tetap dan percepatan nol.
 - Posisi menunjukkan letak terhadap titik acuan; perpindahan menunjukkan perubahan posisi; jarak tempuh mengukur panjang lintasan.
 - Kecepatan memiliki arah, sedangkan kelajuan adalah besar kecepatan.
-- Persamaan posisi GLB adalah <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi pada waktu t sama dengan posisi awal ditambah kecepatan dikalikan waktu yang telah berlalu"><mrow><mtext>x(t) = x₀ + vt</mtext></mrow></math>, jika waktu dihitung sejak kondisi awal.
+- Persamaan posisi GLB adalah <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi pada waktu t sama dengan posisi awal ditambah kecepatan dikalikan waktu yang telah berlalu"><mrow><mrow><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi><mi>t</mi></mrow></mrow></math>, jika waktu dihitung sejak kondisi awal.
 - Gradien grafik posisi–waktu menunjukkan kecepatan. Grafik kecepatan–waktu GLB mendatar, dan grafik percepatan–waktu bernilai nol.
 
 ## 8. Uji pemahaman
 
 Coba jawab tanpa melihat kembali contoh.
 
-1. Sebuah benda berada di posisi <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="negatif tiga meter"><mrow><mtext>−3 m</mtext></mrow></math>. Apakah tanda negatif tersebut otomatis berarti benda sedang bergerak ke arah negatif? Jelaskan.
+1. Sebuah benda berada di posisi <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="negatif tiga meter"><mrow><mrow><mo>−</mo><mn>3</mn><mspace width="0.15em"/><mtext>m</mtext></mrow></mrow></math>. Apakah tanda negatif tersebut otomatis berarti benda sedang bergerak ke arah negatif? Jelaskan.
 2. Sebuah benda berpindah dari posisi 2 m ke posisi 11 m dalam 3 s dengan kecepatan tetap. Berapa perpindahan dan kecepatannya?
 3. Jika grafik posisi–waktu berupa garis lurus menurun, apa yang dapat disimpulkan tentang tanda kecepatannya?
 4. Dua benda bergerak pada lintasan lurus dengan kelajuan 4 m/s. Benda A memiliki kecepatan +4 m/s dan benda B memiliki kecepatan −4 m/s. Apa persamaan dan perbedaan gerak keduanya?
 5. Mengapa benda yang bergerak dengan kecepatan tetap tidak harus memiliki posisi tetap?
 
-**Tantangan penerapan:** Buat tabel posisi benda pada t = 0, 1, 2, 3, 4, dan 5 s untuk <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi awal sama dengan negatif dua meter"><mrow><mtext>x₀ = −2 m</mtext></mrow></math> dan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan sama dengan positif satu koma lima meter per sekon"><mrow><mtext>v = +1,5 m/s</mtext></mrow></math>. Dari tabel tersebut, jelaskan pola perubahan posisi dan prediksi bentuk grafik posisi–waktu.
+**Tantangan penerapan:** Buat tabel posisi benda pada t = 0, 1, 2, 3, 4, dan 5 s untuk <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="posisi awal sama dengan negatif dua meter"><mrow><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>2</mn><mspace width="0.15em"/><mtext>m</mtext></mrow></mrow></math> dan <math class="lesson-math" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="kecepatan sama dengan positif satu koma lima meter per sekon"><mrow><mrow><mi>v</mi><mo>=</mo><mo>+</mo><mn>1,5</mn><mspace width="0.15em"/><mfrac><mtext>m</mtext><mtext>s</mtext></mfrac></mrow></mrow></math>. Dari tabel tersebut, jelaskan pola perubahan posisi dan prediksi bentuk grafik posisi–waktu.
 
 ---
 
