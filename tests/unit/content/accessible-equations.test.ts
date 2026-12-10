@@ -47,9 +47,7 @@ describe("accessible lesson equations", () => {
 
   it("uses Indonesian accessible names in the Indonesian lesson", async () => {
     const content = await readFile(lessonPaths.id, "utf8");
-    const labels = [...content.matchAll(/aria-label="([^"]+)"/g)].map(
-      (match) => match[1] ?? "",
-    );
+    const labels = [...content.matchAll(/aria-label="([^"]+)"/g)].map((match) => match[1] ?? "");
     const englishLabels = [
       "Equation display. Scroll horizontally if needed.",
       "displacement equals final position minus initial position",
