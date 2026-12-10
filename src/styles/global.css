@@ -417,3 +417,38 @@ body {
   outline: 2px solid var(--color-brand-600);
   outline-offset: 4px;
 }
+
+/* Accessible MathML presentation for lesson content. */
+.topic-content .lesson-equation {
+  max-width: 100%;
+  margin-block: 1.5rem;
+  padding: 1rem clamp(0.875rem, 3vw, 1.5rem);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--color-ink-200);
+  border-radius: 0.875rem;
+  background: white;
+  scrollbar-width: thin;
+}
+
+.topic-content .lesson-equation:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.topic-content .lesson-equation math[display="block"] {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.topic-content math.lesson-math:not([display="block"]) {
+  display: inline math;
+  font-size: 1em;
+  vertical-align: -0.12em;
+}
