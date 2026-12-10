@@ -50,7 +50,7 @@ The Markdown body is the lesson itself. Use semantic headings in this order wher
 7. Summary and learner self-check
 8. References (bibliographic details also live in frontmatter)
 
-Not every lesson needs every section. Do not force generic filler sections. Author mathematical expressions as native MathML in the Markdown body. Every `<math>` element must include a concise, natural-language `aria-label`; display equations must use a keyboard-scrollable `.lesson-equation` wrapper. Keep expressions as real text/MathML, never as screenshots. Follow `docs/architecture/ACCESSIBLE_EQUATIONS.md` for the supported pattern. Never embed executable code, arbitrary scripts, or solver logic in Markdown.
+Not every lesson needs every section. Do not force generic filler sections. Author mathematical expressions as native MathML in the Markdown body. Every `<math>` element must include a concise, natural-language `aria-label` in the lesson language. Display equations must use a keyboard-scrollable `.lesson-equation` wrapper with a localized accessible name. Prefer structured MathML tokens (`mi`, `mn`, `mo`, `msub`, `msup`, `mfrac`) over a single `mtext` containing the entire formula. Keep expressions as selectable text/MathML, never as screenshots. Follow `docs/architecture/ACCESSIBLE_EQUATIONS.md` for the supported pattern. Never embed executable code, arbitrary scripts, or solver logic in Markdown.
 
 ## 5. Scientific and editorial rules
 
