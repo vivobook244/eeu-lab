@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import { getLessonPublicationIssues } from "../../../src/content/lesson-publication";
 
@@ -72,5 +73,59 @@ describe("getLessonPublicationIssues", () => {
 
   it("allows publication when all release requirements are satisfied", () => {
     expect(getLessonPublicationIssues(approved)).toEqual([]);
+  });
+});
+
+describe("accessible lesson equations", () => {
+  it("provides accessible structured MathML in both lesson drafts", async () => {
+    const lessonPaths = [
+      new URL(
+        "../../../src/content/lessons/id/glb-posisi-kecepatan-konstan.md",
+        import.meta.url,
+      ),
+      new URL(
+        "../../../src/content/lessons/en/uniform-linear-motion-position-constant-velocity.md",
+        import.meta.url,
+      ),
+    ];
+
+    for (const path of lessonPaths) {
+      const content = await readFile(path, "utf8");
+      const mathTags = content.match(/<math\\b[^>]*>/g) ?? [];
+      const displayMath = [
+        ...content.matchAll(
+          /<math\\b[^>]*display="block"[^>]*>([\\s\\S]*?)<\\/math>/g,
+        ),
+      ];
+      const wrappers = content.match(/<div class="lesson-equation"[^>]*>/g) ?? [];
+
+      expect(mathTags.length).toBeGreaterThan(0);
+      mathTags.forEach((tag) => {
+        expect(tag).toMatch(/aria-label="[^"]+"/);
+      });
+      expect(displayMath).toHaveLength(wrappers.length);
+      displayMath.forEach((match) => {
+        expect(match[1] ?? "").toMatch(/<(mi|mn|mo|msub|msup|mfrac)\\b/);
+      });
+      wrappers.forEach((wrapper) => {
+        expect(wrapper).toContain('tabindex="0"');
+        expect(wrapper).toContain('role="region"');
+        expect(wrapper).toContain("aria-label=");
+      });
+    }
+  });
+
+  it("uses Indonesian accessible names in the Indonesian lesson", async () => {
+    const path = new URL(
+      "../../../src/content/lessons/id/glb-posisi-kecepatan-konstan.md",
+      import.meta.url,
+    );
+    const content = await readFile(path, "utf8");
+
+    expect(content).not.toContain('aria-label="time"');
+    expect(content).not.toContain('aria-label="velocity"');
+    expect(content).toContain(
+      'aria-label="perpindahan sama dengan posisi akhir dikurangi posisi awal"',
+    );
   });
 });
