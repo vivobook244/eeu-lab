@@ -93,9 +93,7 @@ describe("accessible lesson equations", () => {
         ...content.matchAll(/<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g),
       ];
       const equationRegions = [
-        ...content.matchAll(
-          /<div class="lesson-equation"([^>]*)>([\s\S]*?)<\/div>/g,
-        ),
+        ...content.matchAll(/<div class="lesson-equation"([^>]*)>([\s\S]*?)<\/div>/g),
       ];
       const expectedRegionLabel = path.pathname.includes("/id/")
         ? "Persamaan. Geser secara horizontal jika diperlukan."
