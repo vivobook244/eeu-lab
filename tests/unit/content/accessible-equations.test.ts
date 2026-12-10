@@ -37,7 +37,7 @@ describe("accessible lesson equations", () => {
       const content = await readLesson(locale);
       const displayMath = [
         ...content.matchAll(
-          /<math\b[^>]*display="block"[^>]*>([\s\\S]*?)<\/math>/g,
+          /<math\b[^>]*display="block"[^>]*>([\s\S]*?)<\/math>/g,
         ),
       ].map((match) => match[1] ?? "");
       const wrappers =
